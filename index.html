@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Marina Albuquerque — Nutrição Esportiva | Fortaleza &amp; Online</title>
+  <meta
+    name="description"
+    content="Nutrição esportiva para treinar melhor e evoluir com saúde. Ganho de massa, emagrecimento e performance. Presencial em Fortaleza ou online."
+  />
+
+  <!-- Fonts Loading Strategy (Design System v2.0) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* =========================================================================
+       DESIGN SYSTEM TOKENS (Fidelity to design_system.html)
+       ========================================================================= */
+    :root {
+      --color-surface-white: #FFFFFF;
+      --color-surface-linen: #F7F4EE;
+      --color-surface-sand: #E8E4DE;
+      --color-surface-sand-hover: #E3DED7;
+      --color-ink-charcoal: #1A1A1A;
+      --color-ink-obsidian: #111111;
+      --color-accent-amber: #F5A623;
+      --color-accent-amber-hover: #E0961F;
+
+      --color-surface-sage: #EAF0EA;
+      --color-surface-cream: #FBFAF8;
+      --color-accent-olive: #64734F;
+      --color-accent-olive-hover: #546140;
+      --color-ink-moss: #333833;
+      --color-ink-earth: #655750;
+      --color-accent-bronze: #A08059;
+      --color-border-stone: #D7D1CC;
+
+      --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--color-surface-linen);
+      color: var(--color-ink-charcoal);
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Playfair Display', Georgia, Cambria, 'Times New Roman', serif;
+    }
+
+    .font-display {
+      font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* =========================================================================
+       MOTION PRIMITIVES & EDITORIAL REVEALS
+       ========================================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(1.75rem);
+      transition: opacity 0.85s var(--ease-editorial), transform 0.85s var(--ease-editorial);
+      will-change: opacity, transform;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-400 { transition-delay: 400ms; }
+
+    @keyframes ambientDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      33% { transform: translate3d(2.5%, -3%, 0) scale(1.05); }
+      66% { transform: translate3d(-2.5%, 2.5%, 0) scale(0.97); }
+    }
+
+    @keyframes ambientDriftReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-3%, 3.5%, 0) scale(1.06); }
+    }
+
+    @keyframes spinBeam {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-130%) skewX(-20deg); }
+      100% { transform: translateX(250%) skewX(-20deg); }
+    }
+
+    @keyframes scrollDrop {
+      0% { transform: translateY(-100%); opacity: 0; }
+      35% { opacity: 1; }
+      100% { transform: translateY(220%); opacity: 0; }
+    }
+
+    .animate-ambient { animation: ambientDrift 18s ease-in-out infinite; }
+    .animate-ambient-reverse { animation: ambientDriftReverse 22s ease-in-out infinite; }
+    .animate-scroll-drop { animation: scrollDrop 2.4s var(--ease-editorial) infinite; }
+
+    /* Architectural Hairline Grid */
+    .bg-editorial-grid {
+      background-image:
+        linear-gradient(to right, rgba(26, 26, 26, 0.038) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 26, 26, 0.038) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    /* Subtle SVG Film Grain */
+    .grain-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Signature Shimmer + Conic Beam CTA */
+    .btn-beam-wrap {
+      position: relative;
+      display: inline-flex;
+      padding: 1.5px;
+      border-radius: 9999px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .btn-beam-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -130%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 225deg,
+        rgba(245, 166, 35, 0.35) 280deg,
+        #F5A623 335deg,
+        #FFF6DF 360deg
+      );
+      animation: spinBeam 4s linear infinite;
+      z-index: -1;
+    }
+    .btn-beam-wrap:hover::before {
+      animation-duration: 2s;
+    }
+
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      pointer-events: none;
+    }
+    .btn-shimmer:hover::after {
+      animation: shimmerSweep 0.9s var(--ease-editorial);
+    }
+
+    /* Floating WhatsApp Tooltip */
+    .wa-tooltip {
+      opacity: 0;
+      transform: translateX(8px) scale(0.96);
+      transition: opacity 0.28s var(--ease-editorial), transform 0.28s var(--ease-editorial);
+      pointer-events: none;
+    }
+    .wa-float:hover .wa-tooltip,
+    .wa-float:focus-visible .wa-tooltip {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+
+    /* Top Scroll Progress Hairline */
+    #scroll-progress-bar {
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    /* Portrait Video Frame — Preserves 9:16 proportions & quality */
+    .portrait-stage {
+      aspect-ratio: 9 / 16;
+      will-change: transform;
+    }
+
+    #hero-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      background-color: #E8E4DE;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      #hero-scroll-track { height: auto !important; }
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-[#F5A623] selection:text-[#1A1A1A]">
+
+  <!-- =========================================================================
+       APPLE SCROLL EFFECT TRACK (Hero pinned during full video timeline)
+       ========================================================================= -->
+  <main id="hero-scroll-track" class="relative w-full h-[300vh] md:h-[340vh]">
+
+    <!-- Pinned Viewport Stage -->
+    <section
+      id="hero-stage"
+      aria-label="Apresentação — Marina Albuquerque, Nutrição Esportiva"
+      class="sticky top-0 min-h-screen h-[100dvh] w-full overflow-hidden bg-[#F7F4EE] flex flex-col justify-between"
+    >
+      <!-- Top Scroll Progress Hairline -->
+      <div class="fixed top-0 left-0 w-full h-[2px] bg-[#1A1A1A]/5 z-50 pointer-events-none">
+        <div id="scroll-progress-bar" class="h-full w-full bg-gradient-to-r from-[#64734F] via-[#F5A623] to-[#A08059]"></div>
+      </div>
+
+      <!-- Subtle Editorial Background Layers -->
+      <div class="absolute inset-0 bg-editorial-grid pointer-events-none z-0"></div>
+      <div class="absolute inset-0 grain-overlay opacity-[0.03] pointer-events-none z-0"></div>
+
+      <!-- Ambient Organic Glow Orbs -->
+      <div
+        id="orb-amber"
+        class="absolute -top-28 -left-24 w-[460px] h-[460px] rounded-full bg-[#F5A623]/14 blur-[120px] pointer-events-none animate-ambient z-0"
+      ></div>
+      <div
+        id="orb-sage"
+        class="absolute -bottom-32 right-[-60px] w-[520px] h-[520px] rounded-full bg-[#64734F]/16 blur-[130px] pointer-events-none animate-ambient-reverse z-0"
+      ></div>
+
+      <!-- =====================================================================
+           MINIMAL EDITORIAL HEADER BAR (Integrated into the Hero)
+           ===================================================================== -->
+      <header class="relative z-20 w-full max-w-7xl mx-auto px-6 md:px-10 pt-5 md:pt-7 flex items-center justify-between">
+        <!-- Brand Signature -->
+        <div class="flex items-center gap-3.5 reveal active">
+          <div class="w-10 h-10 bg-[#1A1A1A] text-[#FFFFFF] rounded-lg flex items-center justify-center font-heading font-semibold text-lg tracking-tight shadow-sm">
+            MA
+          </div>
+          <div class="flex flex-col">
+            <span class="font-heading font-semibold text-base md:text-lg tracking-tight text-[#1A1A1A] leading-none">
+              Marina Albuquerque
+            </span>
+            <span class="font-mono-code text-[10px] uppercase tracking-[0.22em] text-[#A08059] mt-1">
+              Nutrição Esportiva
+            </span>
+          </div>
+        </div>
+
+        <!-- Subtle Location / Modality Pill -->
+        <div class="hidden sm:inline-flex items-center gap-2.5 bg-white/75 backdrop-blur-md border border-[#1A1A1A]/10 rounded-full px-4 py-2 text-xs text-[#333833] shadow-sm reveal active delay-100">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#64734F] opacity-70"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#64734F]"></span>
+          </span>
+          <span class="font-medium tracking-wide">Fortaleza · Online</span>
+        </div>
+      </header>
+
+      <!-- =====================================================================
+           HERO MAIN EDITORIAL SPLIT (Desktop: Text Left · Video Right)
+           ===================================================================== -->
+      <div class="relative z-20 flex-1 w-full max-w-7xl mx-auto px-6 md:px-10 py-4 md:py-6 flex items-center">
+        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-10 lg:gap-12 items-center">
+
+          <!-- LEFT COLUMN: Editorial Typography, Hierarchy & CTA -->
+          <div class="lg:col-span-7 flex flex-col items-start text-left order-2 lg:order-1">
+            <!-- Eyebrow Pill -->
+            <div class="reveal active inline-flex items-center gap-2.5 border border-[#1A1A1A]/12 bg-white/70 backdrop-blur-sm rounded-full px-4 py-1.5 mb-4 md:mb-6">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#F5A623]"></span>
+              <span class="uppercase tracking-[0.2em] text-[11px] font-semibold text-[#333833]/80">
+                Nutrição Esportiva · Marina Albuquerque
+              </span>
+            </div>
+
+            <!-- Main Headline (Playfair Display — Editorial High Contrast) -->
+            <h1 class="reveal active delay-100 font-heading text-3xl sm:text-5xl lg:text-[3.65rem] xl:text-[4.1rem] font-semibold tracking-tight text-[#1A1A1A] leading-[1.08] mb-4 md:mb-6 max-w-2xl">
+              Nutrição esportiva para treinar melhor e
+              <i class="text-[#64734F] font-normal">evoluir com saúde</i>
+            </h1>
+
+            <!-- Subtitle (DM Sans — Generous Leading) -->
+            <p class="reveal active delay-200 text-[#655750] text-base sm:text-lg lg:text-xl leading-relaxed mb-6 md:mb-9 max-w-xl font-normal">
+              Ganho de massa, emagrecimento e performance. Presencial em Fortaleza ou online.
+            </p>
+
+            <!-- CTA Actions Row (Positioned directly below text) -->
+            <div class="reveal active delay-300 flex flex-wrap items-center gap-4 mb-6 md:mb-10">
+              <!-- Primary CTA: Agendar pelo WhatsApp -->
+              <a
+                href="https://wa.me/5585999999999?text=Ol%C3%A1%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta%20de%20nutri%C3%A7%C3%A3o%20esportiva."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-beam-wrap shadow-[0_14px_34px_rgba(245,166,35,0.28)] hover:scale-[1.03] transition-transform duration-300"
+              >
+                <span class="btn-shimmer inline-flex items-center justify-center bg-[#F5A623] text-[#1A1A1A] text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] rounded-full px-7 sm:px-8 py-4 hover:bg-[#E0961F] transition-colors group">
+                  <svg class="w-4 h-4 mr-2.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.88-9.92 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+                  </svg>
+                  Agendar pelo WhatsApp
+                  <i data-lucide="arrow-right" class="w-4 h-4 ml-2.5 group-hover:translate-x-1 transition-transform"></i>
+                </span>
+              </a>
+
+              <!-- Discreet Secondary Editorial Cue -->
+              <button
+                type="button"
+                id="btn-play-scroll"
+                class="hidden sm:inline-flex items-center gap-3 bg-[#E8E4DE]/80 hover:bg-[#E3DED7] border border-[#1A1A1A]/10 text-[#1A1A1A] rounded-full pl-2.5 pr-5 py-2.5 transition-colors duration-300 group"
+              >
+                <span class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#1A1A1A] group-hover:bg-[#64734F] group-hover:text-white transition-colors shadow-sm">
+                  <i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-0.5 transition-transform"></i>
+                </span>
+                <span class="font-display text-xs font-medium tracking-wide text-[#333833]">Role para interagir</span>
+              </button>
+            </div>
+
+            <!-- Professional Identification (CRN + Subtle Divider) -->
+            <div class="reveal active delay-400 w-full max-w-md pt-4 md:pt-5 border-t border-[#1A1A1A]/10 flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex items-center gap-2 text-xs text-[#655750]">
+                <i data-lucide="shield-check" class="w-4 h-4 text-[#64734F]"></i>
+                <span class="font-mono-code tracking-wide text-[#333833]/85">CRN-11 00000 · site demonstrativo</span>
+              </div>
+
+              <!-- Subtle Focus Tags -->
+              <div class="hidden sm:flex items-center gap-2 font-mono-code text-[10px] uppercase tracking-widest text-[#A08059]">
+                <span>Hipertrofia</span>
+                <span class="text-[#D7D1CC]">•</span>
+                <span>Performance</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Sculpted 9:16 Portrait Video Showcase (Apple Scroll Effect) -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end order-1 lg:order-2">
+            <div class="relative w-[225px] sm:w-[270px] md:w-[310px] lg:w-[355px] xl:w-[390px] portrait-stage max-h-[44vh] sm:max-h-[50vh] lg:max-h-[78vh] reveal active delay-200">
+              <!-- Subtle Architectural Accent Frame Behind Video -->
+              <div class="hidden sm:block absolute -inset-3 rounded-[2.4rem] border border-[#1A1A1A]/8 pointer-events-none"></div>
+              <div class="hidden sm:block absolute -bottom-5 -right-5 w-28 h-28 rounded-full bg-[#F5A623]/20 blur-2xl pointer-events-none"></div>
+
+              <!-- Main Video Container -->
+              <div class="relative w-full h-full rounded-[1.75rem] md:rounded-[2.1rem] overflow-hidden bg-[#E8E4DE] shadow-[0_28px_70px_-18px_rgba(26,26,26,0.28)] border border-white/80">
+                <video
+                  id="hero-video"
+                  muted
+                  playsinline
+                  webkit-playsinline
+                  preload="auto"
+                  aria-label="Marina Albuquerque, nutricionista esportiva, sorrindo para a câmera"
+                >
+                  <source src="./raw_files/Nutricionista_sorri_para_c%C3%A2mera_bfbc92a5_t0-5.4.mp4" type="video/mp4" />
+                </video>
+
+                <!-- Ultra-subtle Bottom Vignette for Card Readability Only -->
+                <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1A1A1A]/55 via-[#1A1A1A]/15 to-transparent pointer-events-none"></div>
+
+                <!-- Minimalist Scroll-Sync Telemetry Pill (Top Right) -->
+                <div class="absolute top-3.5 right-3.5 z-10 flex items-center gap-2 bg-[#1A1A1A]/55 backdrop-blur-md border border-white/15 rounded-full px-3 py-1 text-[10px] font-mono-code text-white/90">
+                  <span id="scrub-dot" class="w-1.5 h-1.5 rounded-full bg-[#F5A623]"></span>
+                  <span id="video-time-readout">0.0s</span>
+                </div>
+
+                <!-- Floating Identity Card (Signature detail from design_system.html) -->
+                <div class="hidden sm:flex absolute bottom-4 left-4 right-4 z-10 bg-[#FBFAF8]/92 backdrop-blur-md p-3 pr-10 rounded-[16px] items-center justify-between shadow-lg border border-white/90">
+                  <div>
+                    <div class="font-heading font-semibold text-sm text-[#1A1A1A] leading-tight">
+                      Marina Albuquerque
+                    </div>
+                    <div class="text-[11px] text-[#655750] mt-0.5">
+                      Nutrição Esportiva · CRN-11 00000
+                    </div>
+                  </div>
+                  <div class="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#F5A623] flex items-center justify-center shadow-sm">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-[#1A1A1A]"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           BOTTOM SCROLL INDICATOR & SEQUENCE PROGRESS
+           ===================================================================== -->
+      <div class="relative z-20 w-full max-w-7xl mx-auto px-6 md:px-10 pb-5 md:pb-7 flex items-center justify-between">
+        <!-- Left Micro Progress Bar -->
+        <div class="hidden md:flex items-center gap-3 font-mono-code text-[10px] uppercase tracking-[0.2em] text-[#655750]">
+          <span>Scroll Sync</span>
+          <div class="w-24 h-[2px] bg-[#1A1A1A]/12 overflow-hidden rounded-full">
+            <div id="mini-progress-fill" class="h-full w-full bg-[#64734F] origin-left" style="transform: scaleX(0);"></div>
+          </div>
+          <span id="mini-progress-pct" class="text-[#1A1A1A] font-medium">0%</span>
+        </div>
+
+        <!-- Center Editorial Scroll Cue -->
+        <div id="scroll-cue" class="mx-auto md:mx-0 flex items-center gap-3 text-[11px] font-mono-code uppercase tracking-[0.22em] text-[#655750] transition-opacity duration-500">
+          <span>Role para controlar</span>
+          <div class="w-px h-6 bg-[#1A1A1A]/20 relative overflow-hidden">
+            <div class="w-full h-1/2 bg-gradient-to-b from-transparent via-[#F5A623] to-[#1A1A1A] animate-scroll-drop"></div>
+          </div>
+        </div>
+
+        <!-- Right Subtle Balance -->
+        <div class="hidden md:block font-mono-code text-[10px] uppercase tracking-[0.2em] text-[#A08059]">
+          Fortaleza · CE
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       DISCREET FLOATING WHATSAPP BUTTON (Integrated with Design System)
+       ========================================================================= -->
+  <a
+    href="https://wa.me/5585999999999?text=Ol%C3%A1%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta%20de%20nutri%C3%A7%C3%A3o%20esportiva."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Agendar pelo WhatsApp"
+    class="wa-float fixed bottom-6 right-6 z-50 flex items-center gap-3 group focus:outline-none"
+  >
+    <span class="wa-tooltip hidden sm:inline-flex items-center bg-[#1A1A1A] text-[#FBFAF8] border border-[#F5A623]/30 text-xs font-medium px-4 py-2 rounded-full shadow-xl whitespace-nowrap">
+      Agendar pelo WhatsApp
+    </span>
+    <span class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#1A1A1A] text-[#FFFFFF] border border-[#F5A623]/40 shadow-[0_12px_30px_rgba(26,26,26,0.28)] flex items-center justify-center group-hover:bg-[#64734F] group-hover:border-[#64734F] group-hover:scale-105 transition-all duration-300">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.88-9.92 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+      </svg>
+    </span>
+  </a>
+
+  <!-- =========================================================================
+       APPLE SCROLL EFFECT ENGINE — SMOOTH BIDIRECTIONAL VIDEO SCRUBBING
+       ========================================================================= -->
+  <script>
+    // Initialize Lucide Icons (Design System standard stroke-width: 1.5)
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+      }
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const track = document.getElementById('hero-scroll-track');
+      const video = document.getElementById('hero-video');
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const miniFill = document.getElementById('mini-progress-fill');
+      const miniPct = document.getElementById('mini-progress-pct');
+      const timeReadout = document.getElementById('video-time-readout');
+      const scrollCue = document.getElementById('scroll-cue');
+      const btnPlayScroll = document.getElementById('btn-play-scroll');
+
+      if (!track || !video) return;
+
+      // Ensure video stays paused and ready for precise frame scrubbing
+      video.pause();
+      video.muted = true;
+      video.playsInline = true;
+
+      let duration = 0;
+      let isReady = false;
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let isSeeking = false;
+      let pendingTime = null;
+      let lastTimestamp = 0;
+
+      // Read real video duration automatically once metadata is loaded
+      const handleMetadata = () => {
+        if (video.duration && !Number.isNaN(video.duration) && video.duration > 0) {
+          duration = video.duration;
+          isReady = true;
+          updateTimeUI(0);
+          // Prime initial frame cleanly without flicker
+          try {
+            video.currentTime = 0.001;
+          } catch (_) {}
+        }
+      };
+
+      if (video.readyState >= 1) {
+        handleMetadata();
+      } else {
+        video.addEventListener('loadedmetadata', handleMetadata, { once: true });
+      }
+
+      // Queue-safe seek handler to prevent decoder stuttering or frame flicker
+      const seekTo = (time) => {
+        const safeTime = Math.max(0.001, Math.min(duration - 0.04, time));
+        if (isSeeking) {
+          pendingTime = safeTime;
+          return;
+        }
+        isSeeking = true;
+        try {
+          if (typeof video.fastSeek === 'function' && Math.abs(video.currentTime - safeTime) > 0.35) {
+            video.fastSeek(safeTime);
+          } else {
+            video.currentTime = safeTime;
+          }
+        } catch (_) {
+          isSeeking = false;
+        }
+      };
+
+      video.addEventListener('seeking', () => {
+        isSeeking = true;
+      });
+
+      video.addEventListener('seeked', () => {
+        isSeeking = false;
+        if (pendingTime !== null) {
+          const next = pendingTime;
+          pendingTime = null;
+          if (Math.abs(video.currentTime - next) > 0.008) {
+            seekTo(next);
+          }
+        }
+      });
+
+      const updateTimeUI = (progress) => {
+        const clamped = Math.max(0, Math.min(1, progress));
+        if (progressBar) progressBar.style.transform = `scaleX(${clamped})`;
+        if (miniFill) miniFill.style.transform = `scaleX(${clamped})`;
+        if (miniPct) miniPct.textContent = `${Math.round(clamped * 100)}%`;
+        if (timeReadout && duration > 0) {
+          const sec = (clamped * duration).toFixed(1);
+          timeReadout.textContent = `${sec}s / ${duration.toFixed(1)}s`;
+        }
+        if (scrollCue) {
+          scrollCue.style.opacity = clamped > 0.88 ? '0.2' : '1';
+        }
+      };
+
+      // Calculate normalized scroll progress [0..1] along the Hero track
+      const computeScrollProgress = () => {
+        const rect = track.getBoundingClientRect();
+        const scrollableDistance = track.offsetHeight - window.innerHeight;
+        if (scrollableDistance <= 0) return 0;
+        const scrolled = -rect.top;
+        return Math.max(0, Math.min(1, scrolled / scrollableDistance));
+      };
+
+      const onScroll = () => {
+        targetProgress = computeScrollProgress();
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      onScroll();
+
+      // Smooth delta-time normalized interpolation loop (60Hz / 120Hz consistent)
+      const renderLoop = (timestamp) => {
+        const dt = lastTimestamp ? Math.min((timestamp - lastTimestamp) / 1000, 0.05) : 1 / 60;
+        lastTimestamp = timestamp;
+
+        if (!prefersReducedMotion) {
+          const diff = targetProgress - currentProgress;
+          if (Math.abs(diff) > 0.0002) {
+            const smoothing = 0.14;
+            const factor = 1 - Math.pow(1 - smoothing, dt * 60);
+            currentProgress += diff * factor;
+          } else {
+            currentProgress = targetProgress;
+          }
+
+          updateTimeUI(currentProgress);
+
+          if (isReady && duration > 0) {
+            const desiredTime = currentProgress * (duration - 0.04);
+            if (Math.abs(video.currentTime - desiredTime) > 0.012) {
+              seekTo(desiredTime);
+            }
+          }
+        }
+
+        requestAnimationFrame(renderLoop);
+      };
+
+      requestAnimationFrame(renderLoop);
+
+      // Gentle smooth scroll when clicking the secondary cue button
+      btnPlayScroll?.addEventListener('click', () => {
+        const scrollable = track.offsetHeight - window.innerHeight;
+        window.scrollTo({
+          top: scrollable * 0.55,
+          behavior: 'smooth'
+        });
+      });
+
+      // Kickstart metadata load cleanly
+      try {
+        video.load();
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>

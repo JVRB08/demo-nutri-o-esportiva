@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Marina Albuquerque — Nutrição Esportiva · Fortaleza & Online</title>
+  <meta name="description" content="Nutrição esportiva para treinar melhor e evoluir com saúde. Ganho de massa, emagrecimento e performance. Presencial em Fortaleza ou online." />
+  <meta name="theme-color" content="#111111" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="preload" as="image" href="videos/marina-hero-full-poster.jpg" />
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS — Design System "Aura × Matthews"
+       ========================================================= */
+    :root {
+      --bg-canvas: #FFFFFF;
+      --bg-cream: #F7F4EE;
+      --bg-stone: #E8E4DE;
+      --bg-sage: #EAF0EA;
+      --ink-obsidian: #1A1A1A;
+      --ink-deep: #111111;
+      --accent-amber: #F5A623;
+      --accent-amber-hover: #E0961F;
+      --accent-moss: #64734F;
+      --accent-moss-light: #C9D6BC;
+      --accent-bronze: #A08059;
+
+      --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --gutter: clamp(1.25rem, 3.6vw, 3.25rem);
+      --nav-h: 76px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--ink-deep);
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    ::selection { background: var(--accent-amber); color: var(--ink-obsidian); }
+    a { color: inherit; text-decoration: none; }
+    img, video, svg { display: block; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* =========================================================
+       ANIMAÇÕES
+       ========================================================= */
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(260%) skewX(-20deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245,166,35,.42), 0 12px 32px -10px rgba(245,166,35,.55); }
+      50%      { box-shadow: 0 0 0 9px rgba(245,166,35,0), 0 16px 40px -8px rgba(245,166,35,.65); }
+    }
+    @keyframes ping {
+      75%, 100% { transform: scale(2.2); opacity: 0; }
+    }
+    @keyframes scrollBeam {
+      0% { transform: translateY(-100%); opacity: 0; }
+      40% { opacity: 1; }
+      100% { transform: translateY(100%); opacity: 0; }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(1.25rem);
+      filter: blur(4px);
+      transition:
+        opacity .9s var(--ease-editorial),
+        transform .9s var(--ease-editorial),
+        filter .9s var(--ease-editorial);
+      transition-delay: var(--d, 0ms);
+    }
+    .is-loaded .reveal { opacity: 1; transform: none; filter: blur(0); }
+
+    /* =========================================================
+       HERO FULL-SCREEN — 100% DA PRIMEIRA DOBRA (ROSTO INTACTO)
+       ========================================================= */
+    .hero {
+      position: relative;
+      height: 280vh;
+      background: var(--ink-deep);
+    }
+    .hero__stage {
+      position: sticky;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--ink-deep);
+    }
+
+    /* ---------- Camada de fundo: mesmo vídeo com blur(40px) + brightness(0.6) + scale(1.1) ---------- */
+    .hero__bg-video {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero__bg-video img,
+    .hero__bg-video video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      filter: blur(40px) brightness(0.6);
+      transform: scale(1.1);
+    }
+    .hero__bg-video video {
+      opacity: 0;
+      transition: opacity .45s ease;
+    }
+    .is-video-ready .hero__bg-video video { opacity: 1; }
+
+    /* ---------- Camada principal: vídeo inteiro 9:16 à direita (sem corte e sem zoom) ---------- */
+    .hero__main-video {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: clamp(1.5rem, 5vw, 5.5rem);
+      z-index: 4;
+      height: 100svh;
+      width: auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      background: var(--ink-deep);
+      box-shadow:
+        0 32px 80px -16px rgba(0, 0, 0, .68),
+        0 12px 32px -12px rgba(0, 0, 0, .48),
+        0 0 0 1px rgba(255, 255, 255, .12);
+    }
+    .hero__main-video img,
+    .hero__main-video video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: 50% 50%;
+    }
+    .hero__main-video video {
+      opacity: 0;
+      transition: opacity .45s ease;
+    }
+    .is-video-ready .hero__main-video video { opacity: 1; }
+
+    /* Gradiente escuro do lado esquerdo para legibilidade do texto + vinheta sutil nas bordas */
+    .visual__shade {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      background:
+        linear-gradient(to right, rgba(12,12,11,.90) 0%, rgba(12,12,11,.74) 34%, rgba(12,12,11,.28) 58%, transparent 78%),
+        linear-gradient(to bottom, rgba(12,12,11,.45) 0%, transparent 18%),
+        linear-gradient(to top, rgba(12,12,11,.68) 0%, transparent 26%);
+    }
+
+    /* ---------- Navegação flutuante ---------- */
+    .nav {
+      position: absolute;
+      inset: 0 0 auto 0;
+      z-index: 30;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--gutter);
+      max-width: 1560px;
+      margin: 0 auto;
+      color: #fff;
+    }
+    .brand { display: inline-flex; align-items: center; gap: .8rem; }
+    .brand__mark {
+      width: 40px; height: 40px; border-radius: 8px;
+      display: grid; place-items: center;
+      background: rgba(17,17,17,.38);
+      border: 1px solid rgba(255,255,255,.26);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      color: #fff;
+      font-family: var(--font-heading); font-weight: 600; font-size: 1rem; letter-spacing: -.02em;
+      transition: background .35s var(--ease-editorial), color .35s var(--ease-editorial), border-color .35s var(--ease-editorial), transform .35s var(--ease-spring);
+    }
+    .brand:hover .brand__mark {
+      background: var(--accent-amber);
+      border-color: var(--accent-amber);
+      color: var(--ink-obsidian);
+      transform: scale(1.06);
+    }
+    .brand__text { display: flex; flex-direction: column; line-height: 1; }
+    .brand__name { font-family: var(--font-heading); font-weight: 600; font-size: 1.02rem; letter-spacing: -.01em; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
+    .brand__role { margin-top: .36rem; font-size: .6rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.78); text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+
+    .nav__right { display: flex; align-items: center; gap: 1.35rem; }
+    .nav__meta {
+      font-family: var(--font-mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase;
+      color: rgba(255,255,255,.84);
+      display: inline-flex; align-items: center; gap: .55rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,.5);
+    }
+    .nav__meta i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent-amber); display: inline-block; }
+
+    .btn-light {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .72rem 1.25rem; border-radius: 999px;
+      background: rgba(255,255,255,.94); color: var(--ink-obsidian);
+      font-size: .66rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      box-shadow: 0 10px 28px -12px rgba(0,0,0,.45);
+      transition: background .35s var(--ease-editorial), color .35s var(--ease-editorial), transform .35s var(--ease-editorial);
+    }
+    .btn-light:hover { background: var(--accent-amber); color: var(--ink-obsidian); transform: scale(1.04); }
+    .btn-light svg { width: 14px; height: 14px; }
+
+    /* Loader discreto enquanto o vídeo carrega na memória */
+    .loader {
+      position: absolute;
+      top: calc(var(--nav-h) + .5rem);
+      right: var(--gutter);
+      z-index: 20;
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,.28); border-top-color: #fff;
+      animation: spin .9s linear infinite;
+      transition: opacity .4s ease;
+      pointer-events: none;
+    }
+    .is-video-ready .loader { opacity: 0; }
+
+    /* ---------- Conteúdo editorial compacto na base (deixa os 65% superiores livres) ---------- */
+    .hero__content {
+      position: relative;
+      z-index: 15;
+      height: 100%;
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: var(--nav-h) var(--gutter) clamp(1.5rem, 3.4vh, 2.5rem);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      pointer-events: none;
+    }
+    .hero__content > * { pointer-events: auto; }
+
+    .copy { max-width: 530px; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .65rem;
+      padding: .4rem .88rem .4rem .72rem;
+      border-radius: 999px;
+      background: rgba(17,17,17,.45);
+      border: 1px solid rgba(255,255,255,.18);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      margin-bottom: .85rem;
+    }
+    .dot { position: relative; width: 7px; height: 7px; flex: none; }
+    .dot::before, .dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--accent-amber); }
+    .dot::before { animation: ping 1.8s cubic-bezier(0,0,.2,1) infinite; opacity: .7; }
+    .eyebrow__label { font-size: .6rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.92); }
+    .eyebrow__sep { width: 1px; height: 10px; background: rgba(255,255,255,.26); }
+    .eyebrow__meta { font-family: var(--font-mono); font-size: .6rem; color: var(--accent-moss-light); letter-spacing: .02em; }
+
+    .title {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: clamp(1.9rem, min(3.3vw, 5.2vh), 3.4rem);
+      line-height: 1.06;
+      letter-spacing: -.025em;
+      color: #fff;
+      text-wrap: balance;
+      text-shadow: 0 4px 24px rgba(0,0,0,.42);
+    }
+    .title em { font-style: italic; font-weight: 400; }
+    .title .hl { position: relative; white-space: nowrap; }
+    .title .hl svg {
+      position: absolute; left: -2%; bottom: -.12em; width: 104%; height: .32em;
+      overflow: visible; pointer-events: none;
+    }
+    .title .hl path {
+      fill: none; stroke: var(--accent-amber); stroke-width: 5; stroke-linecap: round;
+      stroke-dasharray: 420; stroke-dashoffset: 420;
+      transition: stroke-dashoffset 1.4s var(--ease-editorial) .9s;
+    }
+    .is-loaded .title .hl path { stroke-dashoffset: 0; }
+    .title .moss { color: var(--accent-moss-light); }
+
+    .lead {
+      margin: .75rem 0 0;
+      max-width: 28rem;
+      font-size: clamp(.94rem, 1.05vw, 1.05rem);
+      line-height: 1.5;
+      color: rgba(255,255,255,.82);
+      text-shadow: 0 2px 14px rgba(0,0,0,.45);
+    }
+    .lead strong { color: #fff; font-weight: 600; }
+
+    .actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem;
+      margin-top: 1.15rem;
+    }
+
+    /* Botão principal — Amber Pill + Shimmer + Glow */
+    .btn-primary {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; gap: .75rem;
+      padding: .88rem 1.1rem .88rem 1.35rem;
+      border-radius: 999px;
+      background: var(--accent-amber); color: var(--ink-obsidian);
+      font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+      animation: pulseGlow 3.2s ease-in-out infinite;
+      transition: background .35s var(--ease-editorial), transform .45s var(--ease-editorial);
+    }
+    .btn-primary::after {
+      content: ''; position: absolute; top: 0; left: 0; width: 45%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+    }
+    .btn-primary:hover { background: var(--accent-amber-hover); transform: scale(1.035); }
+    .btn-primary:hover::after { animation: shimmerSweep .9s var(--ease-editorial); }
+    .btn-primary:focus-visible, .btn-light:focus-visible, .wa-float:focus-visible {
+      outline: 2px solid var(--accent-amber); outline-offset: 3px;
+    }
+    .btn-primary__icon {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--ink-obsidian); color: #fff;
+      transition: transform .45s var(--ease-spring);
+    }
+    .btn-primary__icon svg { width: 14px; height: 14px; }
+    .btn-primary:hover .btn-primary__icon { transform: rotate(-12deg) scale(1.06); }
+
+    .modes { display: flex; flex-direction: column; gap: .22rem; }
+    .modes__row {
+      display: inline-flex; align-items: center; gap: .45rem;
+      font-size: .8rem; color: rgba(255,255,255,.82);
+      text-shadow: 0 2px 10px rgba(0,0,0,.45);
+    }
+    .modes__row svg { width: 14px; height: 14px; color: var(--accent-amber); flex: none; }
+
+    .credential {
+      margin: .95rem 0 0;
+      font-family: var(--font-mono); font-size: .62rem; letter-spacing: .06em;
+      color: rgba(255,255,255,.5);
+    }
+
+    /* ---------- HUD inferior direito (timecode + especialidades sincronizadas) ---------- */
+    .hero__hud {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: .75rem;
+      padding-right: 4.5rem;
+    }
+    .timecode {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .36rem .78rem .36rem .62rem;
+      border-radius: 999px;
+      background: rgba(17,17,17,.5);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.16);
+      font-family: var(--font-mono); font-size: .62rem; letter-spacing: .04em; color: rgba(255,255,255,.88);
+    }
+    .timecode b { color: var(--accent-amber); font-weight: 500; }
+    .timecode .dot { width: 6px; height: 6px; }
+
+    .pillars {
+      list-style: none;
+      padding: .85rem 1.15rem;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, auto));
+      gap: 1.35rem;
+      border-radius: 1rem;
+      background: rgba(17,17,17,.48);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .pillar {
+      position: relative;
+      padding-top: .55rem;
+      transition: opacity .45s var(--ease-editorial);
+      opacity: .42;
+    }
+    .pillar::before {
+      content: ''; position: absolute; top: 0; left: 0; height: 2px; width: 0;
+      background: var(--accent-amber);
+      transition: width .65s var(--ease-editorial);
+    }
+    .pillar.is-active { opacity: 1; }
+    .pillar.is-active::before { width: 100%; }
+    .pillar__n { font-family: var(--font-mono); font-size: .6rem; color: var(--accent-amber); letter-spacing: .08em; }
+    .pillar__t { display: block; margin-top: .24rem; font-family: var(--font-heading); font-size: .95rem; font-weight: 500; letter-spacing: -.01em; color: #fff; white-space: nowrap; }
+
+    /* Trilho de progresso vertical na borda direita */
+    .rail {
+      position: absolute; z-index: 20;
+      top: 34%; bottom: 34%; right: calc(var(--gutter) * .5);
+      width: 1px; background: rgba(255,255,255,.22);
+      pointer-events: none;
+    }
+    .rail__fill {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: #fff;
+      transform-origin: top; transform: scaleY(var(--p, 0));
+    }
+    .rail__head {
+      position: absolute; left: 50%; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent-amber);
+      top: calc(var(--p, 0) * 100%);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 4px rgba(245,166,35,.28);
+    }
+    .rail__label {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      font-family: var(--font-mono); font-size: .56rem; color: rgba(255,255,255,.55);
+    }
+    .rail__label--top { top: -1.4rem; }
+    .rail__label--bot { bottom: -1.4rem; }
+
+    /* Indicador de rolagem */
+    .scroll-cue {
+      position: absolute; z-index: 20; left: 50%; bottom: 1.15rem;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      font-size: .56rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase;
+      color: rgba(255,255,255,.65);
+      opacity: var(--cue, 1);
+      transition: opacity .3s linear;
+      pointer-events: none;
+    }
+    .scroll-cue__line { width: 1px; height: 30px; background: rgba(255,255,255,.24); position: relative; overflow: hidden; }
+    .scroll-cue__line::after {
+      content: ''; position: absolute; inset: 0 0 50% 0;
+      background: linear-gradient(to bottom, transparent, var(--accent-amber), transparent);
+      animation: scrollBeam 2.2s ease-in-out infinite;
+    }
+
+    /* =========================================================
+       BOTÃO FLUTUANTE — WHATSAPP
+       ========================================================= */
+    .wa-float {
+      position: fixed; z-index: 90;
+      right: max(1.25rem, env(safe-area-inset-right));
+      bottom: max(1.25rem, env(safe-area-inset-bottom));
+      width: 54px; height: 54px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(17,17,17,.8);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.2);
+      color: #fff;
+      box-shadow: 0 18px 40px -14px rgba(0,0,0,.65);
+      opacity: 0; transform: translateY(16px) scale(.9);
+      transition: opacity .7s var(--ease-editorial) 1.2s, transform .7s var(--ease-editorial) 1.2s, background .35s var(--ease-editorial), color .35s var(--ease-editorial);
+    }
+    .is-loaded .wa-float { opacity: 1; transform: none; }
+    .wa-float svg { width: 23px; height: 23px; transition: transform .45s var(--ease-spring); }
+    .wa-float__status {
+      position: absolute; top: 3px; right: 3px; width: 11px; height: 11px; border-radius: 50%;
+      background: var(--accent-amber); border: 2px solid #181818;
+    }
+    .wa-float__tip {
+      position: absolute; right: calc(100% + 14px); top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      padding: .55rem .9rem; border-radius: .6rem;
+      background: var(--ink-obsidian); color: #fff;
+      border: 1px solid rgba(245,166,35,.35);
+      font-size: .72rem; font-weight: 500; white-space: nowrap;
+      opacity: 0; pointer-events: none;
+      transition: opacity .25s var(--ease-editorial), transform .25s var(--ease-editorial);
+    }
+    .wa-float:hover { background: var(--accent-amber); color: var(--ink-obsidian); border-color: var(--accent-amber); transition-delay: 0s; }
+    .wa-float:hover svg { transform: rotate(-10deg) scale(1.05); }
+    .wa-float:hover .wa-float__tip, .wa-float:focus-visible .wa-float__tip { opacity: 1; transform: translateY(-50%) translateX(0); }
+
+    /* =========================================================
+       RESPONSIVO
+       ========================================================= */
+    @media (max-width: 1140px) {
+      .hero__hud { display: none; }
+    }
+
+    @media (max-width: 767px) {
+      :root { --nav-h: 68px; }
+      .hero { height: 240vh; }
+      .hero__bg-video { display: none; }
+      .hero__main-video {
+        inset: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .hero__main-video img,
+      .hero__main-video video {
+        object-fit: cover;
+        object-position: 50% 20%;
+      }
+      .visual__shade {
+        background:
+          linear-gradient(to bottom, rgba(12,12,11,.48) 0%, transparent 20%),
+          linear-gradient(to top, rgba(12,12,11,.90) 0%, rgba(12,12,11,.55) 30%, rgba(12,12,11,.12) 55%, transparent 72%);
+      }
+      .nav__meta, .rail, .scroll-cue, .modes { display: none; }
+      .btn-light { padding: .65rem 1rem; }
+      .hero__content { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+      .title { font-size: clamp(1.9rem, 8vw, 3rem); line-height: 1.06; }
+      .lead { font-size: .95rem; }
+      .btn-primary { font-size: .7rem; letter-spacing: .14em; padding: .85rem .98rem .85rem 1.25rem; }
+      .credential { padding-right: 68px; }
+      .wa-float { width: 50px; height: 50px; }
+    }
+
+    @media (max-width: 380px) {
+      .brand__text { display: none; }
+      .lead { font-size: .9rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { transition: opacity .4s linear; transform: none; filter: none; }
+      .btn-primary, .dot::before, .scroll-cue__line::after { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================
+       HERO FULL-SCREEN — Marina Albuquerque · Nutrição Esportiva
+       Vídeo em 100% da primeira dobra · 1080×1920 fastdecode · rosto intacto
+       =================================================================== -->
+  <section class="hero" id="hero" data-scroll-track aria-label="Apresentação">
+    <div class="hero__stage">
+
+      <!-- Camada de fundo: mesmo vídeo desfocado cobrindo 100% do hero -->
+      <div class="hero__bg-video" aria-hidden="true">
+        <img
+          src="videos/marina-hero-full-poster.jpg"
+          alt=""
+          width="1080"
+          height="1920" />
+        <video
+          id="heroVideoBg"
+          muted
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          disablepictureinpicture
+          disableremoteplayback
+          aria-hidden="true"
+          tabindex="-1"></video>
+      </div>
+
+      <!-- Camada principal: vídeo inteiro 9:16 à direita (sem corte e sem zoom) -->
+      <div class="hero__main-video">
+        <img
+          src="videos/marina-hero-full-poster.jpg"
+          alt="Marina Albuquerque, nutricionista esportiva, sorrindo sentada em seu consultório"
+          width="1080"
+          height="1920"
+          fetchpriority="high" />
+        <video
+          id="heroVideo"
+          muted
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          disablepictureinpicture
+          disableremoteplayback
+          aria-hidden="true"
+          tabindex="-1"
+          data-src="videos/marina-hero-full-scrub.mp4"></video>
+      </div>
+
+      <!-- Gradiente escuro à esquerda para legibilidade do texto -->
+      <div class="visual__shade" aria-hidden="true"></div>
+
+      <!-- Navegação flutuante -->
+      <header class="nav reveal" style="--d:0ms">
+        <a href="#hero" class="brand" aria-label="Marina Albuquerque — início">
+          <span class="brand__mark">MA</span>
+          <span class="brand__text">
+            <span class="brand__name">Marina Albuquerque</span>
+            <span class="brand__role">Nutrição Esportiva</span>
+          </span>
+        </a>
+        <div class="nav__right">
+          <span class="nav__meta"><i></i>Fortaleza · CE — Online</span>
+          <a class="btn-light" href="https://wa.me/5585900000000?text=Ol%C3%A1%2C%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">
+            Agendar
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </header>
+
+      <span class="loader" aria-hidden="true"></span>
+
+      <!-- Conteúdo editorial ancorado na base -->
+      <div class="hero__content">
+        <div class="copy">
+          <div class="eyebrow reveal" style="--d:100ms">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="eyebrow__label">Nutrição Esportiva</span>
+            <span class="eyebrow__sep" aria-hidden="true"></span>
+            <span class="eyebrow__meta">Marina Albuquerque</span>
+          </div>
+
+          <h1 class="title reveal" style="--d:200ms">
+            Nutrição esportiva para
+            <span class="hl"><em>treinar melhor</em><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 70 6, 150 4, 296 10"/></svg></span>
+            e evoluir com <em class="moss">saúde</em>
+          </h1>
+
+          <p class="lead reveal" style="--d:320ms">
+            <strong>Ganho de massa, emagrecimento e performance.</strong>
+            Presencial em Fortaleza ou online.
+          </p>
+
+          <div class="actions reveal" style="--d:440ms">
+            <a class="btn-primary" href="https://wa.me/5585900000000?text=Ol%C3%A1%2C%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">
+              Agendar pelo WhatsApp
+              <span class="btn-primary__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.750-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.39 9.39 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.670 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.42-9.44 9.42m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.6l6.01-1.58a11.32 11.32 0 0 0 5.43 1.38h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.030-1.18-5.88-3.32-8.02"/></svg>
+              </span>
+            </a>
+
+            <div class="modes">
+              <span class="modes__row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Consultório em Fortaleza
+              </span>
+              <span class="modes__row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                Atendimento online
+              </span>
+            </div>
+          </div>
+
+          <p class="credential reveal" style="--d:560ms">CRN-11 00000 · site demonstrativo</p>
+        </div>
+
+        <!-- Timecode + Especialidades sincronizadas -->
+        <div class="hero__hud reveal" style="--d:480ms">
+          <span class="timecode" aria-hidden="true">
+            <span class="dot"></span>
+            <span><b data-time>0.0s</b> / <span data-duration>—</span></span>
+          </span>
+          <ul class="pillars" aria-label="Áreas de atuação">
+            <li class="pillar is-active" data-pillar="0"><span class="pillar__n">01</span><span class="pillar__t">Ganho de massa</span></li>
+            <li class="pillar" data-pillar="1"><span class="pillar__n">02</span><span class="pillar__t">Emagrecimento</span></li>
+            <li class="pillar" data-pillar="2"><span class="pillar__n">03</span><span class="pillar__t">Performance</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Trilho de progresso vertical -->
+      <div class="rail" aria-hidden="true">
+        <span class="rail__label rail__label--top">00</span>
+        <span class="rail__fill"></span>
+        <span class="rail__head"></span>
+        <span class="rail__label rail__label--bot" data-rail-end>05</span>
+      </div>
+
+      <!-- Indicador de rolagem -->
+      <div class="scroll-cue reveal" style="--d:760ms" aria-hidden="true">
+        <span>Role</span>
+        <span class="scroll-cue__line"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Botão flutuante WhatsApp -->
+  <a class="wa-float" href="https://wa.me/5585900000000?text=Ol%C3%A1%2C%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" aria-label="Conversar com Marina Albuquerque no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.750-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.39 9.39 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.670 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.42-9.44 9.42m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.6l6.01-1.58a11.32 11.32 0 0 0 5.43 1.38h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.030-1.18-5.88-3.32-8.02"/></svg>
+    <span class="wa-float__status" aria-hidden="true"></span>
+    <span class="wa-float__tip">Agende sua consulta</span>
+  </a>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const root     = document.documentElement;
+    const track    = document.querySelector('[data-scroll-track]');
+    const stage    = track.querySelector('.hero__stage');
+    const video    = document.getElementById('heroVideo');
+    const videoBg  = document.getElementById('heroVideoBg');
+    const timeEl   = track.querySelector('[data-time]');
+    const durEl    = track.querySelector('[data-duration]');
+    const railEnd  = track.querySelector('[data-rail-end]');
+    const pillars  = [...track.querySelectorAll('[data-pillar]')];
+    const reduced  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mobileMQ = window.matchMedia('(max-width: 767px)');
+
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+    /* ---------- Estado ---------- */
+    let duration   = 0;
+    let frameStep  = 1 / 24;
+    let targetT    = 0;
+    let currentT   = 0;
+    let lastSetT   = -1;
+    let ready      = false;
+    let bgReady    = false;
+    let rafId      = 0;
+    let trackTop   = 0;
+    let trackRange = 1;
+    const LERP     = reduced ? 1 : 0.085; // inércia suave para fluidez cinematográfica
+
+    /* ---------- Intro ---------- */
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-loaded')));
+
+    /* ---------- Medidas do trilho de rolagem ---------- */
+    function measure() {
+      const rect = track.getBoundingClientRect();
+      trackTop   = rect.top + window.scrollY;
+      trackRange = Math.max(1, track.offsetHeight - stage.offsetHeight);
+    }
+
+    function scrollProgress() {
+      return clamp((window.scrollY - trackTop) / trackRange, 0, 1);
+    }
+
+    /* ---------- UI sincronizada ao progresso ---------- */
+    let lastPillar = -1;
+    function paintUI(p) {
+      track.style.setProperty('--p', p.toFixed(4));
+      track.style.setProperty('--cue', (1 - clamp(p / 0.06, 0, 1)).toFixed(3));
+
+      const idx = Math.min(2, Math.floor(p * 3));
+      if (idx !== lastPillar) {
+        pillars.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+        lastPillar = idx;
+      }
+
+      if (duration) timeEl.textContent = currentT.toFixed(1) + 's';
+    }
+
+    /* ---------- Loop de renderização ---------- */
+    function tick() {
+      rafId = 0;
+
+      const p = scrollProgress();
+      targetT = p * Math.max(0, duration - frameStep * 0.5);
+
+      const diff = targetT - currentT;
+      currentT = Math.abs(diff) < 0.0004 ? targetT : currentT + diff * LERP;
+
+      if (ready && !video.seeking && Math.abs(currentT - lastSetT) >= frameStep * 0.35) {
+        lastSetT = currentT;
+        video.currentTime = currentT;
+        if (videoBg && bgReady && !mobileMQ.matches && !videoBg.seeking) {
+          videoBg.currentTime = currentT;
+        }
+      }
+
+      paintUI(p);
+
+      if (Math.abs(targetT - currentT) > 0.0004 || (ready && Math.abs(video.currentTime - currentT) > frameStep * 0.6)) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function requestTick() {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    /* ---------- Carregamento do vídeo na memória (Blob compartilhado entre principal e fundo) ---------- */
+    async function loadVideo() {
+      const src = video.dataset.src;
+      let url = src;
+      try {
+        if (location.protocol.startsWith('http')) {
+          const res = await fetch(src);
+          if (!res.ok) throw new Error(res.status);
+          const blob = await res.blob();
+          url = URL.createObjectURL(blob);
+        }
+      } catch (_) { url = src; }
+
+      video.src = url;
+      video.load();
+
+      if (videoBg) {
+        videoBg.src = url;
+        videoBg.load();
+      }
+    }
+
+    video.addEventListener('loadedmetadata', () => {
+      duration = Number.isFinite(video.duration) ? video.duration : 0;
+      const q = video.getVideoPlaybackQuality && video.getVideoPlaybackQuality();
+      frameStep = 1 / 24;
+      if (q && q.totalVideoFrames > 1 && duration) frameStep = duration / q.totalVideoFrames;
+
+      durEl.textContent = duration.toFixed(1) + 's';
+      railEnd.textContent = String(Math.round(duration)).padStart(2, '0');
+    });
+
+    video.addEventListener('loadeddata', () => {
+      const prime = video.play();
+      const finish = () => {
+        video.pause();
+        ready = true;
+        currentT = targetT = scrollProgress() * Math.max(0, duration - frameStep * 0.5);
+        lastSetT = -1;
+        video.currentTime = currentT;
+        if (videoBg && bgReady && !mobileMQ.matches) {
+          videoBg.currentTime = currentT;
+        }
+        root.classList.add('is-video-ready');
+        requestTick();
+      };
+      if (prime && prime.then) prime.then(finish).catch(finish); else finish();
+    }, { once: true });
+
+    if (videoBg) {
+      videoBg.addEventListener('loadeddata', () => {
+        const primeBg = videoBg.play();
+        const finishBg = () => {
+          videoBg.pause();
+          bgReady = true;
+          if (!mobileMQ.matches) {
+            videoBg.currentTime = currentT;
+          }
+        };
+        if (primeBg && primeBg.then) primeBg.then(finishBg).catch(finishBg); else finishBg();
+      }, { once: true });
+    }
+
+    video.addEventListener('seeked', requestTick);
+
+    /* ---------- Eventos ---------- */
+    window.addEventListener('scroll', requestTick, { passive: true });
+    window.addEventListener('resize', () => { measure(); requestTick(); });
+    window.addEventListener('load', () => { measure(); requestTick(); });
+    if (mobileMQ.addEventListener) mobileMQ.addEventListener('change', () => {
+      measure();
+      if (videoBg && bgReady && !mobileMQ.matches) videoBg.currentTime = currentT;
+      requestTick();
+    });
+
+    measure();
+    paintUI(scrollProgress());
+    loadVideo();
+  })();
+  </script>
+</body>
+</html>
