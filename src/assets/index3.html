@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEAMJM — Comunidade de Nutrição e Emagrecimento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<meta name="disabled-font-classes" content="font-roboto,font-montserrat,font-poppins,font-playfair,font-instrument-serif,font-merriweather,font-bricolage,font-space-grotesk,font-work-sans,font-pt-serif,font-geist-mono,font-space-mono,font-quicksand,font-manrope,font-nunito,font-jakarta">
+<link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">
+.font-geist {
+font-family: 'Geist', sans-serif !important;
+}
+.gradient-title {
+background: linear-gradient(135deg, #ffffff 0%, #ff69b4 50%, #ffffff 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+.gradient-title-alt {
+background: linear-gradient(to right, #ffffff 30%, #ff69b4 50%, #ffffff 70%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+</style></head>
+
+<body class="min-h-screen antialiased overflow-x-hidden text-white bg-neutral-950" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';">
+  
+  <!-- Background with darker overlay -->
+  <div class="fixed top-0 w-full h-screen -z-10">
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/16bfc44e-d953-417a-8e0c-d2f4103de2b3_3840w.jpg');"></div>
+    <!-- Dark overlay for better text readability -->
+    <div class="absolute inset-0 bg-black/70"></div>
+    <!-- Gradient mask -->
+    <div class="absolute inset-0" style="mask-image: linear-gradient(to bottom, transparent, black 5%, black 75%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 5%, black 75%, transparent)"></div>
+  </div>
+
+  <style class="">
+  @keyframes scrollBlur {
+    0% {
+      filter: blur(0px) brightness(1);
+      transform: scale(1);
+    }
+    100% {
+      filter: blur(20px) brightness(0.4);
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes fadeSlideIn {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+      filter: blur(8px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0px);
+    }
+  }
+</style>
+
+<script class="">
+  (function () {
+    const style = document.createElement("style");
+    style.textContent = `
+      .animate-on-scroll { animation-play-state: paused !important; }
+      .animate-on-scroll.animate { animation-play-state: running !important; }
+    `;
+    document.head.appendChild(style);
+
+    const once = true;
+
+    if (!window.__inViewIO) {
+      window.__inViewIO = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("animate");
+            if (once) window.__inViewIO.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2, rootMargin: "0px 0px -10% 0px" });
+    }
+
+    window.initInViewAnimations = function (selector = ".animate-on-scroll") {
+      document.querySelectorAll(selector).forEach((el) => {
+        window.__inViewIO.observe(el);
+      });
+    };
+
+    document.addEventListener("DOMContentLoaded", () => initInViewAnimations());
+  })();
+</script>
+
+  
+  <!-- Navigation -->
+  <header class="z-50 relative" style="background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);">
+  <div class="lg:px-8 max-w-7xl mr-auto ml-auto pr-6 pl-6">
+    <div class="flex h-20 items-center justify-between">
+      <a href="/" class="flex items-center">
+        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/f44989f9-99d0-4739-a19d-6fd4e1a4f879_320w.png" alt="TEAMJM Logo" class="h-20 w-auto">
+    </a>
+      
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="#sobre" class="hover:text-white/90 transition text-sm font-normal text-white/80 font-geist">Sobre</a>
+        <a href="#beneficios" class="hover:text-white/90 transition text-sm font-normal text-white/80 font-geist">Benefícios</a>
+        <a href="#depoimentos" class="hover:text-white/90 transition text-sm font-normal text-white/80 font-geist">Depoimentos</a>
+        <a href="#planos" class="hover:text-white/90 transition text-sm font-normal text-white/80 font-geist">Planos</a>
+        <button class="inline-flex gap-2 transition hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 text-sm font-normal text-white/90 font-geist bg-white/10 border-white/10 border rounded-full pt-2 pr-4 pb-2 pl-4 backdrop-blur items-center">
+          Entrar na Comunidade
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-button" class="lg:hidden inline-flex transition hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 text-sm font-normal text-white/90 font-geist bg-white/10 border-white/10 border rounded-full pt-2 pr-4 pb-2 pl-4 backdrop-blur gap-x-2 gap-y-2 items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" id="menu-icon" class="lucide lucide-menu w-[16px] h-[16px]" style="width: 16px; height: 16px; color: rgb(255, 255, 255);"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" id="close-icon" class="lucide lucide-x w-[16px] h-[16px] hidden" style="width: 16px; height: 16px; color: rgb(255, 255, 255);"><path d="m18 6-12 12"></path><path d="m6 6 12 12"></path></svg>
+        <span id="menu-text">Menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-menu" class="lg:hidden fixed inset-0 bg-black/95 backdrop-blur-xl z-50 opacity-0 invisible transition-all duration-300 ease-out">
+      <div class="flex flex-col h-full pt-6 pb-8 px-6">
+        <div class="flex justify-end mb-8">
+          <button id="mobile-close-button" class="inline-flex transition hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 text-sm font-normal text-white/90 font-geist bg-white/10 border-white/10 border rounded-full pt-3 pr-3 pb-3 pl-3 backdrop-blur">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" style="color: rgb(255, 255, 255);"><path d="m18 6-12 12"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </div>
+        
+        <nav class="flex-1">
+          <div class="space-y-6">
+            <a href="#sobre" class="block hover:text-white transition text-2xl font-normal text-white/80 font-geist">Sobre</a>
+            <a href="#beneficios" class="block hover:text-white transition text-2xl font-normal text-white/80 font-geist">Benefícios</a>
+            <a href="#depoimentos" class="block hover:text-white transition text-2xl font-normal text-white/80 font-geist">Depoimentos</a>
+            <a href="#planos" class="block text-2xl font-normal text-white/80 hover:text-white transition font-geist">Planos</a>
+          </div>
+          
+          <div class="mt-12 pt-8 border-t border-white/10">
+            <button class="w-full inline-flex gap-2 transition hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 text-base font-normal text-white/90 font-geist bg-white/10 border-white/10 border rounded-full pt-3 pr-6 pb-3 pl-6 backdrop-blur items-center justify-center">
+              Entrar na Comunidade
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <script class="">
+      (function() {
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileCloseButton = document.getElementById('mobile-close-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+        const menuText = document.getElementById('menu-text');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+          isMenuOpen = !isMenuOpen;
+          
+          if (isMenuOpen) {
+            mobileMenu.classList.remove('opacity-0', 'invisible');
+            mobileMenu.classList.add('opacity-100', 'visible');
+            menuIcon.classList.add('hidden');
+            closeIcon.classList.remove('hidden');
+            menuText.textContent = 'Fechar';
+            document.body.style.overflow = 'hidden';
+          } else {
+            mobileMenu.classList.remove('opacity-100', 'visible');
+            mobileMenu.classList.add('opacity-0', 'invisible');
+            menuIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+            menuText.textContent = 'Menu';
+            document.body.style.overflow = '';
+          }
+        }
+
+        mobileMenuButton.addEventListener('click', toggleMenu);
+        mobileCloseButton.addEventListener('click', toggleMenu);
+
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            if (isMenuOpen) {
+              toggleMenu();
+            }
+          });
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && isMenuOpen) {
+            toggleMenu();
+          }
+        });
+
+        mobileMenu.addEventListener('click', (e) => {
+          if (e.target === mobileMenu && isMenuOpen) {
+            toggleMenu();
+          }
+        });
+      })();
+    </script>
+  </div>
+</header>
+
+  <!-- Hero -->
+  <section class="flex min-h-[90vh] z-20 relative items-end" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'">
+    <div class="lg:px-8 max-w-7xl mr-auto ml-auto pt-20 pr-6 pb-20 pl-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 lg:gap-16 animate-[fadeInUp_1s_ease-out_0.2s_forwards] opacity-0 gap-x-12 gap-y-12 items-center">
+        <!-- Left Column - Heading -->
+        <div class="order-1 opacity-0 animate-[slideInBlur_1.2s_ease-out_0.4s_forwards]" style="transform: translateY(30px); filter: blur(10px);">
+          <h1 class="sm:text-7xl lg:text-8xl xl:text-8xl leading-[0.95] text-6xl font-semibold tracking-tighter font-geist gradient-title">Transforme sua relação com a comida.</h1>
+        </div>
+
+        <!-- Right Column - Content -->
+        <div class="order-2 lg:order-2">
+          <div class="flex gap-3 animate-[fadeInSlide_0.8s_ease-out_0.6s_forwards] text-xs text-white/80 opacity-0 mb-6 gap-x-3 gap-y-3 items-center" style="transform: translateX(20px);">
+            <div class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 backdrop-blur border border-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-[14px] h-[14px] text-slate-50" data-icon-replaced="true" style="width: 14px; height: 14px;">
+                <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" class="">
+                </path>
+              </svg>
+              
+              <span class="font-medium text-white font-geist">5.0</span>
+              <span class="text-white/70 font-geist">avaliação</span>
+            </div>
+            <div class="hidden md:block w-px h-4 bg-white/20"></div>
+            <span class="hidden md:inline font-normal font-geist text-white/80">Mais de 2mil pessoas transformadas</span>
+          </div>
+
+          <p class="sm:text-xl leading-relaxed animate-[fadeInUp_0.8s_ease-out_0.8s_forwards] text-lg text-white font-geist opacity-0 mb-8" style="transform: translateY(20px); filter: blur(5px)">Entre para a JMCLUB e faça parte de uma comunidade exclusiva com conteúdos, lives, mentorias e suporte contínuo da nutri Julia Mara para alcançar seus objetivos de saúde e emagrecimento.</p>
+
+          <div class="border-t border-white/10 pt-6 mb-6 opacity-0 animate-[fadeInScale_0.8s_ease-out_1s_forwards]" style="transform: translateX(20px);">
+            <div class="flex justify-center gap-4 gap-x-4 gap-y-4 items-center">
+              <div class="relative inline-block group rounded-full">
+                <button class="animate-[slideInBlur_0.8s_ease-out_1.2s_forwards] z-10 overflow-hidden transition-[transform] duration-150 ease-out active:scale-[0.98] hover:bg-white/15 text-white bg-white/10 opacity-0 border-white/20 border rounded-full pt-3 pr-6 pb-3 pl-6 relative shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] cursor-pointer" style="--x: 199.6484375px; --y: 12px; --o: 0; filter: blur(8px);" onmousemove="btnMove(event)" onmouseenter="this.style.setProperty('--o','1')" onmouseleave="this.style.setProperty('--o','0')" onclick="window.location.href='#planos'" role="button">
+            <span class="inline-flex items-center gap-2 font-normal font-geist z-10 rounded-full relative">Quero fazer parte<svg class="h-5 w-5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 rounded-full" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7" class="rounded-full"></path>
+              </svg></span>
+            <span class="pointer-events-none absolute bottom-0 left-1/2 right-1/2 h-px bg-gradient-to-r from-transparent via-white to-transparent opacity-80 transition-[left,right] duration-500 ease-out group-hover:left-0 group-hover:right-0 rounded-full"></span>
+            <span class="glow pointer-events-none absolute inset-0 -z-10 rounded-full" aria-hidden="true"></span>
+          </button>
+                <span class="pointer-events-none absolute -bottom-3 left-1/2 z-0 h-6 w-44 -translate-x-1/2 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 rounded-full" style="background: radial-gradient(60% 100% at 50% 50%, rgba(255,255,255,.55), rgba(255,255,255,.28) 35%, transparent 70%); filter: blur(10px) saturate(120%);" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-white/10 pt-4 opacity-0 animate-[fadeInUp_0.6s_ease-out_1.6s_forwards]" style="transform: translateX(20px);">
+            <p class="text-sm text-white/60 font-geist">Comunidade exclusiva com acompanhamento nutricional personalizado.</p>
+          </div>
+        </div>
+
+        <style class="">
+          @keyframes fadeInUp {
+            from {
+              opacity: 0;
+              transform: translateY(30px);
+              filter: blur(8px);
+            }
+
+            to {
+              opacity: 1;
+              transform: translateY(0);
+              filter: blur(0px);
+            }
+          }
+
+          @keyframes slideInBlur {
+            from {
+              opacity: 0;
+              transform: translateX(-30px);
+              filter: blur(8px);
+            }
+
+            to {
+              opacity: 1;
+              transform: translateX(0);
+              filter: blur(0px);
+            }
+          }
+
+          @keyframes fadeInSlide {
+            from {
+              opacity: 0;
+              transform: translateX(20px);
+              filter: blur(4px);
+            }
+
+            to {
+              opacity: 1;
+              transform: translateX(0);
+              filter: blur(0px);
+            }
+          }
+
+          @keyframes fadeInScale {
+            from {
+              opacity: 0;
+              transform: scale(0.95);
+              filter: blur(3px);
+            }
+
+            to {
+              opacity: 1;
+              transform: scale(1);
+              filter: blur(0px);
+            }
+          }
+        </style>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transformações -->
+  <section id="depoimentos" class="z-20 border-white/10 border-t relative bg-black/40 backdrop-blur-sm">
+    <div class="lg:px-8 max-w-7xl mr-auto ml-auto pt-16 pr-6 pb-16 pl-6">
+      <div class="text-center max-w-3xl mr-auto ml-auto">
+        <span class="inline-flex items-center gap-2 text-[11px] uppercase animate-on-scroll text-white/80 tracking-widest font-geist bg-white/5 border-white/10 border rounded-full pt-1 pr-3 pb-1 pl-3" style="animation: 1s ease-out 0.1s 1 normal both running fadeSlideIn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles h-3.5 w-3.5"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4" class=""></path><circle cx="4" cy="20" r="2" class=""></circle></svg> Transformações Reais</span>
+        <h2 class="sm:text-5xl animate-on-scroll text-3xl font-semibold tracking-tight font-geist mt-4 gradient-title-alt" style="animation: fadeSlideIn 1.0s ease-out 0.1s both">Resultados dos nossos alunos</h2>
+        <p class="leading-relaxed animate-on-scroll text-white/80 font-geist mt-3" style="animation: 1s ease-out 0.3s 1 normal both running fadeSlideIn">Milhares de pessoas já transformaram suas vidas com o método exclusivo da Julia Mara. Veja alguns dos resultados incríveis alcançados pelos alunos da JMCLUB.</p>
+      </div>
+
+      <div class="mt-6">
+        <div class="overflow-hidden animate-on-scroll bg-white/5 border-white/10 border rounded-2xl relative" style="animation: fadeSlideIn 1.0s ease-out 0.6s both;">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1600&amp;q=80" alt="Transformação de alunas da TEAMJM" class="aspect-[16/9] w-full h-full object-cover" style="">
+          <div class="pointer-events-none absolute inset-0 ring-1 ring-white/10 rounded-2xl"></div>
+        </div>
+      </div>
+
+      <div class="flex animate-on-scroll mt-6 justify-center" style="animation: fadeSlideIn 1.0s ease-out 0.1s both;">
+        <a href="#planos" class="inline-flex items-center gap-2 hover:bg-white/10 transition text-sm font-medium text-white/90 border-white/10 border rounded-full pt-2 pr-4 pb-2 pl-4">Quero Me Transformar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- O que você recebe -->
+  <section id="beneficios" class="z-20 border-white/10 border-t relative bg-black/40 backdrop-blur-sm">
+    <div class="lg:px-8 max-w-7xl mr-auto ml-auto pt-16 pr-6 pb-16 pl-6">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-flex items-center gap-2 text-[11px] uppercase animate-on-scroll text-white/80 tracking-widest font-geist bg-white/5 border-white/10 border rounded-full pt-1 pr-3 pb-1 pl-3" style="animation: fadeSlideIn 1.0s ease-out 0.1s both"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="heart" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(255, 255, 255);"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg> Conteúdo Exclusivo</span>
+        <h2 class="sm:text-5xl animate-on-scroll text-3xl font-semibold tracking-tight font-geist mt-4 gradient-title-alt" style="animation: 1s ease-out 0.2s 1 normal both running fadeSlideIn;">O que você recebe na JMCLUB</h2>
+        <p class="leading-relaxed animate-on-scroll text-white/80 font-geist mt-3" style="animation: 1s ease-out 0.3s 1 normal both running fadeSlideIn">Suporte completo para sua jornada de emagrecimento e saúde com acompanhamento profissional e uma comunidade motivadora ao seu lado.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 animate-on-scroll mt-12 gap-x-6 gap-y-6" style="animation: fadeSlideIn 1.0s ease-out 0.3s both">
+        <div class="group hover:bg-white/10 transition-colors bg-white/5 border-white/10 border rounded-xl pt-5 pr-5 pb-5 pl-5 backdrop-blur">
+          <div class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="book-open" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(255, 255, 255);"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+          </div>
+          <p class="font-medium tracking-tight font-geist mt-3 text-white">Material Educativo</p>
+          <p class="text-sm text-white/70 font-geist mt-1">E-books, planilhas e guias práticos sobre nutrição e emagrecimento.</p>
+        </div>
+
+        <div class="group hover:bg-white/10 transition-colors bg-white/5 border-white/10 border rounded-xl pt-5 pr-5 pb-5 pl-5 backdrop-blur">
+          <div class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="video" class="lucide lucide-video w-[20px] h-[20px]" data-icon-replaced="true" style="color: rgb(255, 255, 255); width: 20px; height: 20px">
+              <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path>
+              <rect x="2" y="6" width="14" height="12" rx="2"></rect>
+            </svg>
+          </div>
+          <p class="font-medium tracking-tight font-geist mt-3 text-white">Lives Exclusivas</p>
+          <p class="text-sm text-white/70 font-geist mt-1">Encontros ao vivo com a Julia Mara para tirar dúvidas e aprender mais.</p>
+        </div>
+
+        <div class="group hover:bg-white/10 transition-colors bg-white/5 border-white/10 border rounded-xl pt-5 pr-5 pb-5 pl-5 backdrop-blur">
+          <div class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="users" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(255, 255, 255);"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <p class="font-medium tracking-tight font-geist mt-3 text-white">Comunidade Ativa</p>
+          <p class="text-sm text-white/70 font-geist mt-1">Grupo privado com pessoas que compartilham os mesmos objetivos que você.</p>
+        </div>
+
+        <div class="group hover:bg-white/10 transition-colors bg-white/5 border-white/10 border rounded-xl pt-5 pr-5 pb-5 pl-5 backdrop-blur">
+          <div class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="clipboard-list" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(255, 255, 255);"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>
+          </div>
+          <p class="font-medium tracking-tight font-geist mt-3 text-white">Planos Alimentares</p>
+          <p class="text-sm text-white/70 font-geist mt-1">Cardápios semanais personalizados e receitas saudáveis e práticas.</p>
+        </div>
+      </div>
+      
+      <div class="flex animate-on-scroll mt-8 justify-center" style="animation: fadeSlideIn 1.0s ease-out 0.9s both">
+        <a href="#planos" class="inline-flex items-center gap-2 hover:bg-white/10 transition text-sm font-medium text-white/90 font-geist border-white/10 border rounded-full pt-2 pr-4 pb-2 pl-4">Fazer Parte Agora</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre Julia Mara -->
+  <section id="sobre" class="z-20 border-white/10 border-t relative bg-black/40 backdrop-blur-sm">
+    <div class="lg:px-8 max-w-7xl mx-auto px-6 py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Left: Copy -->
+        <div class="animate-on-scroll" style="animation: fadeSlideIn 1.0s ease-out 0.1s both;">
+          <p class="uppercase text-xs text-white/60 tracking-widest font-geist" style="">Sua mentora</p>
+          <h2 class="sm:text-5xl text-3xl font-semibold tracking-tight font-geist mt-3 gradient-title-alt">Julia Mara - Nutricionista</h2>
+          <p class="leading-relaxed text-white/80 font-geist mt-4">Nutricionista formada e pós-graduada em Nutrição Clínica Funcional, com anos de experiência ajudando pessoas a alcançarem seus objetivos de saúde e emagrecimento.</p>
+
+          <div class="mt-8 space-y-3">
+            <div class="group flex hover:bg-white/10 transition-colors bg-white/5 border-white/10 border rounded-xl pt-4 pr-4 pb-4 pl-4 backdrop-blur items-center justify-between animate-on-scroll" style="animation: fadeSlideIn 1.0s ease-out 0.3s both;">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center sm:w-9 bg-white/5 w-16 h-9 border-white/10 border rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="award" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(255, 255, 255);"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg>
+              </span>
+                <div class="">
+                  <p class="font-medium tracking-tight font-geist text-white">Especialista em Emagrecimento</p>
+                  <p class="text-sm text-white/70 font-geist">Método comprovado com mais de 2 mil alunos</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="group flex hover:bg-white/10 transition-colors bg-white/5 border-white/10 border rounded-xl pt-4 pr-4 pb-4 pl-4 backdrop-blur items-center justify-between animate-on-scroll" style="animation: fadeSlideIn 1.0s ease-out 0.4s both;">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center sm:w-9 bg-white/5 w-16 h-9 border-white/10 border rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="graduation-cap" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(255, 255, 255);"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg>
+              </span>
+                <div class="">
+                  <p class="font-medium tracking-tight font-geist text-white">Formação Acadêmica</p>
+                  <p class="text-sm text-white/70 font-geist">Pós-graduada em Nutrição Clínica Funcional</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="group flex hover:bg-white/10 transition-colors bg-white/5 border-white/10 border rounded-xl pt-4 pr-4 pb-4 pl-4 backdrop-blur items-center justify-between animate-on-scroll" style="animation: fadeSlideIn 1.0s ease-out 0.5s both;">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center sm:w-9 bg-white/5 w-16 h-9 border-white/10 border rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="heart-handshake" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(255, 255, 255);"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"></path></svg>
+              </span>
+                <div class="">
+                  <p class="font-medium tracking-tight font-geist text-white">Atendimento Humanizado</p>
+                  <p class="text-sm text-white/70 font-geist">Cuidado individual com cada aluno da comunidade</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Image -->
+        <div class="relative animate-on-scroll" style="animation: fadeSlideIn 1.0s ease-out 0.2s both;">
+          <div class="relative overflow-hidden rounded-2xl border border-white/10">
+            <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800&amp;q=80" alt="Julia Mara Nutricionista" class="aspect-square w-full h-full object-cover" style="">
+            <div class="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-white/10"></div>
+          </div>
+
+          <div class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/40 backdrop-blur px-3 py-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="verified" class="lucide lucide-verified h-4 w-4 text-white/90">
+              <path d="M12 3c-1.2 0-2.4.6-3 1.7A3.6 3.6 0 0 0 4.6 9c-1 .6-1.7 1.8-1.7 3s.7 2.4 1.7 3c-.3 1.2 0 2.5 1 3.4.8.8 2.1 1.2 3.3 1 .6 1 1.8 1.6 3 1.6s2.4-.6 3-1.7c1.2.3 2.5 0 3.4-1 .8-.8 1.2-2 1-3.3 1-.6 1.6-1.8 1.6-3s-.6-2.4-1.7-3c.3-1.2 0-2.5-1-3.4a3.7 3.7 0 0 0-3.3-1c-.6-1-1.8-1.6-3-1.6Z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span class="text-xs font-medium text-white/90 font-geist">CRN Verificado</span>
+          </div>
+
+          <div class="absolute bottom-4 left-4 flex flex-col gap-2">
+            <div class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/40 backdrop-blur px-3 py-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="users-round" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(255, 255, 255);"><path d="M18 21a8 8 0 0 0-16 0"></path><circle cx="10" cy="8" r="5"></circle><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"></path></svg>
+              <span class="text-xs font-medium text-white/90 font-geist">+2mil alunos</span>
+            </div>
+            <div class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/40 backdrop-blur px-3 py-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="star" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(255, 255, 255);"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+              <span class="text-xs font-medium text-white/90 font-geist">5.0 de avaliação</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planos -->
+  <section id="planos" class="z-20 animate-on-scroll relative bg-black/40 backdrop-blur-sm" style="animation: fadeSlideIn 1.0s ease-out 0.1s both;">
+    <div class="lg:px-8 max-w-7xl mr-auto ml-auto pt-8 pr-6 pb-20 pl-6">
+      <div class="mb-8 text-center">
+        <div class="animate-on-scroll" style="animation: fadeSlideIn 1.0s ease-out 0.2s both;">
+          <h2 class="sm:text-4xl text-3xl font-semibold tracking-tight font-geist gradient-title-alt" style="">Escolha seu plano</h2>
+          <p class="text-white/80 font-geist mt-2">Entre para a JMCLUB e comece sua transformação hoje mesmo</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <!-- Mensal -->
+        <div class="hover:bg-white/10 transition-colors bg-white/5 h-full border-white/10 border rounded-2xl pt-5 pr-5 pb-5 pl-5 backdrop-blur animate-on-scroll" style="animation: fadeSlideIn 1.0s ease-out 0.4s both;">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="calendar" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(255, 255, 255);"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg>
+            </div>
+            <div class="">
+              <p class="text-lg font-medium tracking-tight font-geist text-white">Plano Mensal</p>
+              <p class="text-sm text-white/70 font-geist">Compromisso flexível</p>
+            </div>
+          </div>
+          
+          <div class="mb-4">
+            <p class="text-3xl font-semibold tracking-tight font-geist text-white">R$ 97<span class="text-base font-normal text-white/70">/mês</span></p>
+          </div>
+
+          <ul class="mt-4 space-y-2 mb-6">
+            <li class="flex items-center gap-2 text-sm text-white/90"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-white/90">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg> Acesso total à comunidade</li>
+            <li class="flex items-center gap-2 text-sm text-white/90"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-white/90">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg> Lives exclusivas</li>
+            <li class="flex items-center gap-2 text-sm text-white/90"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-white/90">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg> Material educativo</li>
+            <li class="flex items-center gap-2 text-sm text-white/90"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-white/90">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg> Cardápios semanais</li>
+          </ul>
+          <div class="mt-5">
+            <button class="w-full inline-flex justify-center hover:bg-white/10 transition text-sm font-medium text-white/90 border-white/10 border rounded-full pt-3 pr-4 pb-3 pl-4 gap-x-2 gap-y-2 items-center">Assinar Agora</button>
+          </div>
+        </div>
+
+        <!-- Trimestral (Destaque) -->
+        <div class="hover:bg-white/15 transition-colors bg-white/10 h-full border-white/20 border-2 rounded-2xl pt-5 pr-5 pb-5 pl-5 backdrop-blur animate-on-scroll relative" style="animation: fadeSlideIn 1.0s ease-out 0.5s both;">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+            <span class="inline-flex items-center gap-1 text-xs uppercase tracking-wider font-medium bg-white text-black rounded-full px-3 py-1">Mais Popular</span>
+          </div>
+          
+          <div class="flex items-center gap-3 mb-4">
+            <div class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="zap" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(255, 255, 255);"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg>
+            </div>
+            <div class="">
+              <p class="text-lg font-medium tracking-tight font-geist text-white">Plano Trimestral</p>
+              <p class="text-sm text-white/70 font-geist">Melhor custo-benefício</p>
+            </div>
+          </div>
+          
+          <div class="mb-4">
+            <p class="text-3xl font-semibold tracking-tight font-geist text-white">R$ 247<span class="text-base font-normal text-white/70">/3 meses</span></p>
+            <p class="text-sm text-green-400 font-geist mt-1">Economize R$ 44</p>
+          </div>
+
+          <ul class="mt-4 space-y-2 mb-6">
+            <li class="flex items-center gap-2 text-sm text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-white">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg> Tudo do plano mensal</li>
+            <li class="flex items-center gap-2 text-sm text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-white">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg> Bônus: E-book exclusivo</li>
+            <li class="flex items-center gap-2 text-sm text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-white">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg> Bônus: Planilhas de treino</li>
+            <li class="flex items-center gap-2 text-sm text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-white">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg> Atendimento prioritário</li>
+          </ul>
+          <div class="mt-5">
+            <button class="w-full inline-flex justify-center bg-white text-black hover:bg-white/90 transition text-sm font-medium border-white/20 border rounded-full pt-3 pr-4 pb-3 pl-4 gap-x-2 gap-y-2 items-center">Assinar Agora</button>
+          </div>
+        </div>
+
+        <!-- Semestral -->
+        <div class="hover:bg-white/10 transition-colors bg-white/5 h-full border-white/10 border rounded-2xl pt-5 pr-5 pb-5 pl-5 backdrop-blur animate-on-scroll" style="animation: fadeSlideIn 1.0s ease-out 0.6s both;">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="crown" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(255, 255, 255);"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"></path><path d="M5 21h14"></path></svg>
+            </div>
+            <div class="">
+              <p class="text-lg font-medium tracking-tight font-geist text-white">Plano Semestral</p>
+              <p class="text-sm text-white/70 font-geist">Máximo desconto</p>
+            </div>
+          </div>
+          
+          <div class="mb-4">
+            <p class="text-3xl font-semibold tracking-tight font-geist text-white">R$ 447<span class="text-base font-normal text-white/70">/6 meses</span></p>
+            <p class="text-sm text-green-400 font-geist mt-1">Economize R$ 135</p>
+          </div>
+
+          <ul class="mt-4 space-y-2 mb-6">
+            <li class="flex items-center gap-2 text-sm text-white/90"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-white/90">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg> Tudo do plano trimestral</li>
+            <li class="flex items-center gap-2 text-sm text-white/90"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-white/90">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg> Consultoria individual mensal</li>
+            <li class="flex items-center gap-2 text-sm text-white/90"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-white/90">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg> Bônus: Pack de receitas fit</li>
+            <li class="flex items-center gap-2 text-sm text-white/90"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-white/90">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg> Acesso VIP a eventos</li>
+          </ul>
+          <div class="mt-5">
+            <button class="w-full inline-flex justify-center hover:bg-white/10 transition text-sm font-medium text-white/90 border-white/10 border rounded-full pt-3 pr-4 pb-3 pl-4 gap-x-2 gap-y-2 items-center">Assinar Agora</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-8 animate-on-scroll" style="animation: fadeSlideIn 1.0s ease-out 0.7s both;">
+        <p class="text-sm text-white/70 font-geist">Garantia de 7 dias. Cancele quando quiser.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="relative z-20 border-white/10 border-t bg-black/60 backdrop-blur-sm">
+    <div class="lg:px-8 max-w-7xl mr-auto ml-auto pt-16 pr-6 pb-16 pl-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <!-- Brand + Newsletter -->
+        <div class="">
+          <a href="/" class="flex items-center">
+            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/67e4a478-c161-4aa9-8f5c-d5105eb4a630_320w.png" alt="TEAMJM Logo" class="h-20 w-auto object-cover">
+          </a>
+          <p class="text-sm text-white/70 font-geist mt-4">Comunidade exclusiva de nutrição e emagrecimento com Julia Mara.</p>
+          <form class="mt-6 flex items-center gap-2">
+            <input type="email" placeholder="Seu melhor e-mail" class="flex-1 rounded-full bg-white/5 border border-white/10 px-3.5 py-2 text-sm text-white/90 placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 font-geist">
+            <button class="inline-flex items-center gap-2 text-sm font-medium text-white/90 border border-white/10 rounded-full px-3.5 py-2 hover:bg-white/10 transition font-geist">
+            Enviar
+          </button>
+          </form>
+          <p class="text-xs text-white/50 font-geist mt-2">Receba dicas exclusivas de nutrição.</p>
+        </div>
+
+        <div class="">
+          <p class="text-xs uppercase tracking-widest text-white/60 font-geist">Navegação</p>
+          <ul class="mt-3 space-y-2">
+            <li class=""><a href="#sobre" class="hover:text-white/90 transition text-sm text-white/80 font-geist">Sobre</a></li>
+            <li class=""><a href="#beneficios" class="hover:text-white/90 transition text-sm text-white/80 font-geist">Benefícios</a></li>
+            <li class=""><a href="#depoimentos" class="hover:text-white/90 transition text-sm text-white/80 font-geist">Depoimentos</a></li>
+            <li class=""><a href="#planos" class="hover:text-white/90 transition text-sm text-white/80 font-geist">Planos</a></li>
+          </ul>
+        </div>
+
+        <div class="">
+          <p class="uppercase text-xs text-white/60 tracking-widest font-geist">Contato</p>
+          <ul class="mt-3 space-y-2">
+            <li class=""><a href="https://www.instagram.com/juliamaranutricionista" target="_blank" class="text-sm text-white/80 hover:text-white/90 transition font-geist">Instagram</a></li>
+            <li class=""><a href="https://juliamaranutricionista.com.br" target="_blank" class="text-sm text-white/80 hover:text-white/90 transition font-geist">Site Oficial</a></li>
+            <li class=""><a href="#" class="text-sm text-white/80 hover:text-white/90 transition font-geist">WhatsApp</a></li>
+          </ul>
+        </div>
+
+        <div class="">
+          <p class="uppercase text-xs text-white/60 tracking-widest font-geist">Legal</p>
+          <ul class="mt-3 space-y-2">
+            <li class=""><a href="#" class="text-sm text-white/80 hover:text-white/90 transition font-geist">Termos de Uso</a></li>
+            <li class=""><a href="#" class="text-sm text-white/80 hover:text-white/90 transition font-geist">Política de Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 border-t border-white/10 pt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <p class="text-xs text-white/60 font-geist">© 2026 JMCLUB - Julia Mara Nutricionista. Todos os direitos reservados.</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="https://www.instagram.com/juliamaranutricionista" target="_blank" class="inline-flex items-center gap-1 text-xs text-white/80 hover:text-white transition font-geist">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide h-3 w-3">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+            </svg>
+            Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  </body></html>
