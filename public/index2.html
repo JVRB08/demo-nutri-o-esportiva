@@ -4721,6 +4721,121 @@
       }
     }
 
+    .pc-mobile-gate {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      html,
+      body {
+        background: #0A0A09;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      body > :not(.pc-mobile-gate) {
+        display: none !important;
+      }
+
+      .pc-mobile-gate {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 24px;
+        background: #0A0A09;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .pc-mobile-gate::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(52% 46% at 50% 42%, rgba(245, 166, 35, 0.085) 0%, transparent 72%);
+      }
+
+      .pc-gate__card {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 440px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .pc-gate__logo {
+        width: 58px;
+        height: 38px;
+        margin-bottom: 18px;
+      }
+
+      .pc-gate__name {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: clamp(32px, 3vw, 40px);
+        font-weight: 400;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+      }
+
+      .pc-gate__name em {
+        font-style: italic;
+        color: #F5A623;
+      }
+
+      .pc-gate__rule {
+        display: block;
+        width: 44px;
+        height: 1px;
+        margin: 22px auto;
+        background: linear-gradient(90deg, transparent, rgba(245, 166, 35, 0.8), transparent);
+      }
+
+      .pc-gate__headline {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: clamp(22px, 2vw, 26px);
+        font-weight: 400;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+        color: #ffffff;
+      }
+
+      .pc-gate__sub {
+        margin: 10px 0 0;
+        max-width: 340px;
+        font-family: var(--font-body);
+        font-size: 14.5px;
+        font-weight: 300;
+        line-height: 1.55;
+        color: rgba(255, 255, 255, 0.64);
+      }
+
+      .pc-gate__qr-wrap {
+        margin-top: 30px;
+        padding: 16px;
+        border-radius: 22px;
+        background: #12110F;
+        border: 1px solid rgba(245, 166, 35, 0.34);
+        box-shadow:
+          0 28px 60px -24px rgba(0, 0, 0, 0.92),
+          0 0 0 1px rgba(245, 166, 35, 0.08);
+      }
+
+      .pc-gate__qr {
+        display: block;
+        width: 184px;
+        height: 184px;
+        border-radius: 10px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
 
       .reveal,
@@ -4936,6 +5051,39 @@
 </head>
 
 <body>
+
+  <!-- Tela exclusiva para PC (>= 768px) — redireciona para o celular via QR code -->
+  <main class="pc-mobile-gate" aria-label="Versão mobile">
+    <div class="pc-gate__card">
+      <svg class="pc-gate__logo" viewBox="0 0 68 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="maGoldGate" x1="28" y1="6" x2="62" y2="39" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFECC2" />
+            <stop offset="52%" stop-color="#F5A623" />
+            <stop offset="100%" stop-color="#C97F12" />
+          </linearGradient>
+        </defs>
+        <path d="M5 7 H11.5 M5 38 H12.5 M33 38 H40.5" stroke="#FFFFFF" stroke-width="1.15" stroke-linecap="square" />
+        <path d="M8.5 7 V38" stroke="#FFFFFF" stroke-width="2.1" />
+        <path d="M9.2 7.2 L23 35.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="miter" />
+        <path d="M23 35.5 L36.8 7.2" stroke="#FFFFFF" stroke-width="1.15" />
+        <path d="M36.8 7 V38" stroke="#FFFFFF" stroke-width="2.3" />
+        <path d="M46.5 6.8 L32.2 38" stroke="url(#maGoldGate)" stroke-width="1.2" />
+        <path d="M46.2 6.8 L59 38" stroke="url(#maGoldGate)" stroke-width="2.45" />
+        <path d="M37.4 27.2 H54.4" stroke="url(#maGoldGate)" stroke-width="1.1" />
+        <path d="M29 38 H35.5 M55 38 H63" stroke="url(#maGoldGate)" stroke-width="1.15" stroke-linecap="square" />
+      </svg>
+
+      <h1 class="pc-gate__name">Marina <em>Albuquerque</em></h1>
+      <span class="pc-gate__rule" aria-hidden="true"></span>
+      <p class="pc-gate__headline">Este site foi pensado para o celular.</p>
+      <p class="pc-gate__sub">Aponte a câmera para o QR code e veja no seu telefone.</p>
+
+      <div class="pc-gate__qr-wrap">
+        <img class="pc-gate__qr" id="pcQrImg" alt="QR code para abrir o site no celular" width="184" height="184" />
+      </div>
+    </div>
+  </main>
 
   <!-- ===================================================================
        HEADER FIXO + MENU TELA CHEIA — APENAS MOBILE (< 768px)
@@ -6376,16 +6524,17 @@
             }
           }
         } else {
-          // No PC: mantém exatamente o scroll-scrub original
+          // No PC (>= 768px): exibe apenas a tela minimalista com QR code e não carrega vídeo
           if (mobileVideo) mobileVideo.pause();
-          if (!desktopScrollBound) {
-            window.addEventListener('scroll', requestTick, { passive: true });
-            desktopScrollBound = true;
+          if (video) video.pause();
+          const pcQrImg = document.getElementById('pcQrImg');
+          if (pcQrImg && !pcQrImg.dataset.loaded) {
+            pcQrImg.dataset.loaded = '1';
+            const targetUrl = window.location.href;
+            pcQrImg.src =
+              'https://api.qrserver.com/v1/create-qr-code/?size=360x360&ecc=M&margin=10&color=F5A623&bgcolor=12110F&data=' +
+              encodeURIComponent(targetUrl);
           }
-          smoothP = scrollProgress();
-          paintUI(smoothP);
-          loadDesktopVideo();
-          requestTick();
         }
       }
 
