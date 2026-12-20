@@ -5237,7 +5237,7 @@
 
           <div class="scroll-out" data-exit="3">
             <div class="actions reveal" style="--d:460ms">
-              <a class="btn-primary"
+              <a class="btn-primary" id="btnHeroWhatsapp"
                 href="https://wa.me/5585900000000?text=Ol%C3%A1%2C%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta."
                 target="_blank" rel="noopener">
                 Agendar pelo WhatsApp
@@ -7310,6 +7310,27 @@
           });
           window.addEventListener('scroll', syncFab, { passive: true });
           syncFab();
+        }
+
+        // Medição GA4 + GTM no clique do botão "Agendar pelo WhatsApp" da 1ª dobra (Hero)
+        const btnHeroWhatsapp = document.getElementById('btnHeroWhatsapp');
+        if (btnHeroWhatsapp) {
+          btnHeroWhatsapp.addEventListener('click', () => {
+            window.dataLayer = window.dataLayer || [];
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'click_agendar_whatsapp_hero', {
+                event_category: 'hero',
+                event_label: 'Agendar pelo WhatsApp (Hero)',
+                button_location: 'primeira_dobra',
+                transport_type: 'beacon'
+              });
+            }
+            window.dataLayer.push({
+              event: 'click_agendar_whatsapp_hero',
+              button_location: 'primeira_dobra',
+              button_text: 'Agendar pelo WhatsApp'
+            });
+          });
         }
 
         // Medição GA4 + GTM no clique do botão "Quero o Ritmo"
