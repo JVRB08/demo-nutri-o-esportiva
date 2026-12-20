@@ -5971,7 +5971,7 @@
             <li><span class="plan-card__check" aria-hidden="true">✓</span><span>Suporte pelo WhatsApp durante todo o acompanhamento</span></li>
           </ul>
           <div class="plan-card__cta">
-            <a class="btn-plan-featured"
+            <a class="btn-plan-featured" id="btnQueroRitmo"
               href="https://wa.me/5585900000000?text=Oi%2C%20Marina!%20Quero%20saber%20mais%20sobre%20o%20plano%20Ritmo."
               target="_blank" rel="noopener">
               Quero o Ritmo
@@ -7308,6 +7308,27 @@
           });
           window.addEventListener('scroll', syncFab, { passive: true });
           syncFab();
+        }
+
+        // Medição GA4 + GTM no clique do botão "Quero o Ritmo"
+        const btnQueroRitmo = document.getElementById('btnQueroRitmo');
+        if (btnQueroRitmo) {
+          btnQueroRitmo.addEventListener('click', () => {
+            window.dataLayer = window.dataLayer || [];
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'click_quero_ritmo', {
+                event_category: 'planos',
+                event_label: 'Quero o Ritmo',
+                plan_name: 'Ritmo',
+                transport_type: 'beacon'
+              });
+            }
+            window.dataLayer.push({
+              event: 'click_quero_ritmo',
+              plan_name: 'Ritmo',
+              button_text: 'Quero o Ritmo'
+            });
+          });
         }
       }
     })();
