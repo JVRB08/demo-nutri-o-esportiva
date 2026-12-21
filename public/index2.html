@@ -6142,6 +6142,173 @@
       .privacy-modal__body + .privacy-modal__body {
         margin-top: 10px;
       }
+
+      /* =========================================================
+         ETAPA 12 — MODAL DEMONSTRATIVA (WHATSAPP / INSTAGRAM)
+         Fundo grafite, bordas discretas, sem simular tela do app
+         ========================================================= */
+      .demo-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 220;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.76);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.28s ease;
+      }
+
+      .demo-modal.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .demo-modal__dialog {
+        width: 100%;
+        max-width: 360px;
+        padding: 24px 22px 22px;
+        border-radius: 20px;
+        background: #141414;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.92);
+        text-align: left;
+        transform: translateY(16px) scale(0.98);
+        transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .demo-modal.is-open .demo-modal__dialog {
+        transform: translateY(0) scale(1);
+      }
+
+      .demo-modal__top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .demo-modal__eyebrow {
+        display: block;
+        font-family: var(--font-body);
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #C5A875;
+      }
+
+      .demo-modal__close {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        margin: -10px -10px 0 0;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: transparent;
+        color: rgba(247, 244, 238, 0.78);
+        font-size: 20px;
+        line-height: 1;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .demo-modal__close:focus-visible,
+      .demo-modal__btn:focus-visible {
+        outline: 2px solid #F5A623;
+        outline-offset: 2px;
+      }
+
+      .demo-modal__title {
+        margin: 10px 0 0;
+        font-family: var(--font-heading);
+        font-size: 24px;
+        font-weight: 400;
+        line-height: 1.18;
+        letter-spacing: -0.015em;
+        color: #F7F4EE;
+      }
+
+      .demo-modal__desc {
+        margin: 12px 0 0;
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 300;
+        line-height: 1.58;
+        color: #B5B3AF;
+      }
+
+      .demo-modal__sample {
+        margin-top: 18px;
+        padding: 14px 15px;
+        border-radius: 12px;
+        background: #1B1A18;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-left: 2px solid #C5A875;
+      }
+
+      .demo-modal__sample-label {
+        display: block;
+        font-family: var(--font-body);
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #C5A875;
+      }
+
+      .demo-modal__sample-text {
+        margin: 6px 0 0;
+        font-family: var(--font-body);
+        font-size: 13.5px;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #F7F4EE;
+      }
+
+      .demo-modal__actions {
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .demo-modal__btn {
+        width: 100%;
+        min-height: 46px;
+        padding: 12px 18px;
+        border-radius: 12px;
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 500;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      }
+
+      .demo-modal__btn:active {
+        transform: scale(0.98);
+      }
+
+      .demo-modal__btn--primary {
+        background: #F7F4EE;
+        border: 1px solid #F7F4EE;
+        color: #111111;
+      }
+
+      .demo-modal__btn--secondary {
+        background: transparent;
+        border: 1px solid rgba(197, 168, 117, 0.45);
+        color: #F7F4EE;
+      }
     }
 
     /* =========================================================
@@ -6870,8 +7037,9 @@
 
     <div class="mob-menu__cta">
       <a class="btn-primary" data-meta-event="WhatsApp_Menu"
-        href="https://wa.me/5585900000000?text=Ol%C3%A1%2C%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta."
-        target="_blank" rel="noopener">
+        data-demo-channel="whatsapp" data-demo-origin="menu"
+        data-demo-message="Oi, Marina! Gostaria de agendar uma consulta."
+        href="#demo-atendimento">
         Agendar pelo WhatsApp
         <span class="btn-primary__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor">
@@ -6922,8 +7090,9 @@
         <div class="nav__right">
           <span class="nav__meta"><i></i>Fortaleza · CE — Online</span>
           <a class="btn-light"
-            href="https://wa.me/5585900000000?text=Ol%C3%A1%2C%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta."
-            target="_blank" rel="noopener">
+            data-demo-channel="whatsapp" data-demo-origin="hero"
+            data-demo-message="Oi, Marina! Gostaria de agendar uma consulta."
+            href="#demo-atendimento">
             Agendar
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
               stroke-linejoin="round" aria-hidden="true">
@@ -6963,8 +7132,9 @@
           <div class="scroll-out" data-exit="3">
             <div class="actions reveal" style="--d:460ms">
               <a class="btn-primary" id="btnHeroWhatsapp" data-meta-event="WhatsApp_Hero"
-                href="https://wa.me/5585900000000?text=Ol%C3%A1%2C%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta."
-                target="_blank" rel="noopener">
+                data-demo-channel="whatsapp" data-demo-origin="hero"
+                data-demo-message="Oi, Marina! Gostaria de agendar uma consulta."
+                href="#demo-atendimento">
                 Agendar pelo WhatsApp
                 <span class="btn-primary__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor">
@@ -7068,8 +7238,9 @@
 
       <div class="results__cta-wrap in-view" style="--d:380ms">
         <a class="results__cta"
-          href="https://wa.me/5585900000000?text=Ol%C3%A1%2C%20Marina!%20Quero%20conhecer%20o%20acompanhamento%20nutricional."
-          target="_blank" rel="noopener">
+          data-demo-channel="whatsapp" data-demo-origin="resultados"
+          data-demo-message="Oi, Marina! Quero conhecer o acompanhamento nutricional."
+          href="#demo-atendimento">
           Agendar pelo WhatsApp
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
             stroke-linejoin="round" aria-hidden="true">
@@ -7546,8 +7717,9 @@
             <span class="about__signature" aria-hidden="true">Marina Albuquerque</span>
             <div class="results__cta-wrap">
               <a class="btn-primary"
-                href="https://wa.me/5585900000000?text=Ol%C3%A1%2C%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta."
-                target="_blank" rel="noopener">
+                data-demo-channel="whatsapp" data-demo-origin="sobre"
+                data-demo-message="Oi, Marina! Gostaria de agendar uma consulta."
+                href="#demo-atendimento">
                 Agendar pelo WhatsApp
                 <span class="btn-primary__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor">
@@ -7801,8 +7973,9 @@
           </ul>
           <div class="plan-card__cta">
             <a class="btn-plan-outline" data-meta-event="WhatsApp_Plano_Largada"
-              href="https://wa.me/5585900000000?text=Oi%2C%20Marina!%20Quero%20saber%20mais%20sobre%20o%20plano%20Largada."
-              target="_blank" rel="noopener">
+              data-demo-channel="whatsapp" data-demo-origin="largada"
+              data-demo-message="Oi, Marina! Quero saber mais sobre o plano Largada."
+              href="#demo-atendimento">
               Quero começar
               <span class="btn-plan-outline__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor">
@@ -7844,8 +8017,9 @@
           </ul>
           <div class="plan-card__cta">
             <a class="btn-plan-featured" id="btnQueroRitmo" data-meta-event="WhatsApp_Plano_Ritmo"
-              href="https://wa.me/5585900000000?text=Oi%2C%20Marina!%20Quero%20saber%20mais%20sobre%20o%20plano%20Ritmo."
-              target="_blank" rel="noopener">
+              data-demo-channel="whatsapp" data-demo-origin="ritmo"
+              data-demo-message="Oi, Marina! Quero saber mais sobre o plano Ritmo."
+              href="#demo-atendimento">
               <span>Quero o Ritmo</span>
               <span class="btn-plan-featured__arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -7873,8 +8047,9 @@
           </ul>
           <div class="plan-card__cta">
             <a class="btn-plan-outline" data-meta-event="WhatsApp_Plano_Temporada"
-              href="https://wa.me/5585900000000?text=Oi%2C%20Marina!%20Quero%20saber%20mais%20sobre%20o%20plano%20Temporada."
-              target="_blank" rel="noopener">
+              data-demo-channel="whatsapp" data-demo-origin="temporada"
+              data-demo-message="Oi, Marina! Quero saber mais sobre o plano Temporada."
+              href="#demo-atendimento">
               Quero a Temporada
               <span class="btn-plan-outline__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor">
@@ -8192,8 +8367,9 @@
       </div>
 
       <a class="contact-row" data-meta-event="WhatsApp_Contato"
-        href="https://wa.me/5585900000000?text=Oi%2C%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta."
-        target="_blank" rel="noopener">
+        data-demo-channel="whatsapp" data-demo-origin="contato"
+        data-demo-message="Oi, Marina! Gostaria de saber mais sobre o atendimento presencial e online."
+        href="#demo-atendimento">
         <span class="contact-row__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path
@@ -8209,7 +8385,7 @@
         </span>
       </a>
 
-      <a class="contact-row" href="https://instagram.com/exemplo.nutri" target="_blank" rel="noopener">
+      <a class="contact-row" data-demo-channel="instagram" data-demo-origin="contato" href="#demo-instagram">
         <span class="contact-row__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
             stroke-linejoin="round">
@@ -8299,8 +8475,8 @@
 
     <div class="footer__social-row">
       <div class="footer__socials">
-        <a class="footer__social-btn" href="https://instagram.com/exemplo.nutri" target="_blank" rel="noopener"
-          aria-label="Instagram @exemplo.nutri">
+        <a class="footer__social-btn" data-demo-channel="instagram" data-demo-origin="footer"
+          href="#demo-instagram" aria-label="Instagram ilustrativo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
             stroke-linejoin="round" aria-hidden="true">
             <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
@@ -8309,8 +8485,9 @@
           </svg>
         </a>
         <a class="footer__social-btn" data-meta-event="WhatsApp_Rodape"
-          href="https://wa.me/5585900000000?text=Oi%2C%20Marina!%20Gostaria%20de%20saber%20mais%20sobre%20as%20consultas."
-          target="_blank" rel="noopener" aria-label="WhatsApp (85) 90000-0000">
+          data-demo-channel="whatsapp" data-demo-origin="footer"
+          data-demo-message="Oi, Marina! Gostaria de saber mais sobre as consultas."
+          href="#demo-atendimento" aria-label="WhatsApp demonstrativo">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path
               d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.750-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.39 9.39 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.670 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.42-9.44 9.42m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.6l6.01-1.58a11.32 11.32 0 0 0 5.43 1.38h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.030-1.18-5.88-3.32-8.02" />
@@ -8346,6 +8523,29 @@
     </div>
   </div>
 
+  <!-- Modal demonstrativa (Etapa 12 — WhatsApp e Instagram sem redirecionamento fictício) -->
+  <div class="demo-modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle"
+    aria-hidden="true">
+    <div class="demo-modal__dialog">
+      <div class="demo-modal__top">
+        <span class="demo-modal__eyebrow" id="demoModalEyebrow">MODO DEMONSTRATIVO</span>
+        <button type="button" class="demo-modal__close" id="demoModalClose" aria-label="Fechar janela">×</button>
+      </div>
+      <h3 class="demo-modal__title" id="demoModalTitle">Assim funcionaria o seu atendimento.</h3>
+      <p class="demo-modal__desc" id="demoModalDesc">
+        Em um site ativo, o paciente seria direcionado ao WhatsApp da nutricionista com uma mensagem pronta para iniciar o atendimento.
+      </p>
+      <div class="demo-modal__sample">
+        <span class="demo-modal__sample-label" id="demoModalSampleLabel">Exemplo de mensagem</span>
+        <p class="demo-modal__sample-text" id="demoModalSampleText">“Oi, Marina! Quero saber mais sobre o plano Ritmo.”</p>
+      </div>
+      <div class="demo-modal__actions">
+        <button type="button" class="demo-modal__btn demo-modal__btn--primary" id="demoModalContinue">Continuar explorando</button>
+        <button type="button" class="demo-modal__btn demo-modal__btn--secondary" id="demoModalQuote">Quero um site assim</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Botões flutuantes Mobile (< 768px): Voltar ao topo + WhatsApp circular -->
   <div class="mob-fab-stack" id="mobFabStack" aria-label="Atalhos rápidos">
     <button type="button" class="mob-fab-top" id="mobBackTop" aria-label="Voltar ao topo">
@@ -8355,8 +8555,9 @@
       </svg>
     </button>
     <a class="mob-fab-wa" data-meta-event="WhatsApp_Flutuante"
-      href="https://wa.me/5585900000000?text=Oi%2C%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta."
-      target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">
+      data-demo-channel="whatsapp" data-demo-origin="flutuante"
+      data-demo-message="Oi, Marina! Gostaria de agendar uma consulta."
+      href="#demo-atendimento" aria-label="Demonstrar atendimento pelo WhatsApp">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path
           d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.750-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.39 9.39 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.670 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.42-9.44 9.42m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.6l6.01-1.58a11.32 11.32 0 0 0 5.43 1.38h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.030-1.18-5.88-3.32-8.02" />
@@ -8366,8 +8567,9 @@
 
   <!-- Botão flutuante WhatsApp -->
   <a class="wa-float"
-    href="https://wa.me/5585900000000?text=Ol%C3%A1%2C%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta."
-    target="_blank" rel="noopener" aria-label="Conversar com Marina Albuquerque no WhatsApp">
+    data-demo-channel="whatsapp" data-demo-origin="flutuante"
+    data-demo-message="Oi, Marina! Gostaria de agendar uma consulta."
+    href="#demo-atendimento" aria-label="Demonstrar atendimento pelo WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path
         d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.750-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.39 9.39 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.670 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.42-9.44 9.42m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.6l6.01-1.58a11.32 11.32 0 0 0 5.43 1.38h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.030-1.18-5.88-3.32-8.02" />
@@ -9451,19 +9653,116 @@
           });
         }
 
-        // Meta Pixel: dispara evento padrão "Contact" + evento separado para cada botão de WhatsApp
-        document.addEventListener('click', (e) => {
-          const waLink = e.target && e.target.closest
-            ? e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]')
-            : null;
-          if (waLink && typeof window.fbq === 'function') {
-            const customEvent = waLink.dataset.metaEvent || 'WhatsApp_Outro';
-            window.fbq('track', 'Contact', { content_name: customEvent });
-            window.fbq('trackCustom', customEvent, {
-              button_text: (waLink.textContent || '').trim() || customEvent
+        // Etapa 12: Modal demonstrativa para botões de WhatsApp e Instagram da Marina (sem redirecionar a destinos fictícios)
+        const demoModal = document.getElementById('demoModal');
+        const demoModalTitle = document.getElementById('demoModalTitle');
+        const demoModalDesc = document.getElementById('demoModalDesc');
+        const demoModalSampleLabel = document.getElementById('demoModalSampleLabel');
+        const demoModalSampleText = document.getElementById('demoModalSampleText');
+        const demoModalClose = document.getElementById('demoModalClose');
+        const demoModalContinue = document.getElementById('demoModalContinue');
+        const demoModalQuote = document.getElementById('demoModalQuote');
+        let lastDemoTrigger = null;
+
+        function closeDemoModal(restoreFocus = true) {
+          if (!demoModal || !demoModal.classList.contains('is-open')) return;
+          demoModal.classList.remove('is-open');
+          demoModal.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('mob-menu-locked');
+          if (restoreFocus && lastDemoTrigger && typeof lastDemoTrigger.focus === 'function') {
+            lastDemoTrigger.focus();
+          }
+          lastDemoTrigger = null;
+        }
+
+        function openDemoModal(triggerEl) {
+          if (!demoModal) return;
+          lastDemoTrigger = triggerEl;
+
+          // Fecha o menu mobile caso o clique tenha vindo de dentro dele
+          const mobMenuEl = document.getElementById('mobMenu');
+          const mobMenuBtnEl = document.getElementById('mobMenuBtn');
+          if (mobMenuEl && mobMenuEl.classList.contains('is-open')) {
+            mobMenuEl.classList.remove('is-open');
+            mobMenuEl.setAttribute('aria-hidden', 'true');
+            if (mobMenuBtnEl) mobMenuBtnEl.setAttribute('aria-expanded', 'false');
+          }
+
+          const channel = triggerEl.dataset.demoChannel || 'whatsapp';
+          const origin = triggerEl.dataset.demoOrigin || 'site';
+          const msg = triggerEl.dataset.demoMessage || 'Oi, Marina! Gostaria de agendar uma consulta.';
+
+          if (channel === 'instagram') {
+            if (demoModalTitle) demoModalTitle.textContent = 'Assim funcionaria o seu Instagram.';
+            if (demoModalDesc) {
+              demoModalDesc.textContent = 'Em um site ativo, este link levaria o visitante diretamente ao perfil profissional da nutricionista no Instagram.';
+            }
+            if (demoModalSampleLabel) demoModalSampleLabel.textContent = 'Destino em um site ativo';
+            if (demoModalSampleText) demoModalSampleText.textContent = 'Perfil profissional da nutricionista no Instagram';
+          } else {
+            if (demoModalTitle) demoModalTitle.textContent = 'Assim funcionaria o seu atendimento.';
+            if (demoModalDesc) {
+              demoModalDesc.textContent = 'Em um site ativo, o paciente seria direcionado ao WhatsApp da nutricionista com uma mensagem pronta para iniciar o atendimento.';
+            }
+            if (demoModalSampleLabel) demoModalSampleLabel.textContent = 'Exemplo de mensagem';
+            if (demoModalSampleText) demoModalSampleText.textContent = '“' + msg + '”';
+          }
+
+          demoModal.classList.add('is-open');
+          demoModal.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('mob-menu-locked');
+          if (demoModalClose) demoModalClose.focus();
+
+          // Evento demonstrativo (não dispara Contact fictício no Meta Pixel)
+          window.dataLayer = window.dataLayer || [];
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'demo_whatsapp', {
+              channel: channel,
+              origin: origin,
+              transport_type: 'beacon'
             });
           }
+          window.dataLayer.push({
+            event: 'demo_whatsapp',
+            channel: channel,
+            origin: origin
+          });
+          if (typeof window.fbq === 'function') {
+            window.fbq('trackCustom', 'demo_whatsapp', {
+              channel: channel,
+              origin: origin
+            });
+          }
+        }
+
+        document.addEventListener('click', (e) => {
+          const demoTrigger = e.target && e.target.closest
+            ? e.target.closest('[data-demo-channel]')
+            : null;
+          if (!demoTrigger) return;
+          e.preventDefault();
+          openDemoModal(demoTrigger);
         });
+
+        if (demoModalClose) demoModalClose.addEventListener('click', () => closeDemoModal(true));
+        if (demoModalContinue) demoModalContinue.addEventListener('click', () => closeDemoModal(true));
+        if (demoModalQuote) {
+          demoModalQuote.addEventListener('click', () => {
+            closeDemoModal(false);
+            const devSection = document.getElementById('desenvolvedor') || document.getElementById('rodape');
+            if (devSection) {
+              devSection.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+            }
+          });
+        }
+        if (demoModal) {
+          demoModal.addEventListener('click', (e) => {
+            if (e.target === demoModal) closeDemoModal(true);
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && demoModal.classList.contains('is-open')) closeDemoModal(true);
+          });
+        }
 
         // Bloco "Usa caneta para emagrecer?" (Mobile < 768px) — unboxing automático ao entrar na tela + "Ver de novo"
         const penUnbox = document.getElementById('penUnbox');
