@@ -9819,45 +9819,66 @@
           }
         }
 
-        // Medição GA4 + GTM no clique do botão "Agendar pelo WhatsApp" da 1ª dobra (Hero)
-        const btnHeroWhatsapp = document.getElementById('btnHeroWhatsapp');
-        if (btnHeroWhatsapp) {
-          btnHeroWhatsapp.addEventListener('click', () => {
-            window.dataLayer = window.dataLayer || [];
-            if (typeof window.gtag === 'function') {
-              window.gtag('event', 'click_agendar_whatsapp_hero', {
-                event_category: 'hero',
-                event_label: 'Agendar pelo WhatsApp (Hero)',
-                button_location: 'primeira_dobra',
-                transport_type: 'beacon'
-              });
+        // =========================================================================
+        // ETAPA 15 — ARQUITETURA DE MENSURAÇÃO E ANALYTICS (SEM DUPLICIDADE / SEM PII)
+        // Separação total entre eventos demonstrativos (Marina) e comerciais reais (JV Bessa)
+        // =========================================================================
+        let lastDevOrigin = 'secao_autoral';
+
+        function trackAnalytics(eventName, params = {}, opts = {}) {
+          // GA4 / GTM: dispara 1 única vez via gtag() (que já escreve em window.dataLayer, evitando duplicidade)
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, Object.assign({}, params, { transport_type: 'beacon' }));
+          }
+          // Meta Pixel: eventos demonstrativos usam apenas trackCustom (nunca Contact/Lead)
+          if (typeof window.fbq === 'function') {
+            if (opts.metaStandard) {
+              window.fbq('track', opts.metaStandard, params);
+            } else if (opts.metaCustom !== false) {
+              window.fbq('trackCustom', eventName, params);
             }
-            window.dataLayer.push({
-              event: 'click_agendar_whatsapp_hero',
-              button_location: 'primeira_dobra',
-              button_text: 'Agendar pelo WhatsApp'
+          }
+        }
+
+        // Eventos comerciais reais do desenvolvedor (JV Bessa)
+        const devSectionEl = document.getElementById('desenvolvedor');
+        if (devSectionEl && 'IntersectionObserver' in window) {
+          let devViewed = false;
+          const devViewIO = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && !devViewed) {
+                devViewed = true;
+                trackAnalytics('developer_section_view', { origem: 'secao_autoral' }, { metaCustom: false });
+                devViewIO.unobserve(entry.target);
+              }
             });
+          }, { threshold: 0.35 });
+          devViewIO.observe(devSectionEl);
+        }
+
+        const menuDevLink = document.querySelector('#mobMenu a[href="#desenvolvedor"]');
+        if (menuDevLink) {
+          menuDevLink.addEventListener('click', () => {
+            lastDevOrigin = 'menu';
+            trackAnalytics('developer_quote_request', { origem: 'menu' }, { metaCustom: false });
           });
         }
 
-        // Medição GA4 + GTM no clique do botão "Quero o Ritmo"
-        const btnQueroRitmo = document.getElementById('btnQueroRitmo');
-        if (btnQueroRitmo) {
-          btnQueroRitmo.addEventListener('click', () => {
-            window.dataLayer = window.dataLayer || [];
-            if (typeof window.gtag === 'function') {
-              window.gtag('event', 'click_quero_ritmo', {
-                event_category: 'planos',
-                event_label: 'Quero o Ritmo',
-                plan_name: 'Ritmo',
-                transport_type: 'beacon'
-              });
-            }
-            window.dataLayer.push({
-              event: 'click_quero_ritmo',
-              plan_name: 'Ritmo',
-              button_text: 'Quero o Ritmo'
-            });
+        const footerDevLink = document.querySelector('#rodape a[href="#desenvolvedor"]');
+        if (footerDevLink) {
+          footerDevLink.addEventListener('click', () => {
+            lastDevOrigin = 'footer';
+            trackAnalytics('developer_quote_request', { origem: 'footer' }, { metaCustom: false });
+          });
+        }
+
+        // Botão comercial real "Quero um site assim" (#devWhatsappCta):
+        // GA4 -> developer_whatsapp_click | Meta Pixel -> evento padrão Contact com parâmetro origem
+        const devWhatsappCta = document.getElementById('devWhatsappCta');
+        if (devWhatsappCta) {
+          devWhatsappCta.addEventListener('click', () => {
+            const origem = lastDevOrigin || 'secao_autoral';
+            trackAnalytics('developer_whatsapp_click', { origem }, { metaStandard: 'Contact' });
           });
         }
 
@@ -9921,25 +9942,10 @@
           document.body.classList.add('mob-menu-locked');
           if (demoModalClose) demoModalClose.focus();
 
-          // Evento demonstrativo (não dispara Contact fictício no Meta Pixel)
-          window.dataLayer = window.dataLayer || [];
-          if (typeof window.gtag === 'function') {
-            window.gtag('event', 'demo_whatsapp', {
-              channel: channel,
-              origin: origin,
-              transport_type: 'beacon'
-            });
-          }
-          window.dataLayer.push({
-            event: 'demo_whatsapp',
-            channel: channel,
-            origin: origin
-          });
-          if (typeof window.fbq === 'function') {
-            window.fbq('trackCustom', 'demo_whatsapp', {
-              channel: channel,
-              origin: origin
-            });
+          // Evento demonstrativo (nunca dispara Contact ou Lead)
+          trackAnalytics('demo_whatsapp', { canal: channel, origem: origin });
+          if (origin === 'largada' || origin === 'ritmo' || origin === 'temporada') {
+            trackAnalytics('demo_plano', { plano: origin, origem: 'planos' });
           }
         }
 
@@ -9956,6 +9962,8 @@
         if (demoModalContinue) demoModalContinue.addEventListener('click', () => closeDemoModal(true));
         if (demoModalQuote) {
           demoModalQuote.addEventListener('click', () => {
+            lastDevOrigin = 'modal';
+            trackAnalytics('developer_quote_request', { origem: 'modal' }, { metaCustom: false });
             closeDemoModal(false);
             const devSection = document.getElementById('desenvolvedor') || document.getElementById('rodape');
             if (devSection) {
@@ -10050,8 +10058,6 @@
         const leadFlow = document.getElementById('leadFlow');
         const leadForm = document.getElementById('leadForm');
         const leadSteps = [...document.querySelectorAll('[data-lead-step]')];
-        const leadProgressFill = document.getElementById('leadProgressFill');
-        const leadProgressCount = document.getElementById('leadProgressCount');
         const leadPlanoVal = document.getElementById('leadPlanoVal');
         const leadAtendVal = document.getElementById('leadAtendVal');
         const leadRecap = document.getElementById('leadRecap');
@@ -10060,6 +10066,13 @@
         const leadSubmitBtn = document.getElementById('leadSubmitBtn');
         const leadSuccessDetail = document.getElementById('leadSuccessDetail');
         const leadResetBtn = document.getElementById('leadResetBtn');
+        let demoFormStarted = false;
+
+        function markDemoFormStart() {
+          if (demoFormStarted) return;
+          demoFormStarted = true;
+          trackAnalytics('demo_formulario_inicio', { origem: 'formulario' });
+        }
 
         function goLeadStep(stepNum, isBack) {
           leadSteps.forEach((el) => {
@@ -10067,8 +10080,10 @@
             el.classList.toggle('is-active', active);
             el.classList.toggle('is-back', active && !!isBack);
           });
-          if (leadProgressFill) leadProgressFill.style.width = (stepNum / 3 * 100).toFixed(2) + '%';
-          if (leadProgressCount) leadProgressCount.textContent = '0' + stepNum + ' / 03';
+          if (!isBack && stepNum > 1) {
+            markDemoFormStart();
+            trackAnalytics('demo_formulario_etapa', { etapa: stepNum, origem: 'formulario' });
+          }
           if (stepNum === 3 && leadRecap && leadPlanoVal && leadAtendVal) {
             leadRecap.textContent = leadPlanoVal.value + ' · ' + leadAtendVal.value;
           }
@@ -10076,17 +10091,21 @@
 
         document.querySelectorAll('[data-pick-plan]').forEach((btn) => {
           btn.addEventListener('click', () => {
+            markDemoFormStart();
             document.querySelectorAll('[data-pick-plan]').forEach((b) => b.classList.remove('is-chosen'));
             btn.classList.add('is-chosen');
             if (leadPlanoVal) leadPlanoVal.value = btn.dataset.pickPlan;
+            trackAnalytics('demo_plano', { plano: btn.dataset.pickPlan, origem: 'formulario' });
           });
         });
 
         document.querySelectorAll('[data-pick-mode]').forEach((btn) => {
           btn.addEventListener('click', () => {
+            markDemoFormStart();
             document.querySelectorAll('[data-pick-mode]').forEach((b) => b.classList.remove('is-chosen'));
             btn.classList.add('is-chosen');
             if (leadAtendVal) leadAtendVal.value = btn.dataset.pickMode;
+            trackAnalytics('demo_atendimento', { atendimento: btn.dataset.pickMode, origem: 'formulario' });
           });
         });
 
@@ -10178,24 +10197,11 @@
               // Mantém confirmação em modo demonstrativo
             }
 
-            if (typeof window.fbq === 'function') {
-              window.fbq('trackCustom', 'demo_formulario_conclusao', {
-                plan_name: plano,
-                atendimento: atendimento
-              });
-            }
-            window.dataLayer = window.dataLayer || [];
-            if (typeof window.gtag === 'function') {
-              window.gtag('event', 'demo_formulario_conclusao', {
-                plan_name: plano,
-                atendimento: atendimento,
-                transport_type: 'beacon'
-              });
-            }
-            window.dataLayer.push({
-              event: 'demo_formulario_conclusao',
-              plan_name: plano,
-              atendimento: atendimento
+            // Evento demonstrativo de conclusão (sem nome, sem telefone, sem Lead/Contact)
+            trackAnalytics('demo_formulario_conclusao', {
+              plano: plano,
+              atendimento: atendimento,
+              origem: 'formulario'
             });
 
             if (leadSuccessDetail) {
