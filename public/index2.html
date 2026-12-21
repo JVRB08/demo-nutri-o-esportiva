@@ -4371,14 +4371,14 @@
       }
 
       /* =========================================================
-         DOBRA 6.5 MOBILE (< 768px) — CONVITE INTERATIVO (3 PASSOS)
+         DOBRA 6.5 MOBILE (< 768px) — CONVITE EDITORIAL EM MARFIM
          ========================================================= */
       .lead-mobile {
         display: block;
         position: relative;
         z-index: 20;
         background: #0A0A09;
-        padding: 54px 24px 58px;
+        padding: 46px 18px 54px;
         border-top: 1px solid rgba(255, 255, 255, 0.08);
         overflow: hidden;
       }
@@ -4388,146 +4388,22 @@
         position: absolute;
         inset: 0;
         pointer-events: none;
-        background: radial-gradient(85% 50% at 80% 15%, rgba(245, 166, 35, 0.075) 0%, transparent 72%);
+        background: radial-gradient(85% 50% at 50% 10%, rgba(245, 166, 35, 0.075) 0%, transparent 72%);
       }
 
-      .lead__head {
-        position: relative;
-        text-align: left;
-        margin-bottom: 18px;
-      }
-
-      .lead__eyebrow {
-        display: block;
-        font-family: var(--font-body);
-        font-size: 10.5px;
-        font-weight: 500;
-        letter-spacing: 0.3em;
-        text-transform: uppercase;
-        color: #F5A623;
-        opacity: 0;
-        clip-path: inset(0 100% 0 0);
-        transform: translate3d(-8px, 0, 0);
-        transition:
-          opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-          clip-path 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .lead__head.is-visible .lead__eyebrow {
-        opacity: 1;
-        clip-path: inset(0 0% 0 0);
-        transform: translate3d(0, 0, 0);
-      }
-
-      .lead__title {
-        margin: 10px 0 0;
-        font-family: var(--font-heading);
-        font-size: clamp(31px, 8.4vw, 37px);
-        font-weight: 400;
-        line-height: 1.1;
-        letter-spacing: -0.02em;
-        color: #ffffff;
-      }
-
-      .lead__line-mask {
-        display: block;
-        overflow: hidden;
-        padding-bottom: 0.08em;
-        margin-bottom: -0.08em;
-      }
-
-      .lead__line {
-        display: inline-block;
-        opacity: 0;
-        transform: translate3d(0, 108%, 0);
-        transition:
-          opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 120ms,
-          transform 0.96s cubic-bezier(0.16, 1, 0.3, 1) 120ms;
-      }
-
-      .lead__head.is-visible .lead__line {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
-
-      .lead__title em {
-        display: inline-block;
-        font-style: italic;
-        padding-right: 0.08em;
-        color: #F5A623;
-        background-image: linear-gradient(
-          115deg,
-          #F5A623 0%,
-          #F5A623 38%,
-          #FFF3D4 50%,
-          #F5A623 62%,
-          #F5A623 100%
-        );
-        background-size: 260% 100%;
-        background-position: 120% 0;
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        opacity: 0;
-        transform: translate3d(0, 108%, 0);
-        transition:
-          opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 240ms,
-          transform 0.98s cubic-bezier(0.16, 1, 0.3, 1) 240ms;
-      }
-
-      .lead__head.is-visible .lead__title em {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-        animation: painAccentSheen 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
-      }
-
-      .lead__sub {
-        margin: 10px 0 0;
-        max-width: 300px;
-        font-family: var(--font-body);
-        font-size: 13.5px;
-        font-weight: 300;
-        line-height: 1.5;
-        color: rgba(255, 255, 255, 0.62);
-        opacity: 0;
-        filter: blur(5px);
-        transform: translate3d(0, 12px, 0);
-        transition:
-          opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 360ms,
-          filter 0.85s cubic-bezier(0.16, 1, 0.3, 1) 360ms,
-          transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 360ms;
-      }
-
-      .lead__head.is-visible .lead__sub {
-        opacity: 1;
-        filter: blur(0px);
-        transform: translate3d(0, 0, 0);
-      }
-
-      .lead__rule {
-        display: block;
-        width: 44px;
-        height: 1px;
-        margin-top: 14px;
-        background: linear-gradient(90deg, #F5A623, rgba(245, 166, 35, 0));
-        transform-origin: left center;
-        transform: scaleX(0);
-        transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 440ms;
-      }
-
-      .lead__head.is-visible .lead__rule {
-        transform: scaleX(1);
-      }
-
-      /* Palco editorial sem caixa genérica */
       .lead-flow {
         position: relative;
+        z-index: 2;
+        border-radius: 26px;
+        overflow: hidden;
+        background: #F5EFE4;
+        border: 1px solid rgba(245, 239, 228, 0.16);
+        box-shadow: 0 30px 64px -26px rgba(0, 0, 0, 0.92);
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(22px);
         transition:
-          opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+          opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .lead-flow.is-visible {
@@ -4535,11 +4411,97 @@
         transform: translateY(0);
       }
 
+      /* Topo fotográfico com retrato real da Marina */
+      .lead-card__hero {
+        position: relative;
+        height: 206px;
+        overflow: hidden;
+        background: #1B1510;
+      }
+
+      .lead-card__hero img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 78% 15%;
+        filter: contrast(1.03) saturate(0.95);
+      }
+
+      .lead-card__hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(95deg, rgba(19, 14, 10, 0.88) 0%, rgba(19, 14, 10, 0.62) 48%, rgba(19, 14, 10, 0.12) 100%),
+          linear-gradient(180deg, rgba(19, 14, 10, 0.16) 0%, transparent 45%, rgba(19, 14, 10, 0.42) 100%);
+        pointer-events: none;
+      }
+
+      .lead-card__hero-copy {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        padding: 26px 22px 36px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: left;
+        max-width: 68%;
+      }
+
+      .lead-card__eyebrow {
+        font-family: var(--font-body);
+        font-size: 9.5px;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: rgba(245, 239, 228, 0.84);
+      }
+
+      .lead-card__title {
+        margin: 8px 0 0;
+        font-family: var(--font-heading);
+        font-size: clamp(32px, 8.8vw, 37px);
+        font-weight: 400;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+      }
+
+      .lead-card__title em {
+        display: block;
+        font-style: italic;
+        color: #F5EFE4;
+      }
+
+      .lead-card__sub {
+        margin: 10px 0 0;
+        font-family: var(--font-body);
+        font-size: 12.5px;
+        font-weight: 300;
+        line-height: 1.4;
+        color: rgba(245, 239, 228, 0.86);
+      }
+
+      /* Folha em marfim quente */
+      .lead-card__sheet {
+        position: relative;
+        z-index: 3;
+        margin-top: -22px;
+        border-radius: 26px 26px 0 0;
+        background: #F5EFE4;
+        padding: 26px 22px 26px;
+        color: #141210;
+        text-align: left;
+      }
+
       /* Passos animados */
       @keyframes leadStepIn {
         from {
           opacity: 0;
-          transform: translateX(18px);
+          transform: translateX(16px);
         }
         to {
           opacity: 1;
@@ -4550,7 +4512,7 @@
       @keyframes leadStepBack {
         from {
           opacity: 0;
-          transform: translateX(-18px);
+          transform: translateX(-16px);
         }
         to {
           opacity: 1;
@@ -4564,64 +4526,36 @@
 
       .lead-step.is-active {
         display: block;
-        animation: leadStepIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation: leadStepIn 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
 
       .lead-step.is-active.is-back {
         animation-name: leadStepBack;
       }
 
-      .lead-step__top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 12px;
-      }
-
-      .lead-step__prompt {
-        margin: 0;
-        font-family: var(--font-body);
-        font-size: 11px;
-        font-weight: 500;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.52);
-      }
-
-      .lead-back-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        background: none;
-        border: 0;
-        padding: 4px 0;
-        font-family: var(--font-body);
-        font-size: 11.5px;
+      .lead-step__heading {
+        margin: 0 0 18px;
+        font-family: var(--font-heading);
+        font-size: 25px;
         font-weight: 400;
-        color: rgba(255, 255, 255, 0.5);
-        cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
+        line-height: 1.15;
+        letter-spacing: -0.015em;
+        color: #141210;
       }
 
-      .lead-back-btn:active {
-        color: #F5A623;
-      }
-
-      /* Passo 1: Lista editorial tipográfica dos planos */
+      /* Passo 1: Lista limpa de planos com rádio circular */
       .lead-plan-list {
         display: flex;
         flex-direction: column;
-        border-top: 1px solid rgba(255, 255, 255, 0.09);
       }
 
       .lead-plan-opt {
         position: relative;
         width: 100%;
-        padding: 17px 2px;
+        padding: 15px 2px;
         background: transparent;
         border: 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        border-bottom: 1px solid rgba(20, 18, 16, 0.12);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -4629,35 +4563,11 @@
         text-align: left;
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
-        transition:
-          padding-left 0.32s cubic-bezier(0.16, 1, 0.3, 1),
-          border-color 0.3s ease;
+        transition: opacity 0.2s ease;
       }
 
-      .lead-plan-opt::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 14px;
-        bottom: 14px;
-        width: 2px;
-        border-radius: 99px;
-        background: #F5A623;
-        opacity: 0;
-        transform: scaleY(0.3);
-        transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .lead-plan-opt.is-chosen,
       .lead-plan-opt:active {
-        padding-left: 14px;
-        border-bottom-color: rgba(245, 166, 35, 0.42);
-      }
-
-      .lead-plan-opt.is-chosen::before,
-      .lead-plan-opt:active::before {
-        opacity: 1;
-        transform: scaleY(1);
+        opacity: 0.72;
       }
 
       .lead-plan-opt__info {
@@ -4666,170 +4576,274 @@
         gap: 3px;
       }
 
-      .lead-plan-opt__name {
-        font-family: var(--font-heading);
-        font-size: 22px;
-        font-weight: 400;
-        line-height: 1.15;
-        color: rgba(255, 255, 255, 0.92);
-        transition: color 0.25s ease;
+      .lead-plan-opt__head {
+        display: flex;
+        align-items: baseline;
+        gap: 9px;
+        flex-wrap: wrap;
       }
 
-      .lead-plan-opt.is-chosen .lead-plan-opt__name {
-        color: #ffffff;
+      .lead-plan-opt__name {
+        font-family: var(--font-body);
+        font-size: 16.5px;
+        font-weight: 500;
+        line-height: 1.2;
+        color: #141210;
+      }
+
+      .lead-plan-opt__tag {
+        font-family: var(--font-heading);
+        font-style: italic;
+        font-size: 13.5px;
+        font-weight: 400;
+        color: #A66806;
       }
 
       .lead-plan-opt__meta {
         font-family: var(--font-body);
-        font-size: 12px;
-        font-weight: 300;
-        color: rgba(255, 255, 255, 0.48);
+        font-size: 12.5px;
+        font-weight: 400;
+        color: rgba(20, 18, 16, 0.56);
       }
 
-      .lead-plan-opt__meta em {
-        font-style: normal;
-        color: #F5A623;
-      }
-
-      .lead-plan-opt__arrow {
+      .lead-radio {
         flex-shrink: 0;
-        width: 32px;
-        height: 32px;
+        width: 22px;
+        height: 22px;
         border-radius: 50%;
-        border: 1px solid rgba(255, 255, 255, 0.14);
+        border: 1.4px solid rgba(20, 18, 16, 0.42);
         display: grid;
         place-items: center;
-        color: rgba(255, 255, 255, 0.6);
-        transition:
-          border-color 0.25s ease,
-          background 0.25s ease,
-          color 0.25s ease,
-          transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: border-color 0.24s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
-      .lead-plan-opt__arrow svg {
-        width: 14px;
-        height: 14px;
+      .lead-radio::after {
+        content: '';
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #141210;
+        transform: scale(0);
+        transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
-      .lead-plan-opt.is-chosen .lead-plan-opt__arrow,
-      .lead-plan-opt:active .lead-plan-opt__arrow {
-        border-color: #F5A623;
-        background: rgba(245, 166, 35, 0.14);
-        color: #F5A623;
-        transform: translateX(3px);
+      .lead-plan-opt.is-chosen .lead-radio {
+        border-color: #141210;
       }
 
-      /* Passo 2: 2 cartões esculturais Presencial / Online */
-      .lead-mode-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .lead-plan-opt.is-chosen .lead-radio::after {
+        transform: scale(1);
+      }
+
+      /* Passo 2: 2 cartões fotográficos empilhados (Presencial / Online) */
+      .lead-mode-stack {
+        display: flex;
+        flex-direction: column;
         gap: 12px;
       }
 
       .lead-mode-card {
         position: relative;
+        width: 100%;
+        height: 118px;
+        border-radius: 16px;
         overflow: hidden;
-        padding: 24px 16px 22px;
-        border-radius: 20px;
-        background: linear-gradient(180deg, #161513 0%, #100F0D 100%);
-        border: 1px solid rgba(255, 255, 255, 0.09);
+        padding: 16px 18px;
+        border: 1.5px solid transparent;
+        background: #1A1612;
         display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
         text-align: left;
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
         transition:
-          border-color 0.3s ease,
-          transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-          background 0.3s ease;
+          border-color 0.28s ease,
+          transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 0.28s ease;
       }
 
-      .lead-mode-card:active,
+      .lead-mode-card:active {
+        transform: scale(0.985);
+      }
+
       .lead-mode-card.is-chosen {
-        transform: scale(0.97);
-        border-color: rgba(245, 166, 35, 0.65);
-        background: linear-gradient(180deg, rgba(245, 166, 35, 0.11) 0%, #11100E 100%);
+        border-color: #B4720B;
+        box-shadow: 0 12px 26px -14px rgba(180, 114, 11, 0.48);
       }
 
-      .lead-mode-card__icon {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        display: grid;
-        place-items: center;
-        background: rgba(245, 166, 35, 0.1);
-        border: 1px solid rgba(245, 166, 35, 0.26);
-        color: #F5A623;
+      .lead-mode-card__img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
-      .lead-mode-card__icon svg {
-        width: 18px;
-        height: 18px;
+      .lead-mode-card.is-chosen .lead-mode-card__img {
+        transform: scale(1.04);
+      }
+
+      .lead-mode-card::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(16, 12, 9, 0.14) 0%, rgba(16, 12, 9, 0.42) 48%, rgba(16, 12, 9, 0.84) 100%);
+        pointer-events: none;
+      }
+
+      .lead-mode-card__copy {
+        position: relative;
+        z-index: 2;
       }
 
       .lead-mode-card__title {
         display: block;
         font-family: var(--font-heading);
-        font-size: 21px;
+        font-size: 22px;
         font-weight: 400;
-        line-height: 1.15;
+        line-height: 1.1;
         color: #ffffff;
       }
 
       .lead-mode-card__desc {
         display: block;
-        margin-top: 4px;
+        margin-top: 3px;
         font-family: var(--font-body);
         font-size: 12px;
         font-weight: 300;
-        line-height: 1.45;
-        color: rgba(255, 255, 255, 0.54);
+        color: rgba(245, 239, 228, 0.84);
       }
 
-      /* Passo 3: Inputs editoriais minimalistas (só linha inferior) + botão branco de luxo */
+      .lead-mode-card .lead-radio {
+        position: relative;
+        z-index: 2;
+        border-color: rgba(255, 255, 255, 0.68);
+        background: rgba(16, 12, 9, 0.28);
+      }
+
+      .lead-mode-card .lead-radio::after {
+        background: #ffffff;
+      }
+
+      .lead-mode-card.is-chosen .lead-radio {
+        border-color: #ffffff;
+        background: rgba(16, 12, 9, 0.42);
+      }
+
+      .lead-mode-card.is-chosen .lead-radio::after {
+        transform: scale(1);
+      }
+
+      /* Botão escuro principal ("Continuar →" / "Receber contato") */
+      .lead-next-btn,
+      .lead-submit {
+        margin-top: 22px;
+        position: relative;
+        width: 100%;
+        padding: 15px 20px;
+        border: 0;
+        border-radius: 13px;
+        background: #141210;
+        color: #F5EFE4;
+        font-family: var(--font-heading);
+        font-size: 17px;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 12px 24px -14px rgba(20, 18, 16, 0.55);
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease;
+      }
+
+      .lead-next-btn:active,
+      .lead-submit:active {
+        transform: scale(0.98);
+        background: #231F1B;
+      }
+
+      .lead-submit:disabled {
+        opacity: 0.6;
+        pointer-events: none;
+      }
+
+      .lead-next-btn__arrow {
+        position: absolute;
+        right: 18px;
+        display: inline-flex;
+        align-items: center;
+        color: #F5EFE4;
+      }
+
+      .lead-next-btn__arrow svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .lead-back-wrap {
+        margin-top: 14px;
+        text-align: center;
+      }
+
+      .lead-back-btn {
+        background: none;
+        border: 0;
+        padding: 4px 10px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 400;
+        color: rgba(20, 18, 16, 0.72);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Passo 3: Inputs limpos sobre marfim */
       .lead-recap {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        margin-bottom: 22px;
-        padding: 6px 12px;
+        margin-bottom: 18px;
+        padding: 5px 12px;
         border-radius: 999px;
-        background: rgba(245, 166, 35, 0.09);
-        border: 1px solid rgba(245, 166, 35, 0.28);
+        background: rgba(166, 104, 6, 0.1);
+        border: 1px solid rgba(166, 104, 6, 0.26);
         font-family: var(--font-body);
         font-size: 11.5px;
         font-weight: 500;
-        color: #F5A623;
+        color: #8C5604;
       }
 
       .lead-underline-group {
         display: flex;
         flex-direction: column;
-        gap: 22px;
+        gap: 18px;
       }
 
       .lead-field {
         position: relative;
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: 3px;
       }
 
       .lead-field__label {
         font-family: var(--font-body);
         font-size: 10px;
         font-weight: 600;
-        letter-spacing: 0.24em;
+        letter-spacing: 0.22em;
         text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.48);
+        color: rgba(20, 18, 16, 0.54);
         transition: color 0.25s ease;
       }
 
       .lead-field:focus-within .lead-field__label {
-        color: #F5A623;
+        color: #9C6005;
       }
 
       .lead-input-wrap {
@@ -4838,21 +4852,21 @@
 
       .lead-input {
         width: 100%;
-        padding: 10px 0 12px;
+        padding: 8px 0 10px;
         background: transparent;
         border: 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+        border-bottom: 1px solid rgba(20, 18, 16, 0.2);
         border-radius: 0;
-        color: #ffffff;
+        color: #141210;
         font-family: var(--font-heading);
-        font-size: 20px;
+        font-size: 19px;
         font-weight: 400;
         outline: none;
         -webkit-appearance: none;
       }
 
       .lead-input::placeholder {
-        color: rgba(255, 255, 255, 0.24);
+        color: rgba(20, 18, 16, 0.34);
         font-style: italic;
       }
 
@@ -4862,7 +4876,7 @@
         right: 0;
         bottom: 0;
         height: 1.5px;
-        background: #F5A623;
+        background: #A66806;
         transform-origin: left center;
         transform: scaleX(0);
         transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
@@ -4876,8 +4890,8 @@
       .lead-consent {
         display: flex;
         align-items: flex-start;
-        gap: 11px;
-        margin-top: 22px;
+        gap: 10px;
+        margin-top: 18px;
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
       }
@@ -4895,7 +4909,7 @@
         width: 19px;
         height: 19px;
         border-radius: 5px;
-        border: 1px solid rgba(255, 255, 255, 0.28);
+        border: 1.3px solid rgba(20, 18, 16, 0.34);
         background: transparent;
         display: grid;
         place-items: center;
@@ -4905,15 +4919,15 @@
       .lead-consent__box svg {
         width: 11px;
         height: 11px;
-        color: #0A0A09;
+        color: #F5EFE4;
         opacity: 0;
         transform: scale(0.5);
         transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
       .lead-consent input:checked + .lead-consent__box {
-        background: #F5A623;
-        border-color: #F5A623;
+        background: #141210;
+        border-color: #141210;
       }
 
       .lead-consent input:checked + .lead-consent__box svg {
@@ -4924,9 +4938,9 @@
       .lead-consent__text {
         font-family: var(--font-body);
         font-size: 12.5px;
-        font-weight: 300;
+        font-weight: 400;
         line-height: 1.45;
-        color: rgba(255, 255, 255, 0.72);
+        color: rgba(20, 18, 16, 0.74);
       }
 
       .lead-error {
@@ -4934,65 +4948,15 @@
         margin: 12px 0 0;
         font-family: var(--font-body);
         font-size: 12px;
-        color: #F5A623;
+        font-weight: 500;
+        color: #9A3412;
       }
 
       .lead-error.is-shown {
         display: block;
       }
 
-      /* Botão branco editorial de alto contraste (sem repetir o botão laranja) */
-      .lead-submit {
-        margin-top: 22px;
-        position: relative;
-        overflow: hidden;
-        width: 100%;
-        padding: 0.78rem 1.25rem;
-        border: 0;
-        border-radius: 999px;
-        background: #ffffff;
-        color: #0A0A09;
-        font-family: var(--font-body);
-        font-size: 13.5px;
-        font-weight: 600;
-        letter-spacing: 0.01em;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        cursor: pointer;
-        box-shadow: 0 14px 32px -12px rgba(255, 255, 255, 0.24);
-        -webkit-tap-highlight-color: transparent;
-        transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), background 0.24s ease;
-      }
-
-      .lead-submit:active {
-        transform: scale(0.97);
-        background: #f2efe9;
-      }
-
-      .lead-submit:disabled {
-        opacity: 0.65;
-        pointer-events: none;
-      }
-
-      .lead-submit__icon {
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        background: #0A0A09;
-        color: #F5A623;
-        flex-shrink: 0;
-      }
-
-      .lead-submit__icon svg {
-        width: 14px;
-        height: 14px;
-      }
-
-      /* Estado de confirmação cinematográfico */
+      /* Estado de confirmação elegante no papel marfim */
       @keyframes leadCircleDraw {
         from { stroke-dashoffset: 164; }
         to { stroke-dashoffset: 0; }
@@ -5010,7 +4974,7 @@
 
       .lead-success {
         display: none;
-        padding: 28px 6px 20px;
+        padding: 18px 6px 12px;
         text-align: center;
       }
 
@@ -5022,33 +4986,32 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        animation: leadSuccessIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation: leadSuccessIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
 
       .lead-success__badge {
-        width: 64px;
-        height: 64px;
+        width: 60px;
+        height: 60px;
         border-radius: 50%;
         display: grid;
         place-items: center;
-        background: rgba(245, 166, 35, 0.08);
-        box-shadow: 0 0 36px rgba(245, 166, 35, 0.24);
+        background: rgba(166, 104, 6, 0.1);
       }
 
       .lead-success__svg {
-        width: 58px;
-        height: 58px;
+        width: 54px;
+        height: 54px;
       }
 
       .lead-success__circle {
-        stroke: #F5A623;
+        stroke: #A66806;
         stroke-width: 1.7;
         stroke-dasharray: 164;
         stroke-dashoffset: 164;
       }
 
       .lead-success__check {
-        stroke: #F5A623;
+        stroke: #141210;
         stroke-width: 2.2;
         stroke-linecap: round;
         stroke-linejoin: round;
@@ -5065,46 +5028,46 @@
       }
 
       .lead-success__title {
-        margin: 18px 0 0;
+        margin: 16px 0 0;
         font-family: var(--font-heading);
-        font-size: 27px;
+        font-size: 26px;
         font-weight: 400;
         line-height: 1.18;
-        color: #ffffff;
+        color: #141210;
       }
 
       .lead-success__title em {
         display: block;
         margin-top: 4px;
-        font-size: 19px;
+        font-size: 18px;
         font-style: italic;
-        color: #F5A623;
+        color: #9C6005;
       }
 
       .lead-success__detail {
-        margin: 12px 0 0;
+        margin: 10px 0 0;
         font-family: var(--font-body);
         font-size: 12.5px;
-        font-weight: 300;
-        color: rgba(255, 255, 255, 0.56);
+        font-weight: 400;
+        color: rgba(20, 18, 16, 0.62);
       }
 
       .lead-success__reset {
-        margin-top: 20px;
+        margin-top: 18px;
         background: none;
         border: 0;
         padding: 4px 8px;
         font-family: var(--font-body);
-        font-size: 12px;
-        color: rgba(255, 255, 255, 0.48);
+        font-size: 12.5px;
+        color: rgba(20, 18, 16, 0.64);
         text-decoration: underline;
         text-underline-offset: 4px;
         cursor: pointer;
       }
 
       .lead__demo {
-        margin: 22px 0 0;
-        text-align: left;
+        margin: 16px 0 0;
+        text-align: center;
         font-family: var(--font-body);
         font-size: 11px;
         font-weight: 300;
@@ -7836,203 +7799,173 @@
   </section>
 
   <!-- ===================================================================
-       DOBRA 6.5 MOBILE (< 768px) — CONVITE INTERATIVO (3 PASSOS)
+       DOBRA 6.5 MOBILE (< 768px) — CONVITE EDITORIAL EM MARFIM (3 PASSOS)
        =================================================================== -->
   <section class="lead-mobile" id="fale-com-a-marina" aria-label="Formulário de contato">
-    <div class="lead__head" data-title-reveal>
-      <span class="lead__eyebrow">CONTATO DIRETO</span>
-      <h2 class="lead__title">
-        <span class="lead__line-mask"><span class="lead__line">Prefere que a Marina</span></span>
-        <span class="lead__line-mask"><em>te chame?</em></span>
-      </h2>
-      <p class="lead__sub">Deixe seu WhatsApp que ela puxa a conversa.</p>
-      <span class="lead__rule" aria-hidden="true"></span>
-    </div>
-
     <div class="lead-flow" id="leadFlow" data-mob-reveal>
-      <form id="leadForm" novalidate>
-        <input type="hidden" name="plano" id="leadPlanoVal" value="Ritmo" />
-        <input type="hidden" name="atendimento" id="leadAtendVal" value="Presencial" />
-
-        <!-- PASSO 1: Plano de interesse -->
-        <div class="lead-step is-active" data-lead-step="1">
-          <div class="lead-step__top">
-            <p class="lead-step__prompt">Qual plano chama sua atenção?</p>
-          </div>
-          <div class="lead-plan-list">
-            <button type="button" class="lead-plan-opt" data-pick-plan="Largada">
-              <span class="lead-plan-opt__info">
-                <span class="lead-plan-opt__name">Largada</span>
-                <span class="lead-plan-opt__meta">30 dias · para dar o primeiro passo</span>
-              </span>
-              <span class="lead-plan-opt__arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-              </span>
-            </button>
-
-            <button type="button" class="lead-plan-opt" data-pick-plan="Ritmo">
-              <span class="lead-plan-opt__info">
-                <span class="lead-plan-opt__name">Ritmo</span>
-                <span class="lead-plan-opt__meta">3 a 4 meses · <em>Mais escolhido</em></span>
-              </span>
-              <span class="lead-plan-opt__arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-              </span>
-            </button>
-
-            <button type="button" class="lead-plan-opt" data-pick-plan="Temporada">
-              <span class="lead-plan-opt__info">
-                <span class="lead-plan-opt__name">Temporada</span>
-                <span class="lead-plan-opt__meta">6 meses · planejamento do ano</span>
-              </span>
-              <span class="lead-plan-opt__arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-              </span>
-            </button>
-
-            <button type="button" class="lead-plan-opt" data-pick-plan="Ainda não sei">
-              <span class="lead-plan-opt__info">
-                <span class="lead-plan-opt__name">Ainda não sei</span>
-                <span class="lead-plan-opt__meta">Quero orientação da Marina</span>
-              </span>
-              <span class="lead-plan-opt__arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-              </span>
-            </button>
-          </div>
+      <div class="lead-card__hero">
+        <img src="/images/marina-sobre-fundo.webp" alt="Marina Albuquerque" loading="lazy" />
+        <div class="lead-card__hero-copy">
+          <span class="lead-card__eyebrow">Marina Albuquerque</span>
+          <h2 class="lead-card__title">Vamos <em>conversar?</em></h2>
+          <p class="lead-card__sub">Eu te chamo pelo WhatsApp.</p>
         </div>
+      </div>
 
-        <!-- PASSO 2: Presencial ou Online -->
-        <div class="lead-step" data-lead-step="2">
-          <div class="lead-step__top">
-            <p class="lead-step__prompt">Como prefere o atendimento?</p>
-            <button type="button" class="lead-back-btn" data-lead-back="1">← Voltar</button>
-          </div>
-          <div class="lead-mode-grid">
-            <button type="button" class="lead-mode-card" data-pick-mode="Presencial">
-              <span class="lead-mode-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-              </span>
-              <span>
-                <span class="lead-mode-card__title">Presencial</span>
-                <span class="lead-mode-card__desc">BS Design · Aldeota, Fortaleza</span>
-              </span>
-            </button>
+      <div class="lead-card__sheet">
+        <form id="leadForm" novalidate>
+          <input type="hidden" name="plano" id="leadPlanoVal" value="Ritmo" />
+          <input type="hidden" name="atendimento" id="leadAtendVal" value="Presencial" />
 
-            <button type="button" class="lead-mode-card" data-pick-mode="Online">
-              <span class="lead-mode-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                  <path d="M2 12h20" />
-                </svg>
-              </span>
-              <span>
-                <span class="lead-mode-card__title">Online</span>
-                <span class="lead-mode-card__desc">Por vídeo, de onde você estiver</span>
-              </span>
-            </button>
-          </div>
-          <div class="lead-mode-grid">
-            <button type="button" class="lead-mode-card" data-pick-mode="Presencial">
-              <span class="lead-mode-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-              </span>
-              <span>
-                <span class="lead-mode-card__title">Presencial</span>
-                <span class="lead-mode-card__desc">BS Design · Aldeota, Fortaleza</span>
-              </span>
-            </button>
+          <!-- PASSO 1: Plano de interesse -->
+          <div class="lead-step is-active" data-lead-step="1">
+            <h3 class="lead-step__heading">Qual plano te interessa?</h3>
+            <div class="lead-plan-list">
+              <button type="button" class="lead-plan-opt" data-pick-plan="Largada">
+                <span class="lead-plan-opt__info">
+                  <span class="lead-plan-opt__head"><span class="lead-plan-opt__name">Largada</span></span>
+                  <span class="lead-plan-opt__meta">30 dias</span>
+                </span>
+                <span class="lead-radio" aria-hidden="true"></span>
+              </button>
 
-            <button type="button" class="lead-mode-card" data-pick-mode="Online">
-              <span class="lead-mode-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                  <path d="M2 12h20" />
-                </svg>
-              </span>
-              <span>
-                <span class="lead-mode-card__title">Online</span>
-                <span class="lead-mode-card__desc">Por vídeo, de onde você estiver</span>
-              </span>
-            </button>
-          </div>
-        </div>
+              <button type="button" class="lead-plan-opt is-chosen" data-pick-plan="Ritmo">
+                <span class="lead-plan-opt__info">
+                  <span class="lead-plan-opt__head">
+                    <span class="lead-plan-opt__name">Ritmo</span>
+                    <span class="lead-plan-opt__tag">Mais escolhido</span>
+                  </span>
+                  <span class="lead-plan-opt__meta">3 a 4 meses</span>
+                </span>
+                <span class="lead-radio" aria-hidden="true"></span>
+              </button>
 
-        <!-- PASSO 3: Nome + WhatsApp + Autorização -->
-        <div class="lead-step" data-lead-step="3">
-          <div class="lead-step__top">
-            <p class="lead-step__prompt">Seus dados para contato</p>
-            <button type="button" class="lead-back-btn" data-lead-back="2">← Voltar</button>
-          </div>
+              <button type="button" class="lead-plan-opt" data-pick-plan="Temporada">
+                <span class="lead-plan-opt__info">
+                  <span class="lead-plan-opt__head"><span class="lead-plan-opt__name">Temporada</span></span>
+                  <span class="lead-plan-opt__meta">6 meses</span>
+                </span>
+                <span class="lead-radio" aria-hidden="true"></span>
+              </button>
 
-          <div class="lead-recap" id="leadRecap">Ritmo · Presencial</div>
-
-          <div class="lead-underline-group">
-            <div class="lead-field">
-              <label class="lead-field__label" for="leadNome">Nome</label>
-              <div class="lead-input-wrap">
-                <input class="lead-input" id="leadNome" name="nome" type="text" placeholder="Como podemos te chamar?"
-                  autocomplete="name" required />
-                <span class="lead-input-beam" aria-hidden="true"></span>
-              </div>
+              <button type="button" class="lead-plan-opt" data-pick-plan="Ainda não sei">
+                <span class="lead-plan-opt__info">
+                  <span class="lead-plan-opt__head"><span class="lead-plan-opt__name">Ainda não sei</span></span>
+                  <span class="lead-plan-opt__meta">Quero a orientação da Marina</span>
+                </span>
+                <span class="lead-radio" aria-hidden="true"></span>
+              </button>
             </div>
 
-            <div class="lead-field">
-              <label class="lead-field__label" for="leadWpp">WhatsApp</label>
-              <div class="lead-input-wrap">
-                <input class="lead-input" id="leadWpp" name="whatsapp" type="tel" inputmode="numeric"
-                  placeholder="(85) 90000-0000" autocomplete="tel" required />
-                <span class="lead-input-beam" aria-hidden="true"></span>
-              </div>
+            <button type="button" class="lead-next-btn" data-lead-next="2">
+              <span>Continuar</span>
+              <span class="lead-next-btn__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- PASSO 2: Presencial ou Online (prontos para receber suas fotos personalizadas) -->
+          <div class="lead-step" data-lead-step="2">
+            <h3 class="lead-step__heading">Como prefere ser atendido?</h3>
+            <div class="lead-mode-stack">
+              <button type="button" class="lead-mode-card is-chosen" data-pick-mode="Presencial">
+                <img class="lead-mode-card__img" src="/images/bs-design.webp" alt="Atendimento presencial no BS Design" loading="lazy" />
+                <span class="lead-mode-card__copy">
+                  <span class="lead-mode-card__title">Presencial</span>
+                  <span class="lead-mode-card__desc">BS Design · Aldeota, Fortaleza</span>
+                </span>
+                <span class="lead-radio" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" class="lead-mode-card" data-pick-mode="Online">
+                <img class="lead-mode-card__img" src="/videos/marina-hero-full-poster.jpg" alt="Atendimento online por vídeo" loading="lazy" />
+                <span class="lead-mode-card__copy">
+                  <span class="lead-mode-card__title">Online</span>
+                  <span class="lead-mode-card__desc">Por vídeo, de onde você estiver</span>
+                </span>
+                <span class="lead-radio" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <button type="button" class="lead-next-btn" data-lead-next="3">
+              <span>Continuar</span>
+              <span class="lead-next-btn__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+              </span>
+            </button>
+
+            <div class="lead-back-wrap">
+              <button type="button" class="lead-back-btn" data-lead-back="1">Voltar</button>
             </div>
           </div>
 
-          <label class="lead-consent">
-            <input type="checkbox" id="leadConsent" name="autorizacao" required />
-            <span class="lead-consent__box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-            </span>
-            <span class="lead-consent__text">Autorizo o contato pelo WhatsApp</span>
-          </label>
+          <!-- PASSO 3: Nome + WhatsApp + Autorização -->
+          <div class="lead-step" data-lead-step="3">
+            <h3 class="lead-step__heading">Onde a Marina te chama?</h3>
 
-          <p class="lead-error" id="leadError" role="alert"></p>
+            <div class="lead-recap" id="leadRecap">Ritmo · Presencial</div>
 
-          <button class="lead-submit" id="leadSubmitBtn" type="submit">
-            Receber contato da Marina
-            <span class="lead-submit__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M5 12h14M13 5l7 7-7 7" />
-              </svg>
-            </span>
-          </button>
+            <div class="lead-underline-group">
+              <div class="lead-field">
+                <label class="lead-field__label" for="leadNome">Nome</label>
+                <div class="lead-input-wrap">
+                  <input class="lead-input" id="leadNome" name="nome" type="text" placeholder="Como podemos te chamar?"
+                    autocomplete="name" required />
+                  <span class="lead-input-beam" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <div class="lead-field">
+                <label class="lead-field__label" for="leadWpp">WhatsApp</label>
+                <div class="lead-input-wrap">
+                  <input class="lead-input" id="leadWpp" name="whatsapp" type="tel" inputmode="numeric"
+                    placeholder="(85) 90000-0000" autocomplete="tel" required />
+                  <span class="lead-input-beam" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+
+            <label class="lead-consent">
+              <input type="checkbox" id="leadConsent" name="autorizacao" required />
+              <span class="lead-consent__box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              <span class="lead-consent__text">Autorizo o contato pelo WhatsApp</span>
+            </label>
+
+            <p class="lead-error" id="leadError" role="alert"></p>
+
+            <button class="lead-submit" id="leadSubmitBtn" type="submit">
+              <span>Receber contato da Marina</span>
+              <span class="lead-next-btn__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+              </span>
+            </button>
+
+            <div class="lead-back-wrap">
+              <button type="button" class="lead-back-btn" data-lead-back="2">Voltar</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="lead-success" id="leadSuccess" aria-live="polite">
+          <span class="lead-success__badge" aria-hidden="true">
+            <svg class="lead-success__svg" viewBox="0 0 60 60" fill="none">
+              <circle class="lead-success__circle" cx="30" cy="30" r="26" />
+              <path class="lead-success__check" d="M19 31.2 L26.6 38.4 L41.5 22.8" />
+            </svg>
+          </span>
+          <p class="lead-success__title">
+            Recebido!
+            <em>A Marina vai te chamar em breve.</em>
+          </p>
+          <p class="lead-success__detail" id="leadSuccessDetail"></p>
+          <button type="button" class="lead-success__reset" id="leadResetBtn">Enviar outro contato</button>
         </div>
-      </form>
-
-      <div class="lead-success" id="leadSuccess" aria-live="polite">
-        <span class="lead-success__badge" aria-hidden="true">
-          <svg class="lead-success__svg" viewBox="0 0 60 60" fill="none">
-            <circle class="lead-success__circle" cx="30" cy="30" r="26" />
-            <path class="lead-success__check" d="M19 31.2 L26.6 38.4 L41.5 22.8" />
-          </svg>
-        </span>
-        <p class="lead-success__title">
-          Recebido!
-          <em>A Marina vai te chamar em breve.</em>
-        </p>
-        <p class="lead-success__detail" id="leadSuccessDetail"></p>
-        <button type="button" class="lead-success__reset" id="leadResetBtn">Enviar outro contato</button>
       </div>
     </div>
 
@@ -9410,7 +9343,6 @@
             document.querySelectorAll('[data-pick-plan]').forEach((b) => b.classList.remove('is-chosen'));
             btn.classList.add('is-chosen');
             if (leadPlanoVal) leadPlanoVal.value = btn.dataset.pickPlan;
-            setTimeout(() => goLeadStep(2, false), 190);
           });
         });
 
@@ -9419,7 +9351,12 @@
             document.querySelectorAll('[data-pick-mode]').forEach((b) => b.classList.remove('is-chosen'));
             btn.classList.add('is-chosen');
             if (leadAtendVal) leadAtendVal.value = btn.dataset.pickMode;
-            setTimeout(() => goLeadStep(3, false), 190);
+          });
+        });
+
+        document.querySelectorAll('[data-lead-next]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            goLeadStep(Number(btn.dataset.leadNext), false);
           });
         });
 
@@ -9536,6 +9473,12 @@
           leadResetBtn.addEventListener('click', () => {
             leadForm.reset();
             document.querySelectorAll('[data-pick-plan], [data-pick-mode]').forEach((b) => b.classList.remove('is-chosen'));
+            const defPlan = document.querySelector('[data-pick-plan="Ritmo"]');
+            const defMode = document.querySelector('[data-pick-mode="Presencial"]');
+            if (defPlan) defPlan.classList.add('is-chosen');
+            if (defMode) defMode.classList.add('is-chosen');
+            if (leadPlanoVal) leadPlanoVal.value = 'Ritmo';
+            if (leadAtendVal) leadAtendVal.value = 'Presencial';
             leadFlow.classList.remove('is-sent');
             goLeadStep(1, true);
           });
