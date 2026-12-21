@@ -4310,7 +4310,7 @@
       .lead__head {
         position: relative;
         text-align: left;
-        margin-bottom: 28px;
+        margin-bottom: 18px;
       }
 
       .lead__eyebrow {
@@ -4425,7 +4425,7 @@
         display: block;
         width: 44px;
         height: 1px;
-        margin-top: 18px;
+        margin-top: 14px;
         background: linear-gradient(90deg, #F5A623, rgba(245, 166, 35, 0));
         transform-origin: left center;
         transform: scaleX(0);
@@ -4449,43 +4449,6 @@
       .lead-flow.is-visible {
         opacity: 1;
         transform: translateY(0);
-      }
-
-      /* Barra de progresso minimalista (01 / 03) */
-      .lead-progress {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        margin-bottom: 22px;
-      }
-
-      .lead-progress__bar {
-        flex: 1;
-        height: 1.5px;
-        background: rgba(255, 255, 255, 0.1);
-        border-radius: 99px;
-        overflow: hidden;
-      }
-
-      .lead-progress__fill {
-        height: 100%;
-        width: 33.33%;
-        background: linear-gradient(90deg, rgba(245, 166, 35, 0.6), #F5A623);
-        border-radius: 99px;
-        transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .lead-progress__count {
-        font-family: var(--font-mono);
-        font-size: 10.5px;
-        letter-spacing: 0.16em;
-        color: rgba(245, 166, 35, 0.88);
-        flex-shrink: 0;
-      }
-
-      .lead-flow.is-sent .lead-progress {
-        display: none;
       }
 
       /* Passos animados */
@@ -4529,7 +4492,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        margin-bottom: 16px;
+        margin-bottom: 12px;
       }
 
       .lead-step__prompt {
@@ -7792,13 +7755,6 @@
     </div>
 
     <div class="lead-flow" id="leadFlow" data-mob-reveal>
-      <div class="lead-progress" aria-hidden="true">
-        <div class="lead-progress__bar">
-          <div class="lead-progress__fill" id="leadProgressFill"></div>
-        </div>
-        <span class="lead-progress__count" id="leadProgressCount">01 / 03</span>
-      </div>
-
       <form id="leadForm" novalidate>
         <input type="hidden" name="plano" id="leadPlanoVal" value="Ritmo" />
         <input type="hidden" name="atendimento" id="leadAtendVal" value="Presencial" />
