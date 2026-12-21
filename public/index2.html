@@ -1880,19 +1880,19 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+        gap: 2px;
       }
 
-      /* Topo flanqueado: ─── USA ─── */
+      /* "Usa" — branco puro nítido e harmônico */
       .pen-head__usa-wrap {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 14px;
         opacity: 0;
-        transform: translate3d(0, 10px, 0);
+        transform: translate3d(0, 12px, 0);
         transition:
-          opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+          opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .pen-head.is-visible .pen-head__usa-wrap {
@@ -1900,40 +1900,40 @@
         transform: translate3d(0, 0, 0);
       }
 
-      .pen-head__flank {
-        display: block;
-        width: 28px;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(245, 166, 35, 0.7));
-        transform: scaleX(0);
-        transform-origin: right center;
-        transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 140ms;
-      }
-
-      .pen-head__flank--r {
-        background: linear-gradient(90deg, rgba(245, 166, 35, 0.7), transparent);
-        transform-origin: left center;
-      }
-
-      .pen-head.is-visible .pen-head__flank {
-        transform: scaleX(1);
-      }
-
       .pen-head__usa {
-        font-family: var(--font-body);
-        font-size: 11px;
-        font-weight: 500;
-        letter-spacing: 0.42em;
-        padding-left: 0.42em;
-        text-transform: uppercase;
-        color: rgba(245, 239, 228, 0.64);
+        font-family: var(--font-heading);
+        font-size: clamp(23px, 6.4vw, 27px);
+        font-weight: 400;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        color: #FFFFFF;
       }
 
-      /* Palavra protagonista escultórica: "caneta" */
+      /* Palavra protagonista escultórica: ✦ caneta ✦ */
       .pen-head__hero-wrap {
         position: relative;
-        display: inline-block;
-        margin: 2px 0 4px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin: -2px 0 0;
+      }
+
+      .pen-head__spark {
+        font-size: 11px;
+        line-height: 1;
+        color: #F5A623;
+        text-shadow: 0 0 12px rgba(245, 166, 35, 0.65);
+        opacity: 0;
+        transform: scale(0.4);
+        transition:
+          opacity 0.75s ease 280ms,
+          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 280ms;
+      }
+
+      .pen-head.is-visible .pen-head__spark {
+        opacity: 0.9;
+        transform: scale(1);
       }
 
       .pen-head__hero {
@@ -1941,18 +1941,18 @@
         font-family: var(--font-heading);
         font-style: italic;
         font-weight: 400;
-        font-size: clamp(54px, 15.6vw, 68px);
-        line-height: 0.96;
+        font-size: clamp(54px, 15.8vw, 66px);
+        line-height: 0.95;
         letter-spacing: -0.03em;
         padding: 0 0.08em;
         color: #F5A623;
         background-image: linear-gradient(
           115deg,
-          #D88B14 0%,
-          #EE9F20 42%,
-          #FFF6DF 50%,
-          #EE9F20 58%,
-          #D88B14 100%
+          #DF9116 0%,
+          #F5A623 42%,
+          #FFF8E6 50%,
+          #F5A623 58%,
+          #DF9116 100%
         );
         background-size: 300% 100%;
         background-repeat: no-repeat;
@@ -1962,7 +1962,7 @@
         -webkit-text-fill-color: transparent;
         opacity: 0;
         filter: blur(10px);
-        transform: translate3d(0, 18px, 0) scale(0.93);
+        transform: translate3d(0, 16px, 0) scale(0.93);
         transition:
           opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1) 120ms,
           filter 0.95s cubic-bezier(0.16, 1, 0.3, 1) 120ms,
@@ -1973,49 +1973,26 @@
         opacity: 1;
         filter: blur(0px);
         transform: translate3d(0, 0, 0) scale(1);
-        animation: sobreShinyText 4.2s linear 0.7s infinite;
+        animation: sobreShinyText 3.8s linear 0.7s infinite;
       }
 
-      /* Arco caligráfico fino em âmbar desenhado sob "caneta" */
-      .pen-head__arc {
-        display: block;
-        width: 172px;
-        height: 12px;
-        margin: 2px auto 0;
-        overflow: visible;
-      }
-
-      .pen-head__arc path {
-        fill: none;
-        stroke: #F5A623;
-        stroke-width: 1.15;
-        stroke-linecap: round;
-        stroke-dasharray: 200;
-        stroke-dashoffset: 200;
-        opacity: 0.85;
-        transition: stroke-dashoffset 1.1s cubic-bezier(0.16, 1, 0.3, 1) 340ms;
-      }
-
-      .pen-head.is-visible .pen-head__arc path {
-        stroke-dashoffset: 0;
-      }
-
-      /* Fechamento delicado: "para emagrecer?" */
+      /* "para emagrecer?" — branco puro nítido na mesma família serifada */
       .pen-head__sub {
         display: block;
-        margin-top: 8px;
-        font-family: var(--font-body);
-        font-size: 14.5px;
-        font-weight: 300;
-        letter-spacing: 0.1em;
-        color: rgba(245, 239, 228, 0.86);
+        margin-top: 2px;
+        font-family: var(--font-heading);
+        font-size: clamp(23px, 6.4vw, 27px);
+        font-weight: 400;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        color: #FFFFFF;
         opacity: 0;
         filter: blur(5px);
         transform: translate3d(0, 12px, 0);
         transition:
-          opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 360ms,
-          filter 0.85s cubic-bezier(0.16, 1, 0.3, 1) 360ms,
-          transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 360ms;
+          opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 260ms,
+          filter 0.85s cubic-bezier(0.16, 1, 0.3, 1) 260ms,
+          transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 260ms;
       }
 
       .pen-head.is-visible .pen-head__sub {
@@ -2026,35 +2003,35 @@
 
       /* =========================================================
          UNBOXING INTERATIVO DA CANETA — MOBILE (< 768px)
-         Caixa neutra "Sua caneta" abre -> caneta perolada sai ->
-         caixa desliza para fora -> caneta pousa na vertical + 5 frases
+         Caixa neutra "Sua caneta" abre -> caneta perolada sai devagar ->
+         caixa desliza para fora -> caneta grande na vertical + 5 cards
          ========================================================= */
       .pen-unbox {
         position: relative;
         z-index: 2;
-        min-height: 492px;
+        min-height: 540px;
         overflow: hidden;
       }
 
       /* Caixa horizontal neutra (branco perolado + cinza-pedra fosco, sem marca) */
       .pen-box-wrap {
         position: absolute;
-        top: 174px;
+        top: 196px;
         left: 50%;
-        width: 248px;
-        height: 92px;
+        width: 268px;
+        height: 98px;
         transform: translate3d(-50%, 0, 0);
         perspective: 760px;
         z-index: 3;
         pointer-events: none;
         transition:
-          transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.65s ease;
+          transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.85s ease;
       }
 
       .pen-unbox.state-docking .pen-box-wrap,
       .pen-unbox.state-revealed .pen-box-wrap {
-        transform: translate3d(135%, 10px, 0) rotate(5deg);
+        transform: translate3d(140%, 10px, 0) rotate(5deg);
         opacity: 0;
       }
 
@@ -2070,7 +2047,7 @@
         position: relative;
         width: 100%;
         height: 100%;
-        border-radius: 9px;
+        border-radius: 10px;
         background: linear-gradient(165deg, #F8F6F2 0%, #ECE8E1 62%, #DDD8CE 100%);
         box-shadow:
           0 24px 44px -16px rgba(0, 0, 0, 0.88),
@@ -2082,7 +2059,7 @@
       }
 
       .pen-box__band {
-        width: 44px;
+        width: 46px;
         flex-shrink: 0;
         background: linear-gradient(180deg, #7B7770 0%, #5B5751 100%);
         position: relative;
@@ -2092,7 +2069,7 @@
         content: '';
         position: absolute;
         top: -12px;
-        left: 8px;
+        left: 9px;
         width: 28px;
         height: 28px;
         border-radius: 50%;
@@ -2101,7 +2078,7 @@
 
       .pen-box__face {
         flex: 1;
-        padding: 15px 16px 14px;
+        padding: 16px 18px 15px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -2123,7 +2100,7 @@
 
       .pen-box__label {
         font-family: var(--font-heading);
-        font-size: 20px;
+        font-size: 21px;
         font-weight: 400;
         line-height: 1.05;
         letter-spacing: -0.015em;
@@ -2131,26 +2108,26 @@
       }
 
       .pen-box__rule {
-        width: 38px;
+        width: 40px;
         height: 1.5px;
         border-radius: 2px;
         background: #8B867E;
       }
 
-      /* Tampa superior que abre em 3D */
+      /* Tampa superior que abre lentamente em 3D */
       .pen-box__lid {
         position: absolute;
         top: 0;
         left: 0;
         right: 0;
-        height: 24px;
-        border-radius: 9px 9px 2px 2px;
+        height: 26px;
+        border-radius: 10px 10px 2px 2px;
         background: linear-gradient(180deg, #FFFFFF 0%, #E7E3DC 100%);
         border-bottom: 1px solid rgba(91, 87, 81, 0.22);
         transform-origin: top center;
         transform: rotateX(0deg);
         backface-visibility: hidden;
-        transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
         z-index: 5;
       }
 
@@ -2161,42 +2138,42 @@
         transform: rotateX(-138deg);
       }
 
-      /* Caneta perolada / cinza-prata neutra (mesmo elemento sai da caixa e pousa na vertical) */
+      /* Caneta perolada / cinza-prata maior e com anatomia fiel de aplicador */
       .pen-actor {
         position: absolute;
         left: 50%;
-        top: 220px;
-        width: 48px;
-        height: 226px;
+        top: 245px;
+        width: 58px;
+        height: 274px;
         z-index: 4;
         pointer-events: none;
         opacity: 0;
-        transform: translate3d(-50%, -50%, 0) rotate(-90deg) scale(0.88);
-        filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.72));
+        transform: translate3d(-50%, -50%, 0) rotate(-90deg) scale(0.84);
+        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.76));
         transition:
-          left 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-          top 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-          opacity 0.35s ease;
+          left 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+          top 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.45s ease;
       }
 
       .pen-unbox.state-opening .pen-actor {
         opacity: 1;
-        transform: translate3d(-50%, -50%, 0) rotate(-90deg) scale(0.92);
+        transform: translate3d(-50%, -50%, 0) rotate(-90deg) scale(0.88);
       }
 
       .pen-unbox.state-emerging .pen-actor {
         opacity: 1;
-        top: 148px;
-        transform: translate3d(-50%, -50%, 0) rotate(-90deg) scale(1);
+        top: 154px;
+        transform: translate3d(-50%, -50%, 0) rotate(-90deg) scale(0.96);
       }
 
       .pen-unbox.state-docking .pen-actor,
       .pen-unbox.state-revealed .pen-actor {
         opacity: 1;
-        left: 26px;
+        left: 32px;
         top: 50%;
-        transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(1.24);
+        transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(1.56);
       }
 
       .pen-actor svg {
@@ -2208,17 +2185,17 @@
       /* Linha vertical guia sutil atrás da caneta quando estacionada */
       .pen-axis {
         position: absolute;
-        left: 26px;
-        top: 26px;
-        bottom: 26px;
+        left: 32px;
+        top: 18px;
+        bottom: 18px;
         width: 1px;
-        background: linear-gradient(180deg, transparent 0%, rgba(226, 222, 215, 0.24) 16%, rgba(226, 222, 215, 0.24) 84%, transparent 100%);
+        background: linear-gradient(180deg, transparent 0%, rgba(226, 222, 215, 0.2) 14%, rgba(226, 222, 215, 0.2) 86%, transparent 100%);
         transform-origin: top center;
         transform: scaleY(0);
         opacity: 0;
         transition:
-          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 180ms,
-          opacity 0.6s ease 180ms;
+          transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 240ms,
+          opacity 0.6s ease 240ms;
       }
 
       .pen-unbox.state-docking .pen-axis,
@@ -2231,10 +2208,10 @@
         position: relative;
         z-index: 2;
         display: grid;
-        grid-template-columns: 58px 1fr;
-        column-gap: 10px;
+        grid-template-columns: 68px 1fr;
+        column-gap: 12px;
         align-items: stretch;
-        min-height: 492px;
+        min-height: 540px;
       }
 
       .pen-rail {
@@ -2245,22 +2222,23 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 24px;
-        padding: 12px 0 14px;
+        gap: 12px;
+        padding: 4px 0 6px;
       }
 
       .pen-item {
         position: relative;
-        padding-left: 24px;
+        padding-left: 14px;
       }
 
-      /* Ponto luminoso perolado + linha fina puxada da caneta até o texto */
+      /* Ponto luminoso perolado + linha fina conectando a caneta ao card */
       .pen-item__dot {
         position: absolute;
-        left: -20px;
-        top: 10px;
+        left: -14px;
+        top: 50%;
         width: 6px;
         height: 6px;
+        margin-top: -3px;
         border-radius: 50%;
         background: #ECE7DF;
         box-shadow: 0 0 0 0 rgba(236, 231, 223, 0.45);
@@ -2280,11 +2258,11 @@
 
       .pen-item__leader {
         position: absolute;
-        left: -13px;
-        top: 12.5px;
-        width: 30px;
+        left: -8px;
+        top: 50%;
+        width: 22px;
         height: 1px;
-        background: linear-gradient(90deg, rgba(236, 231, 223, 0.8) 0%, rgba(236, 231, 223, 0.18) 100%);
+        background: linear-gradient(90deg, rgba(236, 231, 223, 0.72) 0%, rgba(236, 231, 223, 0.16) 100%);
         transform-origin: left center;
         transform: scaleX(0);
         transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 70ms;
@@ -2294,14 +2272,20 @@
         transform: scaleX(1);
       }
 
+      /* Card editorial escuro em vidro fosco — layout limpo e sofisticado */
       .pen-item__body {
+        padding: 13px 15px 14px;
+        border-radius: 14px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.048) 0%, rgba(255, 255, 255, 0.015) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.085);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
         opacity: 0;
         filter: blur(5px);
-        transform: translate3d(12px, 6px, 0);
+        transform: translate3d(14px, 4px, 0);
         transition:
-          opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) 140ms,
-          filter 0.65s cubic-bezier(0.16, 1, 0.3, 1) 140ms,
-          transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 140ms;
+          opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 140ms,
+          filter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 140ms,
+          transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 140ms;
       }
 
       .pen-item.is-active .pen-item__body {
@@ -2313,11 +2297,11 @@
       .pen-item__q {
         margin: 0;
         font-family: var(--font-heading);
-        font-size: 16.5px;
+        font-size: 15.5px;
         font-weight: 400;
-        line-height: 1.28;
+        line-height: 1.26;
         letter-spacing: -0.01em;
-        color: #F5EFE4;
+        color: #FFFFFF;
       }
 
       .pen-item__a {
@@ -2326,10 +2310,10 @@
         align-items: baseline;
         gap: 6px;
         font-family: var(--font-body);
-        font-size: 12.8px;
+        font-size: 12.2px;
         font-weight: 400;
-        line-height: 1.45;
-        color: rgba(245, 224, 184, 0.84);
+        line-height: 1.42;
+        color: rgba(245, 224, 184, 0.88);
       }
 
       .pen-item__arrow {
@@ -7243,15 +7227,12 @@
         <div class="pen-head" data-title-reveal>
           <h3 class="pen-head__title" aria-label="Usa caneta para emagrecer?">
             <span class="pen-head__usa-wrap" aria-hidden="true">
-              <span class="pen-head__flank"></span>
               <span class="pen-head__usa">Usa</span>
-              <span class="pen-head__flank pen-head__flank--r"></span>
             </span>
             <span class="pen-head__hero-wrap" aria-hidden="true">
+              <span class="pen-head__spark">✦</span>
               <span class="pen-head__hero">caneta</span>
-              <svg class="pen-head__arc" viewBox="0 0 180 14" aria-hidden="true">
-                <path d="M6 10 Q90 1 174 9" />
-              </svg>
+              <span class="pen-head__spark">✦</span>
             </span>
             <span class="pen-head__sub" aria-hidden="true">para emagrecer?</span>
           </h3>
@@ -7272,58 +7253,79 @@
             <div class="pen-box__lid"></div>
           </div>
 
-          <!-- Caneta perolada / cinza-prata com detalhe neutro -->
+          <!-- Caneta aplicadora subcutânea realista em branco perolado + cinza-prata + detalhe neutro -->
           <div class="pen-actor" aria-hidden="true">
-            <svg viewBox="0 0 64 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 64 310" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="penPearlBody" x1="16" y1="0" x2="48" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#CCC9C3" />
-                  <stop offset="28%" stop-color="#FAF9F7" />
-                  <stop offset="68%" stop-color="#E6E3DD" />
-                  <stop offset="100%" stop-color="#AEABA4" />
+                <linearGradient id="penPearlBody" x1="15" y1="0" x2="49" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#C6C3BC" />
+                  <stop offset="28%" stop-color="#FFFFFF" />
+                  <stop offset="68%" stop-color="#E7E4DE" />
+                  <stop offset="100%" stop-color="#A8A49D" />
                 </linearGradient>
-                <linearGradient id="penNeutralBand" x1="16" y1="0" x2="48" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#5B5751" />
-                  <stop offset="32%" stop-color="#8B867E" />
-                  <stop offset="72%" stop-color="#6F6B64" />
-                  <stop offset="100%" stop-color="#4A4742" />
+                <linearGradient id="penCartridge" x1="21" y1="0" x2="43" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#BDBAB4" />
+                  <stop offset="30%" stop-color="#F6F5F2" />
+                  <stop offset="72%" stop-color="#DAD7D0" />
+                  <stop offset="100%" stop-color="#9E9B94" />
+                </linearGradient>
+                <linearGradient id="penNeutralBand" x1="15" y1="0" x2="49" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#56524C" />
+                  <stop offset="30%" stop-color="#8A857D" />
+                  <stop offset="72%" stop-color="#6B6760" />
+                  <stop offset="100%" stop-color="#45423D" />
                 </linearGradient>
                 <linearGradient id="penGlassWin" x1="25" y1="0" x2="39" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#272624" />
-                  <stop offset="45%" stop-color="#4A4844" />
-                  <stop offset="100%" stop-color="#232220" />
+                  <stop offset="0%" stop-color="#222325" />
+                  <stop offset="38%" stop-color="#484B50" />
+                  <stop offset="70%" stop-color="#313337" />
+                  <stop offset="100%" stop-color="#1E1F21" />
                 </linearGradient>
-                <linearGradient id="penSilverDial" x1="19" y1="0" x2="45" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#B8B5AF" />
-                  <stop offset="34%" stop-color="#F2F0EC" />
-                  <stop offset="76%" stop-color="#D4D1CA" />
-                  <stop offset="100%" stop-color="#9E9B95" />
+                <linearGradient id="penSilverDial" x1="17" y1="0" x2="47" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#B3B0AA" />
+                  <stop offset="32%" stop-color="#F4F2EE" />
+                  <stop offset="74%" stop-color="#D2CFC8" />
+                  <stop offset="100%" stop-color="#95928C" />
                 </linearGradient>
               </defs>
-              <!-- Microagulha -->
-              <line x1="32" y1="4" x2="32" y2="18" stroke="#E2E0DC" stroke-width="1.3" stroke-linecap="round" />
-              <!-- Cone protetor perolado -->
-              <path d="M28 18 H36 L40 34 H24 L28 18 Z" fill="url(#penPearlBody)" />
-              <rect x="21" y="34" width="22" height="6" rx="2" fill="url(#penSilverDial)" />
-              <!-- Ombro superior -->
-              <path d="M20 40 H44 V62 H20 V40 Z" fill="url(#penPearlBody)" />
-              <!-- Corpo cilíndrico principal perolado -->
-              <rect x="17" y="60" width="30" height="162" rx="4" fill="url(#penPearlBody)" />
-              <!-- Visor translúcido com graduações finas -->
-              <rect x="25" y="70" width="14" height="52" rx="7" fill="url(#penGlassWin)" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
-              <path d="M28 82 H35 M27 92 H36 M28 102 H35 M27 112 H36" stroke="rgba(248,246,242,0.58)" stroke-width="0.9" stroke-linecap="round" />
+              <!-- Microagulha ultrafina + rosca de encaixe -->
+              <line x1="32" y1="3" x2="32" y2="16" stroke="#EAE8E4" stroke-width="1.25" stroke-linecap="round" />
+              <rect x="27" y="16" width="10" height="7" rx="1.5" fill="url(#penSilverDial)" />
+              <path d="M24 23 H40 L42 32 H22 L24 23 Z" fill="url(#penPearlBody)" />
+              <!-- Porta-cartucho mais estreito (anatomia real de caneta aplicadora) -->
+              <rect x="21" y="32" width="22" height="90" rx="2" fill="url(#penCartridge)" />
+              <!-- Janela translúcida com êmbolo roscado + rolha + líquido claro -->
+              <rect x="25" y="40" width="14" height="72" rx="6" fill="url(#penGlassWin)" stroke="rgba(255,255,255,0.34)" stroke-width="0.9" />
+              <!-- Reflexo de vidro -->
+              <line x1="28" y1="44" x2="28" y2="108" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" stroke-linecap="round" />
+              <!-- Haste roscada interna do êmbolo -->
+              <rect x="30" y="74" width="4" height="36" fill="#9A9790" />
+              <path d="M30 79 H34 M30 85 H34 M30 91 H34 M30 97 H34 M30 103 H34" stroke="#4D4B47" stroke-width="1" />
+              <!-- Rolha de borracha interna -->
+              <rect x="26.5" y="68" width="11" height="7" rx="1.5" fill="#5D5B57" />
+              <!-- Graduações de dose na janela -->
+              <path d="M35 48 H38 M35 56 H38 M35 64 H38" stroke="rgba(255,255,255,0.55)" stroke-width="0.85" stroke-linecap="round" />
+              <!-- Degrau ergonômico entre cartucho e corpo principal -->
+              <path d="M21 122 H43 L48 134 H16 L21 122 Z" fill="url(#penPearlBody)" />
+              <line x1="16" y1="134" x2="48" y2="134" stroke="rgba(90,86,80,0.32)" stroke-width="1" />
+              <!-- Corpo principal cilíndrico perolado -->
+              <rect x="16" y="134" width="32" height="118" rx="3" fill="url(#penPearlBody)" />
               <!-- Faixa de cor neutra (cinza-pedra fosco, sem texto/marca) -->
-              <rect x="17" y="134" width="30" height="52" fill="url(#penNeutralBand)" />
-              <line x1="17" y1="134" x2="47" y2="134" stroke="rgba(255,255,255,0.4)" stroke-width="0.8" />
-              <line x1="17" y1="186" x2="47" y2="186" stroke="rgba(0,0,0,0.25)" stroke-width="0.8" />
-              <!-- Pequeno visor de dose neutro -->
-              <rect x="26" y="198" width="12" height="14" rx="3" fill="#2A2927" stroke="rgba(255,255,255,0.35)" stroke-width="0.8" />
-              <circle cx="32" cy="205" r="2" fill="#EAE7E1" />
-              <!-- Seletor recartilhado cinza-prata -->
-              <rect x="19" y="222" width="26" height="34" rx="3" fill="url(#penSilverDial)" />
-              <path d="M22 229 H42 M22 235 H42 M22 241 H42 M22 247 H42 M22 252 H42" stroke="rgba(74,71,66,0.34)" stroke-width="1" stroke-linecap="round" />
-              <!-- Botão do êmbolo perolado -->
-              <path d="M21 256 H43 V266 C43 272 38 276 32 276 C26 276 21 272 21 266 V256 Z" fill="url(#penPearlBody)" />
+              <rect x="16" y="148" width="32" height="62" fill="url(#penNeutralBand)" />
+              <line x1="16" y1="148" x2="48" y2="148" stroke="rgba(255,255,255,0.45)" stroke-width="0.9" />
+              <line x1="16" y1="210" x2="48" y2="210" stroke="rgba(0,0,0,0.28)" stroke-width="0.9" />
+              <!-- Traço geométrico sutil na faixa neutra -->
+              <rect x="23" y="164" width="18" height="2.2" rx="1" fill="rgba(248,246,242,0.42)" />
+              <rect x="27" y="171" width="10" height="1.6" rx="0.8" fill="rgba(248,246,242,0.28)" />
+              <!-- Janela recuada do marcador de dose -->
+              <rect x="24" y="222" width="16" height="18" rx="3.5" fill="#232220" stroke="rgba(255,255,255,0.42)" stroke-width="0.9" />
+              <path d="M28 231 H36" stroke="#ECE9E3" stroke-width="1.4" stroke-linecap="round" />
+              <!-- Seletor giratório canelado cinza-prata -->
+              <rect x="17" y="252" width="30" height="36" rx="3.5" fill="url(#penSilverDial)" />
+              <path d="M21 257 V283 M26 257 V283 M32 257 V283 M38 257 V283 M43 257 V283" stroke="rgba(74,71,66,0.34)" stroke-width="1.2" stroke-linecap="round" />
+              <!-- Botão de aplicação arredondado na base -->
+              <path d="M20 288 H44 V297 C44 303 38.6 307 32 307 C25.4 307 20 303 20 297 V288 Z" fill="url(#penPearlBody)" />
+              <line x1="20" y1="288" x2="44" y2="288" stroke="rgba(74,71,66,0.35)" stroke-width="1" />
             </svg>
           </div>
 
@@ -9554,18 +9556,18 @@
             // Força reflow para reiniciar transições no "Ver de novo"
             void penUnbox.offsetWidth;
 
-            penTimers.push(setTimeout(() => penUnbox.classList.add('state-opening'), 140));
-            penTimers.push(setTimeout(() => penUnbox.classList.add('state-emerging'), 620));
-            penTimers.push(setTimeout(() => penUnbox.classList.add('state-docking'), 1140));
+            penTimers.push(setTimeout(() => penUnbox.classList.add('state-opening'), 260));
+            penTimers.push(setTimeout(() => penUnbox.classList.add('state-emerging'), 1050));
+            penTimers.push(setTimeout(() => penUnbox.classList.add('state-docking'), 2150));
             penTimers.push(setTimeout(() => {
               penUnbox.classList.add('state-revealed');
               penItems.forEach((el, idx) => {
-                penTimers.push(setTimeout(() => el.classList.add('is-active'), idx * 165));
+                penTimers.push(setTimeout(() => el.classList.add('is-active'), idx * 200));
               });
               penTimers.push(setTimeout(() => {
                 if (penReplayWrap) penReplayWrap.classList.add('is-visible');
-              }, penItems.length * 165 + 240));
-            }, 1720));
+              }, penItems.length * 200 + 280));
+            }, 3250));
           }
 
           if (reduced || !('IntersectionObserver' in window)) {
