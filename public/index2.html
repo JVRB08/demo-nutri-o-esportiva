@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 
 <head>
+  <meta charset="UTF-8" />
   <!-- Google Tag Manager (GTM-M7DLNQ4S) -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7DLNQ4S"></script>
   <script>
@@ -26,7 +27,6 @@
     src="https://www.facebook.com/tr?id=896914809141874&amp;ev=PageView&amp;noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
-  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Marina Albuquerque — Nutrição Esportiva · Fortaleza & Online</title>
   <meta name="description"
@@ -2036,8 +2036,8 @@
         z-index: 3;
         pointer-events: none;
         transition:
-          transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.85s ease;
+          transform 0.86s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.65s ease;
       }
 
       .pen-unbox.state-docking .pen-box-wrap,
@@ -2138,7 +2138,7 @@
         transform-origin: top center;
         transform: rotateX(0deg);
         backface-visibility: hidden;
-        transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
         z-index: 5;
       }
 
@@ -2162,10 +2162,10 @@
         transform: translate3d(-50%, -50%, 0) rotate(-90deg) scale(0.84);
         filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.76));
         transition:
-          left 1.15s cubic-bezier(0.16, 1, 0.3, 1),
-          top 1.05s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 1.15s cubic-bezier(0.16, 1, 0.3, 1),
-          opacity 0.45s ease;
+          left 0.86s cubic-bezier(0.16, 1, 0.3, 1),
+          top 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.86s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.35s ease;
       }
 
       .pen-unbox.state-opening .pen-actor {
@@ -5555,7 +5555,7 @@
       .contact-map__photo {
         position: relative;
         width: 100%;
-        aspect-ratio: 16 / 9;
+        aspect-ratio: 4 / 5;
         overflow: hidden;
         background: #141311;
       }
@@ -5564,7 +5564,7 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 50% 24%;
+        object-position: center;
         display: block;
       }
 
@@ -6901,7 +6901,8 @@
         <video class="hero__video--desktop" id="heroVideo" muted playsinline webkit-playsinline preload="auto"
           disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"
           data-src-desktop="videos/marina-hero-pc-scrub.mp4"></video>
-        <video class="hero__video--mobile" id="heroVideoMobile" src="/videos/marina-hero-mobile-loop.mp4?v=3" autoplay
+        <video class="hero__video--mobile" id="heroVideoMobile" src="/videos/marina-hero-mobile-loop.mp4?v=3"
+          poster="/videos/marina-hero-mobile-loop-poster.jpg?v=3" autoplay
           muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback
           aria-hidden="true" tabindex="-1"></video>
       </div>
@@ -8245,7 +8246,7 @@
 
     <div class="contact-map" data-mob-reveal>
       <div class="contact-map__photo">
-        <img src="/images/marina-sobre-fundo.webp" alt="Consultório ilustrativo — Aldeota, Fortaleza — CE" loading="lazy" />
+        <img src="/images/consultorio.webp" alt="Consultório ilustrativo — Aldeota, Fortaleza — CE" loading="lazy" />
       </div>
       <div class="contact-map__info">
         <span class="contact-map__building">Consultório · Atendimento presencial</span>
@@ -8564,12 +8565,50 @@
               mobileVideo.removeAttribute('src');
               mobileVideo.load();
             } else {
+              // Força propriedades exigidas por iOS Safari / Android Chrome para autoplay imediato sem clique
+              mobileVideo.muted = true;
+              mobileVideo.defaultMuted = true;
+              mobileVideo.playsInline = true;
+              mobileVideo.setAttribute('muted', '');
+              mobileVideo.setAttribute('playsinline', '');
+              mobileVideo.setAttribute('webkit-playsinline', '');
+
               const showMobileVideo = () => mobileVideo.classList.add('is-playing');
-              mobileVideo.addEventListener('playing', showMobileVideo, { once: true });
-              mobileVideo.addEventListener('canplay', showMobileVideo, { once: true });
-              if (mobileVideo.readyState >= 3) showMobileVideo();
-              const playPromise = mobileVideo.play();
-              if (playPromise && playPromise.catch) playPromise.catch(() => { });
+              const tryPlayMobile = () => {
+                if (!mobileMQ.matches || reduced) return;
+                mobileVideo.muted = true;
+                const p = mobileVideo.play();
+                if (p && typeof p.then === 'function') {
+                  p.then(showMobileVideo).catch(() => {});
+                } else if (!mobileVideo.paused) {
+                  showMobileVideo();
+                }
+              };
+
+              if (!mobileVideo.dataset.autoplayBound) {
+                mobileVideo.dataset.autoplayBound = '1';
+                mobileVideo.addEventListener('playing', showMobileVideo);
+                mobileVideo.addEventListener('loadedmetadata', tryPlayMobile, { once: true });
+                mobileVideo.addEventListener('loadeddata', tryPlayMobile, { once: true });
+                mobileVideo.addEventListener('canplay', tryPlayMobile, { once: true });
+                window.addEventListener('pageshow', tryPlayMobile);
+                document.addEventListener('visibilitychange', () => {
+                  if (!document.hidden) tryPlayMobile();
+                });
+                // Fallback silencioso caso o aparelho esteja em Modo Pouca Energia (desbloqueia no 1º toque/rolagem)
+                const unlockOnce = () => {
+                  tryPlayMobile();
+                  window.removeEventListener('touchstart', unlockOnce);
+                  window.removeEventListener('pointerdown', unlockOnce);
+                  window.removeEventListener('scroll', unlockOnce);
+                };
+                window.addEventListener('touchstart', unlockOnce, { passive: true, once: true });
+                window.addEventListener('pointerdown', unlockOnce, { passive: true, once: true });
+                window.addEventListener('scroll', unlockOnce, { passive: true, once: true });
+              }
+
+              if (!mobileVideo.paused || mobileVideo.readyState >= 2) showMobileVideo();
+              tryPlayMobile();
             }
           }
         } else {
@@ -9449,18 +9488,18 @@
             // Força reflow para reiniciar transições no "Ver de novo"
             void penUnbox.offsetWidth;
 
-            penTimers.push(setTimeout(() => penUnbox.classList.add('state-opening'), 260));
-            penTimers.push(setTimeout(() => penUnbox.classList.add('state-emerging'), 1050));
-            penTimers.push(setTimeout(() => penUnbox.classList.add('state-docking'), 2150));
+            penTimers.push(setTimeout(() => penUnbox.classList.add('state-opening'), 180));
+            penTimers.push(setTimeout(() => penUnbox.classList.add('state-emerging'), 760));
+            penTimers.push(setTimeout(() => penUnbox.classList.add('state-docking'), 1540));
             penTimers.push(setTimeout(() => {
               penUnbox.classList.add('state-revealed');
               penItems.forEach((el, idx) => {
-                penTimers.push(setTimeout(() => el.classList.add('is-active'), idx * 200));
+                penTimers.push(setTimeout(() => el.classList.add('is-active'), idx * 165));
               });
               penTimers.push(setTimeout(() => {
                 if (penReplayWrap) penReplayWrap.classList.add('is-visible');
-              }, penItems.length * 200 + 280));
-            }, 3250));
+              }, penItems.length * 165 + 220));
+            }, 2320));
           }
 
           if (reduced || !('IntersectionObserver' in window)) {
