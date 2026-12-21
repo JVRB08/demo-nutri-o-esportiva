@@ -2027,6 +2027,7 @@
     }
 
     .faq-mobile,
+    .lead-mobile,
     .contact-mobile,
     .footer-mobile,
     .privacy-modal,
@@ -3797,6 +3798,496 @@
       }
 
       /* =========================================================
+         DOBRA 6.5 MOBILE (< 768px) — FORMULÁRIO "AINDA COM DÚVIDA?"
+         ========================================================= */
+      .lead-mobile {
+        display: block;
+        position: relative;
+        z-index: 20;
+        background: #0A0A09;
+        padding: 52px 24px 58px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+
+      .lead-mobile::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(82% 48% at 50% 18%, rgba(245, 166, 35, 0.075) 0%, transparent 72%);
+      }
+
+      .lead__head {
+        position: relative;
+        text-align: left;
+        margin-bottom: 26px;
+      }
+
+      .lead__eyebrow {
+        display: block;
+        font-family: var(--font-body);
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #F5A623;
+      }
+
+      .lead__title {
+        margin: 10px 0 0;
+        font-family: var(--font-heading);
+        font-size: clamp(30px, 8.2vw, 36px);
+        font-weight: 400;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+      }
+
+      .lead__title em {
+        font-style: italic;
+        color: #F5A623;
+      }
+
+      .lead__sub {
+        margin: 10px 0 0;
+        max-width: 300px;
+        font-family: var(--font-body);
+        font-size: 13.5px;
+        font-weight: 300;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.64);
+      }
+
+      .lead__rule {
+        display: block;
+        width: 44px;
+        height: 1px;
+        margin-top: 18px;
+        background: linear-gradient(90deg, #F5A623, rgba(245, 166, 35, 0));
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+      }
+
+      .lead__head.is-visible .lead__rule {
+        transform: scaleX(1);
+      }
+
+      .lead-card {
+        position: relative;
+        border-radius: 22px;
+        padding: 24px 20px 24px;
+        background: linear-gradient(180deg, #161513 0%, #100F0D 100%);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        box-shadow:
+          0 24px 50px -26px rgba(0, 0, 0, 0.92),
+          inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .lead-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 18%;
+        right: 18%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(245, 166, 35, 0.55), transparent);
+        pointer-events: none;
+      }
+
+      .lead-card.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .lead-form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .lead-card.is-sent .lead-form {
+        display: none;
+      }
+
+      .lead-field {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .lead-field__label {
+        font-family: var(--font-body);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.58);
+        transition: color 0.25s ease;
+      }
+
+      .lead-field:focus-within .lead-field__label {
+        color: #F5A623;
+      }
+
+      .lead-input-wrap {
+        position: relative;
+      }
+
+      .lead-input {
+        width: 100%;
+        padding: 13px 14px;
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        color: #ffffff;
+        font-family: var(--font-body);
+        font-size: 14.5px;
+        font-weight: 400;
+        outline: none;
+        transition:
+          border-color 0.28s ease,
+          background 0.28s ease;
+        -webkit-appearance: none;
+      }
+
+      .lead-input::placeholder {
+        color: rgba(255, 255, 255, 0.3);
+        font-weight: 300;
+      }
+
+      .lead-input:focus {
+        border-color: rgba(245, 166, 35, 0.6);
+        background: rgba(245, 166, 35, 0.04);
+      }
+
+      .lead-input-beam {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 0;
+        height: 1.5px;
+        border-radius: 99px;
+        background: linear-gradient(90deg, transparent, #F5A623, transparent);
+        transform: scaleX(0);
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        pointer-events: none;
+      }
+
+      .lead-field:focus-within .lead-input-beam {
+        transform: scaleX(1);
+      }
+
+      /* Chips táteis 2x2 para Plano de interesse */
+      .lead-chips {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .lead-chip {
+        position: relative;
+      }
+
+      .lead-chip input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .lead-chip span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 10px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.74);
+        text-align: center;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          background 0.25s ease,
+          border-color 0.25s ease,
+          color 0.25s ease,
+          transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .lead-chip span:active {
+        transform: scale(0.96);
+      }
+
+      .lead-chip input:checked + span {
+        background: rgba(245, 166, 35, 0.14);
+        border-color: rgba(245, 166, 35, 0.65);
+        color: #ffffff;
+        font-weight: 500;
+        box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.15);
+      }
+
+      /* Seletor deslizante Presencial / Online */
+      .lead-seg {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        padding: 4px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .lead-seg__thumb {
+        position: absolute;
+        top: 4px;
+        bottom: 4px;
+        left: 4px;
+        width: calc(50% - 4px);
+        border-radius: 10px;
+        background: linear-gradient(180deg, rgba(245, 166, 35, 0.22) 0%, rgba(245, 166, 35, 0.12) 100%);
+        border: 1px solid rgba(245, 166, 35, 0.55);
+        transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+        pointer-events: none;
+      }
+
+      .lead-seg[data-active="online"] .lead-seg__thumb {
+        transform: translateX(100%);
+      }
+
+      .lead-seg__opt {
+        position: relative;
+        z-index: 1;
+      }
+
+      .lead-seg__opt input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .lead-seg__opt span {
+        display: block;
+        padding: 10px 8px;
+        text-align: center;
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.62);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.25s ease;
+      }
+
+      .lead-seg__opt input:checked + span {
+        color: #ffffff;
+        font-weight: 500;
+      }
+
+      /* Checkbox customizado elegante */
+      .lead-consent {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        margin-top: 2px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .lead-consent input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+
+      .lead-consent__box {
+        flex-shrink: 0;
+        margin-top: 1px;
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        background: rgba(255, 255, 255, 0.03);
+        display: grid;
+        place-items: center;
+        transition:
+          background 0.25s ease,
+          border-color 0.25s ease,
+          transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .lead-consent__box svg {
+        width: 12px;
+        height: 12px;
+        color: #0A0A09;
+        opacity: 0;
+        transform: scale(0.5);
+        transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .lead-consent input:checked + .lead-consent__box {
+        background: #F5A623;
+        border-color: #F5A623;
+      }
+
+      .lead-consent input:checked + .lead-consent__box svg {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .lead-consent__text {
+        font-family: var(--font-body);
+        font-size: 12.5px;
+        font-weight: 300;
+        line-height: 1.45;
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .lead-error {
+        display: none;
+        margin: -6px 0 0;
+        font-family: var(--font-body);
+        font-size: 12px;
+        color: #F5A623;
+      }
+
+      .lead-error.is-shown {
+        display: block;
+      }
+
+      .lead-submit {
+        margin-top: 4px;
+        width: 100%;
+        justify-content: center;
+        border: 0;
+        cursor: pointer;
+      }
+
+      .lead-submit:disabled {
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      /* Estado de confirmação animado */
+      @keyframes leadCircleDraw {
+        from { stroke-dashoffset: 164; }
+        to { stroke-dashoffset: 0; }
+      }
+
+      @keyframes leadCheckDraw {
+        from { stroke-dashoffset: 40; }
+        to { stroke-dashoffset: 0; }
+      }
+
+      @keyframes leadSuccessIn {
+        from { opacity: 0; transform: translateY(12px) scale(0.97); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      .lead-success {
+        display: none;
+        padding: 26px 8px 22px;
+        text-align: center;
+      }
+
+      .lead-card.is-sent .lead-success {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        animation: leadSuccessIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .lead-success__badge {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(245, 166, 35, 0.08);
+        box-shadow: 0 0 32px rgba(245, 166, 35, 0.24);
+      }
+
+      .lead-success__svg {
+        width: 56px;
+        height: 56px;
+      }
+
+      .lead-success__circle {
+        stroke: #F5A623;
+        stroke-width: 1.8;
+        stroke-dasharray: 164;
+        stroke-dashoffset: 164;
+      }
+
+      .lead-success__check {
+        stroke: #F5A623;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 40;
+        stroke-dashoffset: 40;
+      }
+
+      .lead-card.is-sent .lead-success__circle {
+        animation: leadCircleDraw 0.7s cubic-bezier(0.16, 1, 0.3, 1) 80ms forwards;
+      }
+
+      .lead-card.is-sent .lead-success__check {
+        animation: leadCheckDraw 0.45s cubic-bezier(0.16, 1, 0.3, 1) 420ms forwards;
+      }
+
+      .lead-success__title {
+        margin: 18px 0 0;
+        font-family: var(--font-heading);
+        font-size: 26px;
+        font-weight: 400;
+        line-height: 1.18;
+        color: #ffffff;
+      }
+
+      .lead-success__title em {
+        display: block;
+        margin-top: 4px;
+        font-size: 19px;
+        font-style: italic;
+        color: #F5A623;
+      }
+
+      .lead-success__reset {
+        margin-top: 20px;
+        background: none;
+        border: 0;
+        padding: 4px 8px;
+        font-family: var(--font-body);
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.5);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        cursor: pointer;
+      }
+
+      .lead__demo {
+        margin: 14px 0 0;
+        text-align: center;
+        font-family: var(--font-body);
+        font-size: 11px;
+        font-weight: 300;
+        letter-spacing: 0.04em;
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      /* =========================================================
          DOBRA 7 MOBILE (< 768px) — CONTATO & LOCALIZAÇÃO
          ========================================================= */
       .contact-mobile {
@@ -5019,6 +5510,7 @@
 
       .plan-card__features li,
       .faq-item,
+      .lead-card,
       .contact-card,
       .contact-map {
         opacity: 1 !important;
@@ -5027,9 +5519,16 @@
       }
 
       .faq__rule,
+      .lead__rule,
       .contact__rule {
         transform: scaleX(1) !important;
         transition: none !important;
+      }
+
+      .lead-success__circle,
+      .lead-success__check {
+        stroke-dashoffset: 0 !important;
+        animation: none !important;
       }
 
       .tl-card__media::before {
@@ -6131,6 +6630,116 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- ===================================================================
+       DOBRA 6.5 MOBILE (< 768px) — FORMULÁRIO "AINDA COM DÚVIDA?"
+       =================================================================== -->
+  <section class="lead-mobile" id="fale-com-a-marina" aria-label="Formulário de contato">
+    <div class="lead__head" data-mob-reveal>
+      <span class="lead__eyebrow">CONTATO DIRETO</span>
+      <h2 class="lead__title">Ainda com <em>dúvida?</em></h2>
+      <p class="lead__sub">Deixe seu contato que a Marina te chama.</p>
+      <span class="lead__rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="lead-card" id="leadCard" data-mob-reveal>
+      <form class="lead-form" id="leadForm" novalidate>
+        <div class="lead-field">
+          <label class="lead-field__label" for="leadNome">Nome</label>
+          <div class="lead-input-wrap">
+            <input class="lead-input" id="leadNome" name="nome" type="text" placeholder="Seu nome"
+              autocomplete="name" required />
+            <span class="lead-input-beam" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="lead-field">
+          <label class="lead-field__label" for="leadWpp">WhatsApp</label>
+          <div class="lead-input-wrap">
+            <input class="lead-input" id="leadWpp" name="whatsapp" type="tel" inputmode="numeric"
+              placeholder="(85) 90000-0000" autocomplete="tel" required />
+            <span class="lead-input-beam" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="lead-field">
+          <span class="lead-field__label">Plano de interesse</span>
+          <div class="lead-chips" role="radiogroup" aria-label="Plano de interesse">
+            <label class="lead-chip">
+              <input type="radio" name="plano" value="Largada" />
+              <span>Largada</span>
+            </label>
+            <label class="lead-chip">
+              <input type="radio" name="plano" value="Ritmo" checked />
+              <span>Ritmo</span>
+            </label>
+            <label class="lead-chip">
+              <input type="radio" name="plano" value="Temporada" />
+              <span>Temporada</span>
+            </label>
+            <label class="lead-chip">
+              <input type="radio" name="plano" value="Ainda não sei" />
+              <span>Ainda não sei</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="lead-field">
+          <span class="lead-field__label">Atendimento</span>
+          <div class="lead-seg" id="leadSeg" data-active="presencial" role="radiogroup" aria-label="Tipo de atendimento">
+            <span class="lead-seg__thumb" aria-hidden="true"></span>
+            <label class="lead-seg__opt">
+              <input type="radio" name="atendimento" value="Presencial" checked />
+              <span>Presencial</span>
+            </label>
+            <label class="lead-seg__opt">
+              <input type="radio" name="atendimento" value="Online" />
+              <span>Online</span>
+            </label>
+          </div>
+        </div>
+
+        <label class="lead-consent">
+          <input type="checkbox" id="leadConsent" name="autorizacao" required />
+          <span class="lead-consent__box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </span>
+          <span class="lead-consent__text">Autorizo o contato pelo WhatsApp</span>
+        </label>
+
+        <p class="lead-error" id="leadError" role="alert"></p>
+
+        <button class="btn-primary lead-submit" id="leadSubmitBtn" type="submit">
+          Enviar contato
+          <span class="btn-primary__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </span>
+        </button>
+      </form>
+
+      <div class="lead-success" id="leadSuccess" aria-live="polite">
+        <span class="lead-success__badge" aria-hidden="true">
+          <svg class="lead-success__svg" viewBox="0 0 60 60" fill="none">
+            <circle class="lead-success__circle" cx="30" cy="30" r="26" />
+            <path class="lead-success__check" d="M19 31.2 L26.6 38.4 L41.5 22.8" />
+          </svg>
+        </span>
+        <p class="lead-success__title">
+          Recebido!
+          <em>A Marina vai te chamar em breve.</em>
+        </p>
+        <button type="button" class="lead-success__reset" id="leadResetBtn">Enviar outro contato</button>
+      </div>
+    </div>
+
+    <p class="lead__demo">Site demonstrativo.</p>
   </section>
 
   <!-- ===================================================================
@@ -7384,6 +7993,134 @@
             });
           }
         });
+
+        // Formulário "Ainda com dúvida?" (Mobile < 768px) — Apps Script + Meta Pixel Lead
+        const APPS_SCRIPT_URL = '';
+        const leadForm = document.getElementById('leadForm');
+        const leadCard = document.getElementById('leadCard');
+        const leadWpp = document.getElementById('leadWpp');
+        const leadSeg = document.getElementById('leadSeg');
+        const leadError = document.getElementById('leadError');
+        const leadSubmitBtn = document.getElementById('leadSubmitBtn');
+        const leadResetBtn = document.getElementById('leadResetBtn');
+
+        if (leadWpp) {
+          leadWpp.addEventListener('input', () => {
+            const d = leadWpp.value.replace(/\D/g, '').slice(0, 11);
+            if (d.length > 6) {
+              leadWpp.value = '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+            } else if (d.length > 2) {
+              leadWpp.value = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+            } else if (d.length > 0) {
+              leadWpp.value = '(' + d;
+            }
+          });
+        }
+
+        if (leadSeg) {
+          leadSeg.querySelectorAll('input[name="atendimento"]').forEach((radio) => {
+            radio.addEventListener('change', () => {
+              leadSeg.setAttribute('data-active', radio.value.toLowerCase());
+            });
+          });
+        }
+
+        if (leadForm && leadCard && leadSubmitBtn) {
+          leadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (leadError) {
+              leadError.textContent = '';
+              leadError.classList.remove('is-shown');
+            }
+
+            const nome = (leadForm.nome.value || '').trim();
+            const whatsapp = (leadForm.whatsapp.value || '').trim();
+            const digits = whatsapp.replace(/\D/g, '');
+            const planoEl = leadForm.querySelector('input[name="plano"]:checked');
+            const atendEl = leadForm.querySelector('input[name="atendimento"]:checked');
+            const plano = planoEl ? planoEl.value : 'Ainda não sei';
+            const atendimento = atendEl ? atendEl.value : 'Presencial';
+            const autorizacao = !!leadForm.autorizacao.checked;
+
+            if (!nome) {
+              if (leadError) {
+                leadError.textContent = 'Por favor, informe seu nome.';
+                leadError.classList.add('is-shown');
+              }
+              leadForm.nome.focus();
+              return;
+            }
+
+            if (digits.length < 10) {
+              if (leadError) {
+                leadError.textContent = 'Informe um número de WhatsApp válido com DDD.';
+                leadError.classList.add('is-shown');
+              }
+              leadForm.whatsapp.focus();
+              return;
+            }
+
+            if (!autorizacao) {
+              if (leadError) {
+                leadError.textContent = 'Marque a autorização para contato pelo WhatsApp.';
+                leadError.classList.add('is-shown');
+              }
+              return;
+            }
+
+            leadSubmitBtn.disabled = true;
+            const payload = {
+              nome,
+              whatsapp,
+              plano,
+              atendimento,
+              autorizacao: true,
+              origem: window.location.href,
+              enviado_em: new Date().toISOString()
+            };
+
+            try {
+              if (APPS_SCRIPT_URL) {
+                await fetch(APPS_SCRIPT_URL, {
+                  method: 'POST',
+                  mode: 'no-cors',
+                  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                  body: JSON.stringify(payload)
+                });
+              } else {
+                await new Promise((r) => setTimeout(r, 380));
+              }
+            } catch (_) {
+              // Mantém confirmação mesmo em ambiente demonstrativo sem endpoint configurado
+            }
+
+            if (typeof window.fbq === 'function') {
+              window.fbq('track', 'Lead', {
+                content_name: plano,
+                content_category: atendimento
+              });
+            }
+            window.dataLayer = window.dataLayer || [];
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'generate_lead', {
+                plan_name: plano,
+                atendimento: atendimento,
+                transport_type: 'beacon'
+              });
+            }
+
+            leadCard.classList.add('is-sent');
+            leadSubmitBtn.disabled = false;
+          });
+        }
+
+        if (leadResetBtn && leadCard && leadForm) {
+          leadResetBtn.addEventListener('click', () => {
+            leadForm.reset();
+            if (leadSeg) leadSeg.setAttribute('data-active', 'presencial');
+            leadCard.classList.remove('is-sent');
+          });
+        }
       }
     })();
   </script>
