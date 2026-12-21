@@ -30,8 +30,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Marina Albuquerque — Nutrição Esportiva · Fortaleza & Online</title>
   <meta name="description"
-    content="Nutrição esportiva para treinar melhor e evoluir com saúde. Ganho de massa, emagrecimento e performance. Presencial em Fortaleza ou online." />
+    content="Nutrição feita para a sua modalidade. Presencial em Fortaleza ou online." />
   <meta name="theme-color" content="#0A0A09" />
+  <meta property="og:title" content="Marina Albuquerque — Nutrição Esportiva" />
+  <meta property="og:description"
+    content="Nutrição feita para a sua modalidade. Presencial em Fortaleza ou online." />
+  <meta property="og:image" content="https://www.jvbessa.com.br/images/og-image.jpg" />
+  <meta property="og:url" content="https://www.jvbessa.com.br/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Marina Albuquerque — Nutrição Esportiva" />
+  <meta name="twitter:description"
+    content="Nutrição feita para a sua modalidade. Presencial em Fortaleza ou online." />
+  <meta name="twitter:image" content="https://www.jvbessa.com.br/images/og-image.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -5540,21 +5551,7 @@
         border-color: rgba(245, 166, 35, 0.42);
       }
 
-      /* Painel expansível com foto do BS Design + rua e endereço */
-      .contact-map__details {
-        display: grid;
-        grid-template-rows: 0fr;
-        transition: grid-template-rows 0.52s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .contact-map.is-expanded .contact-map__details {
-        grid-template-rows: 1fr;
-      }
-
-      .contact-map__details-inner {
-        overflow: hidden;
-      }
-
+      /* Foto ilustrativa do consultório + localização ilustrativa */
       .contact-map__photo {
         position: relative;
         width: 100%;
@@ -5567,13 +5564,8 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: 50% 24%;
         display: block;
-        transform: scale(1.06);
-        transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .contact-map.is-expanded .contact-map__photo img {
-        transform: scale(1);
       }
 
       .contact-map__photo::after {
@@ -5586,16 +5578,15 @@
 
       .contact-map__info {
         padding: 16px 18px 18px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         text-align: left;
       }
 
       .contact-map__building {
         display: block;
         font-family: var(--font-heading);
-        font-size: 21px;
+        font-size: 20px;
         font-weight: 400;
-        line-height: 1.18;
+        line-height: 1.2;
         color: #ffffff;
       }
 
@@ -5603,53 +5594,10 @@
         display: block;
         margin-top: 6px;
         font-family: var(--font-body);
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 400;
         line-height: 1.45;
         color: #F5A623;
-      }
-
-      .contact-map__cep {
-        display: block;
-        margin-top: 2px;
-        font-family: var(--font-body);
-        font-size: 12px;
-        font-weight: 300;
-        color: rgba(255, 255, 255, 0.56);
-      }
-
-      .contact-map__frame {
-        position: relative;
-        width: 100%;
-        height: 220px;
-        overflow: hidden;
-        transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .contact-map.is-expanded .contact-map__frame {
-        height: 270px;
-      }
-
-      /* Recorta os controles/rodapé do Google Maps para deixar o mapa 100% limpo */
-      .contact-map iframe {
-        position: absolute;
-        top: -42px;
-        left: -20px;
-        width: calc(100% + 40px);
-        height: calc(100% + 92px);
-        border: 0;
-        pointer-events: none;
-        filter: grayscale(0.82) invert(0.92) contrast(0.92) hue-rotate(180deg) saturate(0.6);
-      }
-
-      .contact-map__hit {
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-        background: transparent;
-        border: 0;
-        cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
       }
 
       .contact-map__details {
@@ -7047,7 +6995,7 @@
           </div>
 
           <div class="scroll-out" data-exit="4">
-            <p class="credential reveal" style="--d:580ms">CRN-11 00000 · site demonstrativo</p>
+            <p class="credential reveal" style="--d:580ms">Projeto demonstrativo. Marina Albuquerque é uma personagem fictícia.</p>
           </div>
         </div>
 
@@ -7100,16 +7048,15 @@
             <path d="M22 4h-4" />
             <circle cx="4" cy="20" r="2" />
           </svg>
-          Transformações Reais
+          Nutrição Esportiva
         </span>
 
         <h2 class="results__title in-view" style="--d:160ms">
-          Resultados de quem treina <em>com estratégia</em>
+          Nutrição para quem treina <em>com estratégia</em>
         </h2>
 
         <p class="results__desc in-view" style="--d:240ms">
-          Pessoas reais que alinharam alimentação e rotina de treino com o acompanhamento da Marina Albuquerque para
-          evoluir com saúde e constância.
+          Acompanhamento nutricional esportivo voltado a alinhar alimentação e rotina de treino com saúde e constância.
         </p>
       </div>
 
@@ -7122,7 +7069,7 @@
         <a class="results__cta"
           href="https://wa.me/5585900000000?text=Ol%C3%A1%2C%20Marina!%20Quero%20conhecer%20o%20acompanhamento%20nutricional."
           target="_blank" rel="noopener">
-          Quero Me Transformar
+          Agendar pelo WhatsApp
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
             stroke-linejoin="round" aria-hidden="true">
             <path d="M7 17 17 7M8 7h9v9" />
@@ -7523,23 +7470,7 @@
               alt="Marina Albuquerque, nutricionista esportiva em Fortaleza" loading="lazy" />
             <div class="about__media-shade" aria-hidden="true"></div>
 
-            <span class="about__chip about__chip--top">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <path
-                  d="M12 3c-1.2 0-2.4.6-3 1.7A3.6 3.6 0 0 0 4.6 9c-1 .6-1.7 1.8-1.7 3s.7 2.4 1.7 3c-.3 1.2 0 2.5 1 3.4.8.8 2.1 1.2 3.3 1 .6 1 1.8 1.6 3 1.6s2.4-.6 3-1.7c1.2.3 2.5 0 3.4-1 .8-.8 1.2-2 1-3.3 1-.6 1.6-1.8 1.6-3s-.6-2.4-1.7-3c.3-1.2 0-2.5-1-3.4a3.7 3.7 0 0 0-3.3-1c-.6-1-1.8-1.6-3-1.6Z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-              CRN Verificado
-            </span>
-
             <div class="about__chips-bottom">
-              <span class="about__chip">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z" />
-                </svg>
-                5.0 de avaliação
-              </span>
               <span class="about__chip">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                   stroke-linejoin="round" aria-hidden="true">
@@ -7571,7 +7502,7 @@
                 </svg>
               </span>
               <div>
-                <h3 class="about__card-title">Especialista em Performance</h3>
+                <h3 class="about__card-title">Nutrição Esportiva</h3>
                 <p class="about__card-desc">Estratégias individuais para hipertrofia, corrida, Hyrox, lutas e
                   recomposição corporal.</p>
               </div>
@@ -7642,7 +7573,7 @@
         <div class="sobre-cover__grad" aria-hidden="true"></div>
 
         <div class="sobre-cover__texts">
-          <p class="sobre-masthead__crn">NUTRICIONISTA ESPORTIVA · CRN-6 00000</p>
+          <p class="sobre-masthead__crn">NUTRICIONISTA ESPORTIVA</p>
           <h2 class="sobre-masthead__name">
             <span class="sobre-masthead__mask"><span class="sobre-masthead__first">Marina</span></span>
             <span class="sobre-masthead__mask"><span class="sobre-masthead__last">Albuquerque</span></span>
@@ -7768,14 +7699,14 @@
   <!-- ===================================================================
        DOBRA 4 MOBILE (< 768px) — DEPOIMENTOS (TROCA A CADA 4,5s)
        =================================================================== -->
-  <section class="reviews-mobile" id="depoimentos" aria-label="Avaliações de pacientes">
+  <section class="reviews-mobile" id="depoimentos" aria-label="Depoimentos ilustrativos">
     <div class="reviews-rays" aria-hidden="true">
       <span class="reviews-rays__beam reviews-rays__beam--1"></span>
       <span class="reviews-rays__beam reviews-rays__beam--2"></span>
       <span class="reviews-rays__beam reviews-rays__beam--3"></span>
     </div>
     <div class="reviews__header in-view">
-      <span class="reviews__eyebrow">DEPOIMENTOS</span>
+      <span class="reviews__eyebrow">DEPOIMENTOS ILUSTRATIVOS</span>
       <h2 class="reviews__title">
         Quem já passou pelo consultório
         <em>conta como foi.</em>
@@ -7796,15 +7727,8 @@
             <span class="review-item__avatar" aria-hidden="true">AP</span>
             <div class="review-item__meta">
               <span class="review-item__name">Ana P.</span>
-              <span class="review-item__role">Corredora</span>
+              <span class="review-item__role">Corredora · exemplo ilustrativo</span>
             </div>
-            <span class="review-card__stars" aria-label="Avaliação 5 de 5 estrelas">
-              <svg style="--s:0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z" /></svg>
-              <svg style="--s:1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z" /></svg>
-              <svg style="--s:2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z" /></svg>
-              <svg style="--s:3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z" /></svg>
-              <svg style="--s:4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z" /></svg>
-            </span>
           </div>
         </article>
 
@@ -7819,15 +7743,8 @@
             <span class="review-item__avatar" aria-hidden="true">RM</span>
             <div class="review-item__meta">
               <span class="review-item__name">Rafael M.</span>
-              <span class="review-item__role">Hyrox</span>
+              <span class="review-item__role">Hyrox · exemplo ilustrativo</span>
             </div>
-            <span class="review-card__stars" aria-label="Avaliação 5 de 5 estrelas">
-              <svg style="--s:0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z" /></svg>
-              <svg style="--s:1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z" /></svg>
-              <svg style="--s:2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z" /></svg>
-              <svg style="--s:3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z" /></svg>
-              <svg style="--s:4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z" /></svg>
-            </span>
           </div>
         </article>
 
@@ -7842,15 +7759,8 @@
             <span class="review-item__avatar" aria-hidden="true">JC</span>
             <div class="review-item__meta">
               <span class="review-item__name">Júlia C.</span>
-              <span class="review-item__role">Musculação</span>
+              <span class="review-item__role">Musculação · exemplo ilustrativo</span>
             </div>
-            <span class="review-card__stars" aria-label="Avaliação 5 de 5 estrelas">
-              <svg style="--s:0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z" /></svg>
-              <svg style="--s:1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z" /></svg>
-              <svg style="--s:2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z" /></svg>
-              <svg style="--s:3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z" /></svg>
-              <svg style="--s:4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z" /></svg>
-            </span>
           </div>
         </article>
       </div>
@@ -8147,10 +8057,10 @@
             <h3 class="lead-step__heading">Como prefere ser atendido?</h3>
             <div class="lead-mode-stack">
               <button type="button" class="lead-mode-card is-chosen" data-pick-mode="Presencial">
-                <img class="lead-mode-card__img" src="/images/bs-design.webp" alt="Atendimento presencial no BS Design" loading="lazy" />
+                <img class="lead-mode-card__img" src="/images/marina-sobre-fundo.webp" alt="Atendimento presencial em consultório" loading="lazy" />
                 <span class="lead-mode-card__copy">
                   <span class="lead-mode-card__title">Presencial</span>
-                  <span class="lead-mode-card__desc">BS Design · Aldeota, Fortaleza</span>
+                  <span class="lead-mode-card__desc">Aldeota, Fortaleza — CE (localização ilustrativa)</span>
                 </span>
                 <span class="lead-radio" aria-hidden="true"></span>
               </button>
@@ -8182,6 +8092,10 @@
             <h3 class="lead-step__heading">Onde a Marina te chama?</h3>
 
             <div class="lead-recap" id="leadRecap">Ritmo · Presencial</div>
+
+            <p style="margin: 0 0 16px; font-family: var(--font-body); font-size: 12px; line-height: 1.45; color: rgba(20, 18, 16, 0.68);">
+              Formulário demonstrativo: utilize dados fictícios. Nenhum dado pessoal é enviado à planilha na versão pública.
+            </p>
 
             <div class="lead-underline-group">
               <div class="lead-field">
@@ -8246,7 +8160,7 @@
       </div>
     </div>
 
-    <p class="lead__demo">Site demonstrativo.</p>
+    <p class="lead__demo">Projeto demonstrativo. Marina Albuquerque é uma personagem fictícia.</p>
   </section>
 
   <!-- ===================================================================
@@ -8270,9 +8184,9 @@
           </svg>
         </span>
         <div class="contact-row__body">
-          <span class="contact-row__label">Fortaleza · Aldeota</span>
-          <span class="contact-row__val">BS Design Corporate Towers</span>
-          <span class="contact-row__note">Av. Des. Moreira, 1300 — Aldeota, Fortaleza/CE · 60170-002</span>
+          <span class="contact-row__label">Atendimento presencial</span>
+          <span class="contact-row__val">Aldeota, Fortaleza — CE</span>
+          <span class="contact-row__note">Localização ilustrativa</span>
         </div>
       </div>
 
@@ -8329,37 +8243,13 @@
       </div>
     </div>
 
-    <div class="contact-map" id="contactMap" data-mob-reveal>
-      <div class="contact-map__details" id="contactMapDetails">
-        <div class="contact-map__details-inner">
-          <div class="contact-map__photo">
-            <img src="/images/bs-design.webp" alt="BS Design Corporate Towers — Aldeota, Fortaleza" loading="lazy" />
-          </div>
-          <div class="contact-map__info">
-            <span class="contact-map__building">BS Design Corporate Towers</span>
-            <span class="contact-map__street">Av. Des. Moreira, 1300 — Aldeota</span>
-            <span class="contact-map__cep">Fortaleza - CE · CEP 60170-002</span>
-          </div>
-        </div>
+    <div class="contact-map" data-mob-reveal>
+      <div class="contact-map__photo">
+        <img src="/images/marina-sobre-fundo.webp" alt="Consultório ilustrativo — Aldeota, Fortaleza — CE" loading="lazy" />
       </div>
-
-      <div class="contact-map__frame">
-        <button type="button" class="contact-map__hit" id="contactMapHit"
-          aria-label="Expandir ou recolher detalhes do BS Design Corporate Towers" aria-expanded="false"></button>
-        <iframe
-          title="Mapa de localização — BS Design Corporate Towers, Av. Des. Moreira, 1300 - Aldeota, Fortaleza - CE"
-          src="https://maps.google.com/maps?q=BS+Design+Corporate+Towers,+Av.+Des.+Moreira,+1300,+Aldeota,+Fortaleza+-+CE&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-
-      <div class="contact-map__hint">
-        <div class="contact-map__hint-inner">
-          <button type="button" class="contact-map__hint-btn" id="contactMapHint">
-            <span class="contact-map__hint-dot" aria-hidden="true"></span>
-            <span>Toque no mapa para ver o local</span>
-          </button>
-        </div>
+      <div class="contact-map__info">
+        <span class="contact-map__building">Consultório · Atendimento presencial</span>
+        <span class="contact-map__street">Aldeota, Fortaleza — CE (localização ilustrativa)</span>
       </div>
     </div>
   </section>
@@ -8391,7 +8281,7 @@
       </svg>
       <div>
         <p class="footer__brand-name">Marina <em>Albuquerque</em></p>
-        <p class="footer__crn">Nutricionista Esportiva · CRN-6 00000</p>
+        <p class="footer__crn">Nutricionista Esportiva</p>
       </div>
     </div>
 
@@ -8431,8 +8321,8 @@
     </div>
 
     <div class="footer__bottom">
-      <p class="footer__meta">© 2026 Marina Albuquerque · Todos os direitos reservados</p>
-      <p class="footer__demo">Site demonstrativo · Marina Albuquerque é uma personagem fictícia</p>
+      <p class="footer__meta">© 2026 Marina Albuquerque · Projeto demonstrativo</p>
+      <p class="footer__demo">Projeto demonstrativo. Marina Albuquerque é uma personagem fictícia.</p>
     </div>
   </footer>
 
@@ -8444,10 +8334,13 @@
         <button type="button" class="privacy-modal__close" id="closePrivacyBtn" aria-label="Fechar">×</button>
       </div>
       <p class="privacy-modal__body">
-        Esta página tem caráter demonstrativo e não coleta nem armazena dados pessoais em formulários internos.
+        Este é um projeto demonstrativo. Marina Albuquerque é uma personagem fictícia e o formulário exibido na versão pública funciona apenas em modo de simulação — nenhum dado pessoal preenchido é gravado ou enviado para planilhas externas.
       </p>
       <p class="privacy-modal__body">
-        Ao clicar nos botões de WhatsApp, Instagram ou Google Maps, você é direcionado para as respectivas plataformas externas, regidas pelas políticas de privacidade de cada serviço.
+        Para fins de mensuração técnica e carregamento de tipografia, esta página utiliza serviços de terceiros: <strong>Google Tag Manager</strong>, <strong>Google Analytics</strong>, <strong>Meta Pixel</strong> e <strong>Google Fonts</strong>, que podem utilizar cookies ou coletar dados técnicos de navegação conforme suas próprias políticas de privacidade.
+      </p>
+      <p class="privacy-modal__body">
+        Ao clicar em links externos (como WhatsApp ou Instagram), você passa a interagir diretamente com essas plataformas, regidas por seus respectivos termos e políticas.
       </p>
     </div>
   </div>
@@ -9593,8 +9486,21 @@
           }
         }
 
-        // Convite Interativo em 3 Passos "Ainda com dúvida?" (Mobile < 768px) — Apps Script + Meta Pixel Lead
+        // Convite Interativo em 3 Passos (Mobile < 768px) — Modo público bloqueia envio real à planilha
+        const PUBLIC_DEMO_MODE = true;
         const APPS_SCRIPT_URL = '';
+
+        // Integração original com Google Sheets preservada separadamente para uso autorizado (inativa na versão pública)
+        async function sendLeadToSheetsAuthorized(payload) {
+          if (PUBLIC_DEMO_MODE || !APPS_SCRIPT_URL) return false;
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          return true;
+        }
         const leadFlow = document.getElementById('leadFlow');
         const leadForm = document.getElementById('leadForm');
         const leadSteps = [...document.querySelectorAll('[data-lead-step]')];
@@ -9716,14 +9622,10 @@
             };
 
             try {
-              if (APPS_SCRIPT_URL) {
-                await fetch(APPS_SCRIPT_URL, {
-                  method: 'POST',
-                  mode: 'no-cors',
-                  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                  body: JSON.stringify(payload)
-                });
+              if (!PUBLIC_DEMO_MODE && APPS_SCRIPT_URL) {
+                await sendLeadToSheetsAuthorized(payload);
               } else {
+                // Versão pública: bloqueia envio de dados pessoais à planilha (simulação local)
                 await new Promise((r) => setTimeout(r, 340));
               }
             } catch (_) {
@@ -9731,19 +9633,24 @@
             }
 
             if (typeof window.fbq === 'function') {
-              window.fbq('track', 'Lead', {
-                content_name: plano,
-                content_category: atendimento
+              window.fbq('trackCustom', 'demo_formulario_conclusao', {
+                plan_name: plano,
+                atendimento: atendimento
               });
             }
             window.dataLayer = window.dataLayer || [];
             if (typeof window.gtag === 'function') {
-              window.gtag('event', 'generate_lead', {
+              window.gtag('event', 'demo_formulario_conclusao', {
                 plan_name: plano,
                 atendimento: atendimento,
                 transport_type: 'beacon'
               });
             }
+            window.dataLayer.push({
+              event: 'demo_formulario_conclusao',
+              plan_name: plano,
+              atendimento: atendimento
+            });
 
             if (leadSuccessDetail) {
               leadSuccessDetail.textContent = plano + ' · ' + atendimento;
@@ -9768,20 +9675,7 @@
           });
         }
 
-        // Mapa expansível no próprio site (BS Design Corporate Towers — limpo, sem botões sobre o mapa)
-        const contactMap = document.getElementById('contactMap');
-        const contactMapHit = document.getElementById('contactMapHit');
-        const contactMapDetails = document.getElementById('contactMapDetails');
-        const contactMapHint = document.getElementById('contactMapHint');
-        if (contactMap) {
-          function toggleContactMap() {
-            const expanded = contactMap.classList.toggle('is-expanded');
-            if (contactMapHit) contactMapHit.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-          }
-          if (contactMapHit) contactMapHit.addEventListener('click', toggleContactMap);
-          if (contactMapDetails) contactMapDetails.addEventListener('click', toggleContactMap);
-          if (contactMapHint) contactMapHint.addEventListener('click', toggleContactMap);
-        }
+        // Mapa removido na Etapa 1 (mantida foto ilustrativa estática do consultório)
       }
     })();
   </script>
