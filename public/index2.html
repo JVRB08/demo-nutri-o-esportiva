@@ -4881,6 +4881,69 @@
         -webkit-tap-highlight-color: transparent;
       }
 
+      /* Indicação sutil abaixo do mapa (recolhe sozinha quando expandido) */
+      .contact-map__hint {
+        display: grid;
+        grid-template-rows: 1fr;
+        transition: grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+        opacity: 1;
+      }
+
+      .contact-map.is-expanded .contact-map__hint {
+        grid-template-rows: 0fr;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .contact-map__hint-inner {
+        overflow: hidden;
+      }
+
+      .contact-map__hint-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 16px;
+        background: transparent;
+        border: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        font-family: var(--font-body);
+        font-size: 11.5px;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        color: rgba(255, 255, 255, 0.56);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.25s ease;
+      }
+
+      .contact-map__hint-btn:active {
+        color: rgba(245, 224, 184, 0.9);
+      }
+
+      .contact-map__hint-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #F5A623;
+        box-shadow: 0 0 8px rgba(245, 166, 35, 0.75);
+        flex-shrink: 0;
+        animation: mapHintPulse 2.8s ease-in-out infinite;
+      }
+
+      @keyframes mapHintPulse {
+        0%, 100% {
+          opacity: 0.45;
+          transform: scale(0.9);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.18);
+        }
+      }
+
       /* Polimento final mobile: âncoras com respiro e toque limpo sem flash cinza */
       #resultados,
       #sobre,
@@ -5746,7 +5809,8 @@
         transition: none !important;
       }
 
-      .pain-hint svg {
+      .pain-hint svg,
+      .contact-map__hint-dot {
         animation: none !important;
       }
 
@@ -7301,6 +7365,15 @@
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
+
+      <div class="contact-map__hint">
+        <div class="contact-map__hint-inner">
+          <button type="button" class="contact-map__hint-btn" id="contactMapHint">
+            <span class="contact-map__hint-dot" aria-hidden="true"></span>
+            <span>Toque no mapa para ver o local</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -8624,6 +8697,7 @@
         const contactMap = document.getElementById('contactMap');
         const contactMapHit = document.getElementById('contactMapHit');
         const contactMapDetails = document.getElementById('contactMapDetails');
+        const contactMapHint = document.getElementById('contactMapHint');
         if (contactMap) {
           function toggleContactMap() {
             const expanded = contactMap.classList.toggle('is-expanded');
@@ -8631,6 +8705,7 @@
           }
           if (contactMapHit) contactMapHit.addEventListener('click', toggleContactMap);
           if (contactMapDetails) contactMapDetails.addEventListener('click', toggleContactMap);
+          if (contactMapHint) contactMapHint.addEventListener('click', toggleContactMap);
         }
       }
     })();
