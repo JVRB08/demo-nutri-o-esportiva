@@ -1847,19 +1847,20 @@
         text-align: left;
       }
 
-      /* Título editorial simples — visível por padrão (sem símbolos decorativos nem opacity: 0) */
+      /* Título editorial centralizado — visível por padrão (sem símbolos decorativos nem opacity: 0) */
       .pen-head {
         position: relative;
         z-index: 2;
-        text-align: left;
-        margin-bottom: 26px;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 30px;
         padding: 0;
       }
 
       .pen-head__title {
         margin: 0;
         font-family: var(--font-heading);
-        font-size: clamp(28px, 7.6vw, 34px);
+        font-size: clamp(30.8px, 8.36vw, 37.4px);
         font-weight: 400;
         line-height: 1.12;
         letter-spacing: -0.02em;
@@ -1871,6 +1872,7 @@
         margin-top: 2px;
         font-style: italic;
         color: #C5A875;
+        text-shadow: 0 0 16px rgba(197, 168, 117, 0.15);
       }
 
       /* =========================================================
@@ -2005,7 +2007,7 @@
         transform-origin: top center;
         transform: rotateX(0deg);
         backface-visibility: hidden;
-        transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
         z-index: 5;
       }
 
@@ -2029,10 +2031,10 @@
         transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(1.48);
         filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.72));
         transition:
-          left 0.86s cubic-bezier(0.16, 1, 0.3, 1),
-          top 0.78s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 0.86s cubic-bezier(0.16, 1, 0.3, 1),
-          opacity 0.35s ease;
+          left 0.74s cubic-bezier(0.16, 1, 0.3, 1),
+          top 0.66s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.74s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.3s ease;
       }
 
       .pen-unbox.is-armed .pen-actor {
@@ -4495,10 +4497,11 @@
         transform: translateY(0);
       }
 
-      /* Topo fotográfico com altura ~20% maior (248px), rosto à direita e sombra localizada só atrás do texto */
+      /* Topo fotográfico em proporção 3:2 original, rosto à direita e degradê suave só à esquerda */
       .lead-card__hero {
         position: relative;
-        height: 248px;
+        width: 100%;
+        aspect-ratio: 3 / 2;
         overflow: hidden;
         background: #141414;
       }
@@ -4509,7 +4512,7 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 80% 14%;
+        object-position: 60% 25%;
       }
 
       .lead-card__hero::after {
@@ -4517,10 +4520,10 @@
         position: absolute;
         inset: 0;
         background: linear-gradient(
-          92deg,
-          rgba(14, 12, 10, 0.84) 0%,
-          rgba(14, 12, 10, 0.54) 44%,
-          rgba(14, 12, 10, 0) 64%
+          90deg,
+          rgba(0, 0, 0, 0.5) 0%,
+          rgba(0, 0, 0, 0.22) 34%,
+          rgba(0, 0, 0, 0) 52%
         );
         pointer-events: none;
       }
@@ -4529,27 +4532,27 @@
         position: relative;
         z-index: 2;
         height: 100%;
-        padding: 28px 22px 42px;
+        padding: 18px 8px 34px 20px;
         display: flex;
         flex-direction: column;
         justify-content: center;
         text-align: left;
-        max-width: 66%;
+        max-width: 50%;
       }
 
       .lead-card__eyebrow {
         font-family: var(--font-body);
-        font-size: 9.5px;
+        font-size: 9px;
         font-weight: 500;
-        letter-spacing: 0.24em;
+        letter-spacing: 0.22em;
         text-transform: uppercase;
-        color: rgba(247, 244, 238, 0.88);
+        color: rgba(247, 244, 238, 0.9);
       }
 
       .lead-card__title {
-        margin: 8px 0 0;
+        margin: 6px 0 0;
         font-family: var(--font-heading);
-        font-size: clamp(32px, 8.8vw, 37px);
+        font-size: clamp(27px, 7.6vw, 33px);
         font-weight: 400;
         line-height: 0.98;
         letter-spacing: -0.02em;
@@ -4563,12 +4566,12 @@
       }
 
       .lead-card__sub {
-        margin: 10px 0 0;
+        margin: 8px 0 0;
         font-family: var(--font-body);
-        font-size: 13px;
+        font-size: 12.5px;
         font-weight: 400;
-        line-height: 1.4;
-        color: rgba(247, 244, 238, 0.9);
+        line-height: 1.38;
+        color: rgba(247, 244, 238, 0.92);
       }
 
       /* Folha creme #F7F4EE com sobreposição suave */
@@ -4832,6 +4835,18 @@
         inset: 0;
         background: linear-gradient(180deg, rgba(16, 12, 9, 0.14) 0%, rgba(16, 12, 9, 0.42) 48%, rgba(16, 12, 9, 0.84) 100%);
         pointer-events: none;
+      }
+
+      /* Card Online: enquadramento priorizando rosto da Marina + tela do notebook e degradê suave inferior esquerdo */
+      .lead-mode-card[data-pick-mode="Online"] .lead-mode-card__img {
+        object-fit: cover;
+        object-position: 50% 20%;
+      }
+
+      .lead-mode-card[data-pick-mode="Online"]::after {
+        background:
+          linear-gradient(52deg, rgba(11, 11, 11, 0.76) 0%, rgba(11, 11, 11, 0.38) 38%, rgba(11, 11, 11, 0.02) 66%),
+          linear-gradient(180deg, rgba(11, 11, 11, 0) 52%, rgba(11, 11, 11, 0.42) 100%);
       }
 
       .lead-mode-card__copy {
@@ -5549,7 +5564,8 @@
 
       body.mob-menu-locked .mob-fab-stack,
       .mob-fab-stack.is-hidden-dev,
-      .mob-fab-stack.is-hidden-form {
+      .mob-fab-stack.is-hidden-form,
+      .mob-fab-stack.is-hidden-pen {
         opacity: 0 !important;
         pointer-events: none !important;
         transform: translateY(14px);
@@ -5674,7 +5690,8 @@
 
       body.mob-menu-locked .mob-fab-stack,
       .mob-fab-stack.is-hidden-dev,
-      .mob-fab-stack.is-hidden-form {
+      .mob-fab-stack.is-hidden-form,
+      .mob-fab-stack.is-hidden-pen {
         opacity: 0 !important;
         pointer-events: none !important;
         transform: translateY(14px);
@@ -8146,7 +8163,7 @@
   <section class="lead-mobile" id="fale-com-a-marina" aria-label="Formulário de contato">
     <div class="lead-flow" id="leadFlow" data-mob-reveal>
       <div class="lead-card__hero">
-        <img src="/images/marina-sobre-fundo.webp" alt="Marina Albuquerque" loading="lazy" />
+        <img src="/images/marina-form-hero.webp" width="1200" height="800" alt="Marina Albuquerque" loading="lazy" />
         <div class="lead-card__hero-copy">
           <span class="lead-card__eyebrow">Marina Albuquerque</span>
           <h2 class="lead-card__title">Vamos <em>conversar?</em></h2>
@@ -8229,7 +8246,7 @@
               </button>
 
               <button type="button" class="lead-mode-card" data-pick-mode="Online">
-                <img class="lead-mode-card__img" src="/videos/marina-hero-full-poster.jpg" alt="Atendimento online por vídeo" loading="lazy" />
+                <img class="lead-mode-card__img" src="/images/marina-online-card.webp" width="1200" height="675" alt="Atendimento online por vídeo" loading="lazy" />
                 <span class="lead-mode-card__copy">
                   <span class="lead-mode-card__title">Online</span>
                   <span class="lead-mode-card__desc">Por vídeo, de onde você estiver</span>
@@ -9589,6 +9606,17 @@
             }, { threshold: 0.08 });
             devFabIO.observe(devSecEl);
           }
+
+          // Oculta os botões flutuantes enquanto a seção da caneta (#penBlock) estiver visível
+          const penBlockFabEl = document.getElementById('penBlock');
+          if (penBlockFabEl && 'IntersectionObserver' in window) {
+            const penFabIO = new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                mobFabStack.classList.toggle('is-hidden-pen', entry.isIntersecting);
+              });
+            }, { threshold: 0.12 });
+            penFabIO.observe(penBlockFabEl);
+          }
         }
 
         // =========================================================================
@@ -9784,21 +9812,21 @@
 
             void penUnbox.offsetWidth;
 
-            penTimers.push(setTimeout(() => penUnbox.classList.add('state-opening'), 180));
-            penTimers.push(setTimeout(() => penUnbox.classList.add('state-emerging'), 760));
-            penTimers.push(setTimeout(() => penUnbox.classList.add('state-docking'), 1540));
+            penTimers.push(setTimeout(() => penUnbox.classList.add('state-opening'), 140));
+            penTimers.push(setTimeout(() => penUnbox.classList.add('state-emerging'), 640));
+            penTimers.push(setTimeout(() => penUnbox.classList.add('state-docking'), 1280));
             penTimers.push(setTimeout(() => {
               penUnbox.classList.add('state-revealed');
               penItems.forEach((el, idx) => {
-                penTimers.push(setTimeout(() => el.classList.add('is-active'), idx * 165));
+                penTimers.push(setTimeout(() => el.classList.add('is-active'), idx * 140));
               });
               penTimers.push(setTimeout(() => {
                 if (penReplayWrap) penReplayWrap.classList.add('is-visible');
-              }, penItems.length * 165 + 220));
-            }, 2320));
+              }, penItems.length * 140 + 180));
+            }, 1950));
 
             // Failsafe: garante que o conteúdo nunca fique oculto se algo interromper a sequência
-            penTimers.push(setTimeout(showPenImmediate, 4200));
+            penTimers.push(setTimeout(showPenImmediate, 3600));
           }
 
           if (reduced || saveData || !('IntersectionObserver' in window)) {
@@ -9811,7 +9839,9 @@
               showPenImmediate();
               penHasPlayed = true;
             } else {
-              // Só arma a animação quando o bloco ainda está abaixo da dobra; ao entrar, dispara automaticamente
+              // Pré-arma a caixa enquanto o bloco ainda está fora da tela (abaixo da dobra)
+              // evitando que os cards apareçam prontos e depois voltem para a caixa ao rolar
+              penUnbox.classList.add('is-armed');
               const penIO = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                   if (entry.isIntersecting && !penHasPlayed) {
@@ -9820,7 +9850,7 @@
                     penIO.unobserve(entry.target);
                   }
                 });
-              }, { threshold: 0.2 });
+              }, { threshold: 0.16 });
               penIO.observe(penUnbox);
             }
           }
@@ -9863,8 +9893,27 @@
         const leadSuccessQuoteBtn = document.getElementById('leadSuccessQuoteBtn');
         let demoFormStarted = false;
 
+        const leadSectionEl = document.getElementById('fale-com-a-marina');
+        let isLeadVisible = false;
+        let isLeadInUse = false;
+
+        function syncFormFabVisibility() {
+          if (mobFabStack) mobFabStack.classList.toggle('is-hidden-form', isLeadVisible || isLeadInUse);
+        }
+
         function setFormFabHidden(hide) {
-          if (mobFabStack) mobFabStack.classList.toggle('is-hidden-form', !!hide);
+          isLeadInUse = !!hide;
+          syncFormFabVisibility();
+        }
+
+        if (leadSectionEl && 'IntersectionObserver' in window) {
+          const leadFabObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              isLeadVisible = entry.isIntersecting;
+              syncFormFabVisibility();
+            });
+          }, { threshold: 0.08 });
+          leadFabObserver.observe(leadSectionEl);
         }
 
         if (leadFlow) {
