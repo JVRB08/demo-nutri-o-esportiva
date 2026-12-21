@@ -4463,39 +4463,31 @@
       }
 
       /* =========================================================
-         DOBRA 6.5 MOBILE (< 768px) — CONVITE EDITORIAL EM MARFIM
+         ETAPA 11 — FORMULÁRIO DE CONTATO (CARTÃO CREME #F7F4EE)
          ========================================================= */
       .lead-mobile {
         display: block;
         position: relative;
         z-index: 20;
-        background: #0A0A09;
-        padding: 46px 18px 54px;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        background: #0B0B0B;
+        padding: 48px 20px 56px;
+        border-top: 1px solid #2A2A2A;
         overflow: hidden;
-      }
-
-      .lead-mobile::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        background: radial-gradient(85% 50% at 50% 10%, rgba(245, 166, 35, 0.075) 0%, transparent 72%);
       }
 
       .lead-flow {
         position: relative;
         z-index: 2;
-        border-radius: 26px;
+        border-radius: 24px;
         overflow: hidden;
-        background: #F5EFE4;
-        border: 1px solid rgba(245, 239, 228, 0.16);
-        box-shadow: 0 30px 64px -26px rgba(0, 0, 0, 0.92);
+        background: #F7F4EE;
+        border: 0;
+        box-shadow: 0 24px 48px -26px rgba(0, 0, 0, 0.85);
         opacity: 0;
-        transform: translateY(22px);
+        transform: translateY(20px);
         transition:
-          opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+          opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .lead-flow.is-visible {
@@ -4503,12 +4495,12 @@
         transform: translateY(0);
       }
 
-      /* Topo fotográfico com retrato real da Marina */
+      /* Topo fotográfico com altura ~20% maior (248px), rosto à direita e sombra localizada só atrás do texto */
       .lead-card__hero {
         position: relative;
-        height: 206px;
+        height: 248px;
         overflow: hidden;
-        background: #1B1510;
+        background: #141414;
       }
 
       .lead-card__hero img {
@@ -4517,17 +4509,19 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 78% 15%;
-        filter: contrast(1.03) saturate(0.95);
+        object-position: 80% 14%;
       }
 
       .lead-card__hero::after {
         content: '';
         position: absolute;
         inset: 0;
-        background:
-          linear-gradient(95deg, rgba(19, 14, 10, 0.88) 0%, rgba(19, 14, 10, 0.62) 48%, rgba(19, 14, 10, 0.12) 100%),
-          linear-gradient(180deg, rgba(19, 14, 10, 0.16) 0%, transparent 45%, rgba(19, 14, 10, 0.42) 100%);
+        background: linear-gradient(
+          92deg,
+          rgba(14, 12, 10, 0.84) 0%,
+          rgba(14, 12, 10, 0.54) 44%,
+          rgba(14, 12, 10, 0) 64%
+        );
         pointer-events: none;
       }
 
@@ -4535,12 +4529,12 @@
         position: relative;
         z-index: 2;
         height: 100%;
-        padding: 26px 22px 36px;
+        padding: 28px 22px 42px;
         display: flex;
         flex-direction: column;
         justify-content: center;
         text-align: left;
-        max-width: 68%;
+        max-width: 66%;
       }
 
       .lead-card__eyebrow {
@@ -4549,7 +4543,7 @@
         font-weight: 500;
         letter-spacing: 0.24em;
         text-transform: uppercase;
-        color: rgba(245, 239, 228, 0.84);
+        color: rgba(247, 244, 238, 0.88);
       }
 
       .lead-card__title {
@@ -4565,35 +4559,85 @@
       .lead-card__title em {
         display: block;
         font-style: italic;
-        color: #F5EFE4;
+        color: #F7F4EE;
       }
 
       .lead-card__sub {
         margin: 10px 0 0;
         font-family: var(--font-body);
-        font-size: 12.5px;
-        font-weight: 300;
+        font-size: 13px;
+        font-weight: 400;
         line-height: 1.4;
-        color: rgba(245, 239, 228, 0.86);
+        color: rgba(247, 244, 238, 0.9);
       }
 
-      /* Folha em marfim quente */
+      /* Folha creme #F7F4EE com sobreposição suave */
       .lead-card__sheet {
         position: relative;
         z-index: 3;
         margin-top: -22px;
-        border-radius: 26px 26px 0 0;
-        background: #F5EFE4;
-        padding: 26px 22px 26px;
+        border-radius: 24px 24px 0 0;
+        background: #F7F4EE;
+        padding: 24px 22px 26px;
         color: #141210;
         text-align: left;
       }
 
-      /* Passos animados */
+      /* Indicador de progresso em 3 partes */
+      .lead-steps-ind {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .lead-flow.is-sent .lead-steps-ind {
+        display: none;
+      }
+
+      .lead-steps-bars {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .lead-steps-bar {
+        height: 3px;
+        border-radius: 99px;
+        background: rgba(20, 18, 16, 0.14);
+        overflow: hidden;
+      }
+
+      .lead-steps-bar__fill {
+        display: block;
+        height: 100%;
+        width: 100%;
+        background: #141210;
+        border-radius: 99px;
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .lead-steps-bar.is-active .lead-steps-bar__fill,
+      .lead-steps-bar.is-done .lead-steps-bar__fill {
+        transform: scaleX(1);
+      }
+
+      .lead-steps-label {
+        font-family: var(--font-body);
+        font-size: 12px;
+        font-weight: 500;
+        color: rgba(20, 18, 16, 0.62);
+        flex-shrink: 0;
+      }
+
+      /* Passos animados (transição horizontal 350ms) */
       @keyframes leadStepIn {
         from {
           opacity: 0;
-          transform: translateX(16px);
+          transform: translateX(18px);
         }
         to {
           opacity: 1;
@@ -4604,7 +4648,7 @@
       @keyframes leadStepBack {
         from {
           opacity: 0;
-          transform: translateX(-16px);
+          transform: translateX(-18px);
         }
         to {
           opacity: 1;
@@ -4618,7 +4662,7 @@
 
       .lead-step.is-active {
         display: block;
-        animation: leadStepIn 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation: leadStepIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
 
       .lead-step.is-active.is-back {
@@ -4633,6 +4677,10 @@
         line-height: 1.15;
         letter-spacing: -0.015em;
         color: #141210;
+      }
+
+      .lead-step__heading em {
+        font-style: italic;
       }
 
       /* Passo 1: Lista limpa de planos com rádio circular */
@@ -4896,19 +4944,47 @@
         -webkit-tap-highlight-color: transparent;
       }
 
-      /* Passo 3: Inputs limpos sobre marfim */
-      .lead-recap {
-        display: inline-flex;
+      /* Passo 3: Resumo + Editar + Inputs sans-serif >= 16px sem itálico */
+      .lead-recap-row {
+        display: flex;
         align-items: center;
-        margin-bottom: 18px;
-        padding: 5px 12px;
-        border-radius: 999px;
-        background: rgba(166, 104, 6, 0.1);
-        border: 1px solid rgba(166, 104, 6, 0.26);
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: rgba(20, 18, 16, 0.05);
+        border: 1px solid rgba(20, 18, 16, 0.1);
+      }
+
+      .lead-recap {
         font-family: var(--font-body);
-        font-size: 11.5px;
+        font-size: 13.5px;
         font-weight: 500;
-        color: #8C5604;
+        color: #141210;
+      }
+
+      .lead-recap-edit {
+        background: none;
+        border: 0;
+        padding: 4px 2px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 500;
+        color: #7D5822;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .lead-demo-notice {
+        margin: 0 0 18px;
+        font-family: var(--font-body);
+        font-size: 12.5px;
+        font-weight: 400;
+        line-height: 1.5;
+        color: rgba(20, 18, 16, 0.72);
       }
 
       .lead-underline-group {
@@ -4921,21 +4997,21 @@
         position: relative;
         display: flex;
         flex-direction: column;
-        gap: 3px;
+        gap: 4px;
       }
 
       .lead-field__label {
         font-family: var(--font-body);
-        font-size: 10px;
+        font-size: 11px;
         font-weight: 600;
-        letter-spacing: 0.22em;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: rgba(20, 18, 16, 0.54);
+        color: rgba(20, 18, 16, 0.68);
         transition: color 0.25s ease;
       }
 
       .lead-field:focus-within .lead-field__label {
-        color: #9C6005;
+        color: #141210;
       }
 
       .lead-input-wrap {
@@ -4944,22 +5020,28 @@
 
       .lead-input {
         width: 100%;
+        min-height: 44px;
         padding: 8px 0 10px;
         background: transparent;
         border: 0;
-        border-bottom: 1px solid rgba(20, 18, 16, 0.2);
+        border-bottom: 1.5px solid rgba(20, 18, 16, 0.24);
         border-radius: 0;
         color: #141210;
-        font-family: var(--font-heading);
-        font-size: 19px;
+        font-family: var(--font-body);
+        font-size: 16px;
+        font-style: normal;
         font-weight: 400;
         outline: none;
         -webkit-appearance: none;
       }
 
+      .lead-input:focus-visible {
+        border-bottom-color: #141210;
+      }
+
       .lead-input::placeholder {
-        color: rgba(20, 18, 16, 0.34);
-        font-style: italic;
+        color: rgba(20, 18, 16, 0.42);
+        font-style: normal;
       }
 
       .lead-input-beam {
@@ -5144,14 +5226,38 @@
         color: rgba(20, 18, 16, 0.62);
       }
 
+      .lead-success__actions {
+        margin-top: 22px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .lead-success__quote {
+        width: 100%;
+        min-height: 46px;
+        padding: 12px 18px;
+        border-radius: 12px;
+        border: 0;
+        background: #141210;
+        color: #F7F4EE;
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
       .lead-success__reset {
-        margin-top: 18px;
+        margin-top: 2px;
         background: none;
         border: 0;
-        padding: 4px 8px;
+        padding: 8px;
         font-family: var(--font-body);
-        font-size: 12.5px;
-        color: rgba(20, 18, 16, 0.64);
+        font-size: 13px;
+        font-weight: 500;
+        color: rgba(20, 18, 16, 0.72);
         text-decoration: underline;
         text-underline-offset: 4px;
         cursor: pointer;
@@ -5601,7 +5707,8 @@
       }
 
       body.mob-menu-locked .mob-fab-stack,
-      .mob-fab-stack.is-hidden-dev {
+      .mob-fab-stack.is-hidden-dev,
+      .mob-fab-stack.is-hidden-form {
         opacity: 0 !important;
         pointer-events: none !important;
         transform: translateY(14px);
@@ -5725,7 +5832,8 @@
       }
 
       body.mob-menu-locked .mob-fab-stack,
-      .mob-fab-stack.is-hidden-dev {
+      .mob-fab-stack.is-hidden-dev,
+      .mob-fab-stack.is-hidden-form {
         opacity: 0 !important;
         pointer-events: none !important;
         transform: translateY(14px);
@@ -8206,11 +8314,20 @@
       </div>
 
       <div class="lead-card__sheet">
+        <div class="lead-steps-ind" aria-label="Progresso do formulário">
+          <div class="lead-steps-bars" aria-hidden="true">
+            <span class="lead-steps-bar is-active" data-step-bar="1"><span class="lead-steps-bar__fill"></span></span>
+            <span class="lead-steps-bar" data-step-bar="2"><span class="lead-steps-bar__fill"></span></span>
+            <span class="lead-steps-bar" data-step-bar="3"><span class="lead-steps-bar__fill"></span></span>
+          </div>
+          <span class="lead-steps-label" id="leadStepLabel">1 de 3</span>
+        </div>
+
         <form id="leadForm" novalidate>
           <input type="hidden" name="plano" id="leadPlanoVal" value="Ritmo" />
           <input type="hidden" name="atendimento" id="leadAtendVal" value="Presencial" />
 
-          <!-- PASSO 1: Plano de interesse -->
+          <!-- PASSO 1: Plano de interesse (sem selo de popularidade) -->
           <div class="lead-step is-active" data-lead-step="1">
             <h3 class="lead-step__heading">Qual plano te interessa?</h3>
             <div class="lead-plan-list">
@@ -8226,7 +8343,6 @@
                 <span class="lead-plan-opt__info">
                   <span class="lead-plan-opt__head">
                     <span class="lead-plan-opt__name">Ritmo</span>
-                    <span class="lead-plan-opt__tag">Mais escolhido</span>
                   </span>
                   <span class="lead-plan-opt__meta">3 a 4 meses</span>
                 </span>
@@ -8258,15 +8374,15 @@
             </button>
           </div>
 
-          <!-- PASSO 2: Presencial ou Online (prontos para receber suas fotos personalizadas) -->
+          <!-- PASSO 2: Presencial ou Online -->
           <div class="lead-step" data-lead-step="2">
             <h3 class="lead-step__heading">Como prefere ser atendido?</h3>
             <div class="lead-mode-stack">
               <button type="button" class="lead-mode-card is-chosen" data-pick-mode="Presencial">
-                <img class="lead-mode-card__img" src="/images/marina-sobre-fundo.webp" alt="Atendimento presencial em consultório" loading="lazy" />
+                <img class="lead-mode-card__img" src="/images/consultorio.webp" alt="Atendimento presencial em consultório" loading="lazy" />
                 <span class="lead-mode-card__copy">
                   <span class="lead-mode-card__title">Presencial</span>
-                  <span class="lead-mode-card__desc">Aldeota, Fortaleza — CE (localização ilustrativa)</span>
+                  <span class="lead-mode-card__desc">Aldeota, Fortaleza — CE</span>
                 </span>
                 <span class="lead-radio" aria-hidden="true"></span>
               </button>
@@ -8293,22 +8409,25 @@
             </div>
           </div>
 
-          <!-- PASSO 3: Nome + WhatsApp + Autorização -->
+          <!-- PASSO 3: Nome + WhatsApp + Simulação pública -->
           <div class="lead-step" data-lead-step="3">
-            <h3 class="lead-step__heading">Onde a Marina te chama?</h3>
+            <h3 class="lead-step__heading">Como posso <em>te encontrar?</em></h3>
 
-            <div class="lead-recap" id="leadRecap">Ritmo · Presencial</div>
+            <div class="lead-recap-row">
+              <span class="lead-recap" id="leadRecap">Ritmo · Presencial</span>
+              <button type="button" class="lead-recap-edit" data-lead-back="1">Editar</button>
+            </div>
 
-            <p style="margin: 0 0 16px; font-family: var(--font-body); font-size: 12px; line-height: 1.45; color: rgba(20, 18, 16, 0.68);">
-              Formulário demonstrativo: utilize dados fictícios. Nenhum dado pessoal é enviado à planilha na versão pública.
+            <p class="lead-demo-notice">
+              Este formulário é demonstrativo. Utilize dados fictícios para experimentar o atendimento.
             </p>
 
             <div class="lead-underline-group">
               <div class="lead-field">
                 <label class="lead-field__label" for="leadNome">Nome</label>
                 <div class="lead-input-wrap">
-                  <input class="lead-input" id="leadNome" name="nome" type="text" placeholder="Como podemos te chamar?"
-                    autocomplete="name" required />
+                  <input class="lead-input" id="leadNome" name="nome" type="text" placeholder="Ex.: Ana Silva"
+                    autocomplete="off" required />
                   <span class="lead-input-beam" aria-hidden="true"></span>
                 </div>
               </div>
@@ -8317,7 +8436,7 @@
                 <label class="lead-field__label" for="leadWpp">WhatsApp</label>
                 <div class="lead-input-wrap">
                   <input class="lead-input" id="leadWpp" name="whatsapp" type="tel" inputmode="numeric"
-                    placeholder="(85) 90000-0000" autocomplete="tel" required />
+                    placeholder="(85) 90000-0000" autocomplete="off" required />
                   <span class="lead-input-beam" aria-hidden="true"></span>
                 </div>
               </div>
@@ -8337,7 +8456,7 @@
             <p class="lead-error" id="leadError" role="alert"></p>
 
             <button class="lead-submit" id="leadSubmitBtn" type="submit">
-              <span>Receber contato da Marina</span>
+              <span>Simular envio</span>
               <span class="lead-next-btn__arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
               </span>
@@ -8356,12 +8475,15 @@
               <path class="lead-success__check" d="M19 31.2 L26.6 38.4 L41.5 22.8" />
             </svg>
           </span>
-          <p class="lead-success__title">
-            Recebido!
-            <em>A Marina vai te chamar em breve.</em>
+          <p class="lead-success__title">Simulação concluída.</p>
+          <p class="lead-success__detail">
+            Em um site ativo, seus dados seriam encaminhados à equipe responsável pelo atendimento.
           </p>
           <p class="lead-success__detail" id="leadSuccessDetail"></p>
-          <button type="button" class="lead-success__reset" id="leadResetBtn">Enviar outro contato</button>
+          <div class="lead-success__actions">
+            <button type="button" class="lead-success__quote" id="leadSuccessQuoteBtn">Quero um site assim</button>
+            <button type="button" class="lead-success__reset" id="leadResetBtn">Testar novamente</button>
+          </div>
         </div>
       </div>
     </div>
@@ -9952,7 +10074,26 @@
         const leadSubmitBtn = document.getElementById('leadSubmitBtn');
         const leadSuccessDetail = document.getElementById('leadSuccessDetail');
         const leadResetBtn = document.getElementById('leadResetBtn');
+        const leadStepBars = [...document.querySelectorAll('[data-step-bar]')];
+        const leadStepLabel = document.getElementById('leadStepLabel');
+        const leadSuccessQuoteBtn = document.getElementById('leadSuccessQuoteBtn');
         let demoFormStarted = false;
+
+        function setFormFabHidden(hide) {
+          if (mobFabStack) mobFabStack.classList.toggle('is-hidden-form', !!hide);
+        }
+
+        if (leadFlow) {
+          leadFlow.addEventListener('focusin', () => setFormFabHidden(true));
+          leadFlow.addEventListener('focusout', () => {
+            setTimeout(() => {
+              const activeEl = document.activeElement;
+              const stillInside = activeEl && leadFlow.contains(activeEl);
+              const activeStep = Number(leadFlow.querySelector('.lead-step.is-active')?.dataset.leadStep || 1);
+              if (!stillInside && activeStep === 1) setFormFabHidden(false);
+            }, 80);
+          });
+        }
 
         function markDemoFormStart() {
           if (demoFormStarted) return;
@@ -9966,6 +10107,13 @@
             el.classList.toggle('is-active', active);
             el.classList.toggle('is-back', active && !!isBack);
           });
+          leadStepBars.forEach((bar) => {
+            const n = Number(bar.dataset.stepBar);
+            bar.classList.toggle('is-done', n < stepNum);
+            bar.classList.toggle('is-active', n === stepNum);
+          });
+          if (leadStepLabel) leadStepLabel.textContent = stepNum + ' de 3';
+          setFormFabHidden(stepNum > 1);
           if (!isBack && stepNum > 1) {
             markDemoFormStart();
             trackAnalytics('demo_formulario_etapa', { etapa: stepNum, origem: 'formulario' });
@@ -9973,6 +10121,18 @@
           if (stepNum === 3 && leadRecap && leadPlanoVal && leadAtendVal) {
             leadRecap.textContent = leadPlanoVal.value + ' · ' + leadAtendVal.value;
           }
+        }
+
+        if (leadSuccessQuoteBtn) {
+          leadSuccessQuoteBtn.addEventListener('click', () => {
+            lastDevOrigin = 'formulario';
+            trackAnalytics('developer_quote_request', { origem: 'formulario' }, { metaCustom: false });
+            setFormFabHidden(false);
+            const devSection = document.getElementById('desenvolvedor');
+            if (devSection) {
+              devSection.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+            }
+          });
         }
 
         document.querySelectorAll('[data-pick-plan]').forEach((btn) => {
