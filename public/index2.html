@@ -2204,24 +2204,63 @@
       }
 
       .sobre-masthead__first {
-        display: block;
+        display: inline-block;
         color: #ffffff;
+        background-image: linear-gradient(
+          120deg,
+          rgba(235, 229, 218, 0.88) 0%,
+          rgba(235, 229, 218, 0.88) 38%,
+          #ffffff 50%,
+          rgba(235, 229, 218, 0.88) 62%,
+          rgba(235, 229, 218, 0.88) 100%
+        );
+        background-size: 240% 100%;
+        background-position: 100% 0;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
         transform: translateY(110%);
         opacity: 0;
         transition:
           transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) 180ms,
           opacity 0.85s ease 180ms;
+        animation: sobreShinyText 4.4s linear infinite;
       }
 
       .sobre-masthead__last {
-        display: block;
+        display: inline-block;
         font-style: italic;
+        padding-right: 0.08em;
         color: #F5A623;
+        background-image: linear-gradient(
+          120deg,
+          #DF9116 0%,
+          #E89B1E 38%,
+          #FFF3D4 50%,
+          #E89B1E 62%,
+          #DF9116 100%
+        );
+        background-size: 240% 100%;
+        background-position: 100% 0;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
         transform: translateY(110%);
         opacity: 0;
         transition:
           transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) 300ms,
           opacity 0.85s ease 300ms;
+        animation: sobreShinyText 4.4s linear infinite;
+        animation-delay: 0.35s;
+      }
+
+      @keyframes sobreShinyText {
+        0% {
+          background-position: 100% 0;
+        }
+        100% {
+          background-position: -100% 0;
+        }
       }
 
       .sobre-cover.is-visible .sobre-masthead__first,
@@ -5865,6 +5904,12 @@
         filter: none !important;
         opacity: 1 !important;
         transition: none !important;
+      }
+
+      .sobre-masthead__first,
+      .sobre-masthead__last {
+        background-image: none !important;
+        -webkit-text-fill-color: currentColor !important;
       }
 
       .sobre-masthead__line,
