@@ -2024,46 +2024,221 @@
         transform: translate3d(0, 0, 0);
       }
 
+      /* =========================================================
+         UNBOXING INTERATIVO DA CANETA — MOBILE (< 768px)
+         Caixa neutra "Sua caneta" abre -> caneta perolada sai ->
+         caixa desliza para fora -> caneta pousa na vertical + 5 frases
+         ========================================================= */
+      .pen-unbox {
+        position: relative;
+        z-index: 2;
+        min-height: 492px;
+        overflow: hidden;
+      }
+
+      /* Caixa horizontal neutra (branco perolado + cinza-pedra fosco, sem marca) */
+      .pen-box-wrap {
+        position: absolute;
+        top: 174px;
+        left: 50%;
+        width: 248px;
+        height: 92px;
+        transform: translate3d(-50%, 0, 0);
+        perspective: 760px;
+        z-index: 3;
+        pointer-events: none;
+        transition:
+          transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.65s ease;
+      }
+
+      .pen-unbox.state-docking .pen-box-wrap,
+      .pen-unbox.state-revealed .pen-box-wrap {
+        transform: translate3d(135%, 10px, 0) rotate(5deg);
+        opacity: 0;
+      }
+
+      .pen-box__cavity {
+        position: absolute;
+        inset: 4px 6px;
+        border-radius: 7px;
+        background: linear-gradient(180deg, #1E1D1B 0%, #2C2A27 100%);
+        box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.72);
+      }
+
+      .pen-box__body {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 9px;
+        background: linear-gradient(165deg, #F8F6F2 0%, #ECE8E1 62%, #DDD8CE 100%);
+        box-shadow:
+          0 24px 44px -16px rgba(0, 0, 0, 0.88),
+          0 6px 0 -1px #C8C3B9,
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        overflow: hidden;
+        display: flex;
+        align-items: stretch;
+      }
+
+      .pen-box__band {
+        width: 44px;
+        flex-shrink: 0;
+        background: linear-gradient(180deg, #7B7770 0%, #5B5751 100%);
+        position: relative;
+      }
+
+      .pen-box__band::after {
+        content: '';
+        position: absolute;
+        top: -12px;
+        left: 8px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 3px solid rgba(248, 246, 242, 0.28);
+      }
+
+      .pen-box__face {
+        flex: 1;
+        padding: 15px 16px 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+      }
+
+      .pen-box__dots {
+        display: flex;
+        gap: 6px;
+        opacity: 0.24;
+      }
+
+      .pen-box__dots i {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: #5B5751;
+      }
+
+      .pen-box__label {
+        font-family: var(--font-heading);
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 1.05;
+        letter-spacing: -0.015em;
+        color: #262421;
+      }
+
+      .pen-box__rule {
+        width: 38px;
+        height: 1.5px;
+        border-radius: 2px;
+        background: #8B867E;
+      }
+
+      /* Tampa superior que abre em 3D */
+      .pen-box__lid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 24px;
+        border-radius: 9px 9px 2px 2px;
+        background: linear-gradient(180deg, #FFFFFF 0%, #E7E3DC 100%);
+        border-bottom: 1px solid rgba(91, 87, 81, 0.22);
+        transform-origin: top center;
+        transform: rotateX(0deg);
+        backface-visibility: hidden;
+        transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 5;
+      }
+
+      .pen-unbox.state-opening .pen-box__lid,
+      .pen-unbox.state-emerging .pen-box__lid,
+      .pen-unbox.state-docking .pen-box__lid,
+      .pen-unbox.state-revealed .pen-box__lid {
+        transform: rotateX(-138deg);
+      }
+
+      /* Caneta perolada / cinza-prata neutra (mesmo elemento sai da caixa e pousa na vertical) */
+      .pen-actor {
+        position: absolute;
+        left: 50%;
+        top: 220px;
+        width: 48px;
+        height: 226px;
+        z-index: 4;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate3d(-50%, -50%, 0) rotate(-90deg) scale(0.88);
+        filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.72));
+        transition:
+          left 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+          top 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.35s ease;
+      }
+
+      .pen-unbox.state-opening .pen-actor {
+        opacity: 1;
+        transform: translate3d(-50%, -50%, 0) rotate(-90deg) scale(0.92);
+      }
+
+      .pen-unbox.state-emerging .pen-actor {
+        opacity: 1;
+        top: 148px;
+        transform: translate3d(-50%, -50%, 0) rotate(-90deg) scale(1);
+      }
+
+      .pen-unbox.state-docking .pen-actor,
+      .pen-unbox.state-revealed .pen-actor {
+        opacity: 1;
+        left: 26px;
+        top: 50%;
+        transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(1.24);
+      }
+
+      .pen-actor svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      /* Linha vertical guia sutil atrás da caneta quando estacionada */
+      .pen-axis {
+        position: absolute;
+        left: 26px;
+        top: 26px;
+        bottom: 26px;
+        width: 1px;
+        background: linear-gradient(180deg, transparent 0%, rgba(226, 222, 215, 0.24) 16%, rgba(226, 222, 215, 0.24) 84%, transparent 100%);
+        transform-origin: top center;
+        transform: scaleY(0);
+        opacity: 0;
+        transition:
+          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 180ms,
+          opacity 0.6s ease 180ms;
+      }
+
+      .pen-unbox.state-docking .pen-axis,
+      .pen-unbox.state-revealed .pen-axis {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+
       .pen-stage {
         position: relative;
         z-index: 2;
         display: grid;
-        grid-template-columns: 62px 1fr;
+        grid-template-columns: 58px 1fr;
         column-gap: 10px;
         align-items: stretch;
+        min-height: 492px;
       }
 
       .pen-rail {
         position: relative;
-        display: flex;
-        align-items: stretch;
-        justify-content: center;
-      }
-
-      .pen-svg {
-        width: 62px;
-        height: 100%;
-        min-height: 490px;
-        overflow: visible;
-        filter: drop-shadow(0 0 12px rgba(245, 166, 35, 0.22));
-      }
-
-      .pen-stroke {
-        fill: none;
-        stroke: #F5A623;
-        stroke-width: 1.2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-
-      .pen-stroke--soft {
-        stroke: rgba(245, 224, 184, 0.56);
-        stroke-width: 0.95;
-      }
-
-      .pen-stroke--fine {
-        stroke: rgba(245, 166, 35, 0.72);
-        stroke-width: 0.85;
       }
 
       .pen-items {
@@ -2076,10 +2251,10 @@
 
       .pen-item {
         position: relative;
-        padding-left: 26px;
+        padding-left: 24px;
       }
 
-      /* Ponto luminoso + linha fina puxada da caneta até o texto */
+      /* Ponto luminoso perolado + linha fina puxada da caneta até o texto */
       .pen-item__dot {
         position: absolute;
         left: -20px;
@@ -2087,8 +2262,8 @@
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #F5A623;
-        box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.5);
+        background: #ECE7DF;
+        box-shadow: 0 0 0 0 rgba(236, 231, 223, 0.45);
         opacity: 0;
         transform: scale(0.35);
         transition:
@@ -2100,19 +2275,19 @@
       .pen-item.is-active .pen-item__dot {
         opacity: 1;
         transform: scale(1);
-        box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.14), 0 0 12px rgba(245, 166, 35, 0.8);
+        box-shadow: 0 0 0 4px rgba(236, 231, 223, 0.14), 0 0 10px rgba(236, 231, 223, 0.65);
       }
 
       .pen-item__leader {
         position: absolute;
         left: -13px;
         top: 12.5px;
-        width: 32px;
+        width: 30px;
         height: 1px;
-        background: linear-gradient(90deg, #F5A623 0%, rgba(245, 166, 35, 0.25) 100%);
+        background: linear-gradient(90deg, rgba(236, 231, 223, 0.8) 0%, rgba(236, 231, 223, 0.18) 100%);
         transform-origin: left center;
         transform: scaleX(0);
-        transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 70ms;
       }
 
       .pen-item.is-active .pen-item__leader {
@@ -2124,9 +2299,9 @@
         filter: blur(5px);
         transform: translate3d(12px, 6px, 0);
         transition:
-          opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 160ms,
-          filter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 160ms,
-          transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 160ms;
+          opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) 140ms,
+          filter 0.65s cubic-bezier(0.16, 1, 0.3, 1) 140ms,
+          transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 140ms;
       }
 
       .pen-item.is-active .pen-item__body {
@@ -2154,13 +2329,58 @@
         font-size: 12.8px;
         font-weight: 400;
         line-height: 1.45;
-        color: rgba(245, 224, 184, 0.82);
+        color: rgba(245, 224, 184, 0.84);
       }
 
       .pen-item__arrow {
         color: #F5A623;
         font-size: 12px;
         flex-shrink: 0;
+      }
+
+      /* Botão discreto "Ver de novo" ao final do unboxing */
+      .pen-replay-wrap {
+        margin-top: 22px;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(8px);
+        pointer-events: none;
+        transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .pen-replay-wrap.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .pen-replay-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        font-family: var(--font-body);
+        font-size: 11.5px;
+        font-weight: 400;
+        letter-spacing: 0.06em;
+        color: rgba(245, 239, 228, 0.72);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+      }
+
+      .pen-replay-btn:active {
+        transform: scale(0.96);
+        border-color: rgba(245, 239, 228, 0.36);
+        color: #ffffff;
+      }
+
+      .pen-replay-btn svg {
+        width: 13px;
+        height: 13px;
       }
     }
 
@@ -7037,83 +7257,138 @@
           </h3>
         </div>
 
-        <div class="pen-stage">
-          <div class="pen-rail" aria-hidden="true">
-            <svg class="pen-svg" id="penSvg" viewBox="0 0 62 520" preserveAspectRatio="xMidYMid meet">
-              <!-- Agulha ultrafina -->
-              <path class="pen-stroke" data-pen-path="0.00,0.12" d="M31 8 L31 32" />
-              <!-- Cone protetor + colarinho da ponta -->
-              <path class="pen-stroke" data-pen-path="0.06,0.22" d="M27 32 L35 32 L39 54 L23 54 Z" />
-              <path class="pen-stroke pen-stroke--soft" data-pen-path="0.10,0.24" d="M21 54 L41 54" />
-              <!-- Ombro superior e encaixe -->
-              <path class="pen-stroke" data-pen-path="0.14,0.34" d="M20 54 L20 96 M42 54 L42 96" />
-              <path class="pen-stroke pen-stroke--soft" data-pen-path="0.18,0.34" d="M20 92 L42 92" />
-              <!-- Corpo cilíndrico principal -->
-              <path class="pen-stroke" data-pen-path="0.22,0.78" d="M18 96 L18 424 M44 96 L44 424" />
-              <path class="pen-stroke pen-stroke--soft" data-pen-path="0.24,0.36" d="M18 96 L44 96" />
-              <!-- Visor de dosagem com graduações finas -->
-              <rect class="pen-stroke pen-stroke--soft" data-pen-path="0.28,0.52" x="25" y="114" width="12" height="94" rx="6" />
-              <path class="pen-stroke pen-stroke--fine" data-pen-path="0.34,0.54" d="M28 134 L34 134 M27 150 L35 150 M28 166 L34 166 M27 182 L35 182 M28 196 L34 196" />
-              <!-- Anel divisório do corpo -->
-              <path class="pen-stroke pen-stroke--soft" data-pen-path="0.46,0.58" d="M18 226 L44 226" />
-              <!-- Detalhe de janela numérica inferior -->
-              <rect class="pen-stroke pen-stroke--fine" data-pen-path="0.62,0.76" x="26" y="388" width="10" height="16" rx="2.5" />
-              <path class="pen-stroke pen-stroke--soft" data-pen-path="0.68,0.80" d="M18 424 L44 424" />
-              <!-- Seletor de dose recartilhado -->
-              <path class="pen-stroke" data-pen-path="0.72,0.90" d="M21 424 L21 482 M41 424 L41 482" />
-              <path class="pen-stroke pen-stroke--fine" data-pen-path="0.76,0.92" d="M24 436 L38 436 M24 446 L38 446 M24 456 L38 456 M24 466 L38 466 M24 474 L38 474" />
-              <!-- Botão do êmbolo na base -->
-              <path class="pen-stroke" data-pen-path="0.82,1.00" d="M23 482 L23 502 Q31 512 39 502 L39 482" />
-              <path class="pen-stroke pen-stroke--soft" data-pen-path="0.88,1.00" d="M26 497 Q31 503 36 497" />
+        <div class="pen-unbox" id="penUnbox">
+          <!-- Caixa horizontal neutra (sem marca, sem princípio ativo) -->
+          <div class="pen-box-wrap" aria-hidden="true">
+            <div class="pen-box__cavity"></div>
+            <div class="pen-box__body">
+              <div class="pen-box__band"></div>
+              <div class="pen-box__face">
+                <div class="pen-box__dots"><i></i><i></i><i></i><i></i><i></i></div>
+                <span class="pen-box__label">Sua caneta</span>
+                <span class="pen-box__rule"></span>
+              </div>
+            </div>
+            <div class="pen-box__lid"></div>
+          </div>
+
+          <!-- Caneta perolada / cinza-prata com detalhe neutro -->
+          <div class="pen-actor" aria-hidden="true">
+            <svg viewBox="0 0 64 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="penPearlBody" x1="16" y1="0" x2="48" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#CCC9C3" />
+                  <stop offset="28%" stop-color="#FAF9F7" />
+                  <stop offset="68%" stop-color="#E6E3DD" />
+                  <stop offset="100%" stop-color="#AEABA4" />
+                </linearGradient>
+                <linearGradient id="penNeutralBand" x1="16" y1="0" x2="48" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#5B5751" />
+                  <stop offset="32%" stop-color="#8B867E" />
+                  <stop offset="72%" stop-color="#6F6B64" />
+                  <stop offset="100%" stop-color="#4A4742" />
+                </linearGradient>
+                <linearGradient id="penGlassWin" x1="25" y1="0" x2="39" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#272624" />
+                  <stop offset="45%" stop-color="#4A4844" />
+                  <stop offset="100%" stop-color="#232220" />
+                </linearGradient>
+                <linearGradient id="penSilverDial" x1="19" y1="0" x2="45" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#B8B5AF" />
+                  <stop offset="34%" stop-color="#F2F0EC" />
+                  <stop offset="76%" stop-color="#D4D1CA" />
+                  <stop offset="100%" stop-color="#9E9B95" />
+                </linearGradient>
+              </defs>
+              <!-- Microagulha -->
+              <line x1="32" y1="4" x2="32" y2="18" stroke="#E2E0DC" stroke-width="1.3" stroke-linecap="round" />
+              <!-- Cone protetor perolado -->
+              <path d="M28 18 H36 L40 34 H24 L28 18 Z" fill="url(#penPearlBody)" />
+              <rect x="21" y="34" width="22" height="6" rx="2" fill="url(#penSilverDial)" />
+              <!-- Ombro superior -->
+              <path d="M20 40 H44 V62 H20 V40 Z" fill="url(#penPearlBody)" />
+              <!-- Corpo cilíndrico principal perolado -->
+              <rect x="17" y="60" width="30" height="162" rx="4" fill="url(#penPearlBody)" />
+              <!-- Visor translúcido com graduações finas -->
+              <rect x="25" y="70" width="14" height="52" rx="7" fill="url(#penGlassWin)" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+              <path d="M28 82 H35 M27 92 H36 M28 102 H35 M27 112 H36" stroke="rgba(248,246,242,0.58)" stroke-width="0.9" stroke-linecap="round" />
+              <!-- Faixa de cor neutra (cinza-pedra fosco, sem texto/marca) -->
+              <rect x="17" y="134" width="30" height="52" fill="url(#penNeutralBand)" />
+              <line x1="17" y1="134" x2="47" y2="134" stroke="rgba(255,255,255,0.4)" stroke-width="0.8" />
+              <line x1="17" y1="186" x2="47" y2="186" stroke="rgba(0,0,0,0.25)" stroke-width="0.8" />
+              <!-- Pequeno visor de dose neutro -->
+              <rect x="26" y="198" width="12" height="14" rx="3" fill="#2A2927" stroke="rgba(255,255,255,0.35)" stroke-width="0.8" />
+              <circle cx="32" cy="205" r="2" fill="#EAE7E1" />
+              <!-- Seletor recartilhado cinza-prata -->
+              <rect x="19" y="222" width="26" height="34" rx="3" fill="url(#penSilverDial)" />
+              <path d="M22 229 H42 M22 235 H42 M22 241 H42 M22 247 H42 M22 252 H42" stroke="rgba(74,71,66,0.34)" stroke-width="1" stroke-linecap="round" />
+              <!-- Botão do êmbolo perolado -->
+              <path d="M21 256 H43 V266 C43 272 38 276 32 276 C26 276 21 272 21 266 V256 Z" fill="url(#penPearlBody)" />
             </svg>
           </div>
 
-          <div class="pen-items" id="penItems">
-            <div class="pen-item" data-pen-at="0.14">
-              <span class="pen-item__dot" aria-hidden="true"></span>
-              <span class="pen-item__leader" aria-hidden="true"></span>
-              <div class="pen-item__body">
-                <p class="pen-item__q">Emagreceu, mas o corpo ficou flácido?</p>
-                <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Proteína certa para preservar músculo.</span></p>
-              </div>
-            </div>
+          <div class="pen-axis" aria-hidden="true"></div>
 
-            <div class="pen-item" data-pen-at="0.32">
-              <span class="pen-item__dot" aria-hidden="true"></span>
-              <span class="pen-item__leader" aria-hidden="true"></span>
-              <div class="pen-item__body">
-                <p class="pen-item__q">Enjoo o dia todo e só desce bolacha?</p>
-                <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>O que comer nos dias difíceis.</span></p>
-              </div>
-            </div>
+          <div class="pen-stage">
+            <div class="pen-rail" aria-hidden="true"></div>
 
-            <div class="pen-item" data-pen-at="0.50">
-              <span class="pen-item__dot" aria-hidden="true"></span>
-              <span class="pen-item__leader" aria-hidden="true"></span>
-              <div class="pen-item__body">
-                <p class="pen-item__q">O treino virou sofrimento, sem energia?</p>
-                <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Combustível certo antes e depois do treino.</span></p>
+            <div class="pen-items" id="penItems">
+              <div class="pen-item">
+                <span class="pen-item__dot" aria-hidden="true"></span>
+                <span class="pen-item__leader" aria-hidden="true"></span>
+                <div class="pen-item__body">
+                  <p class="pen-item__q">Emagreceu, mas o corpo ficou flácido?</p>
+                  <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Proteína certa para preservar músculo.</span></p>
+                </div>
               </div>
-            </div>
 
-            <div class="pen-item" data-pen-at="0.68">
-              <span class="pen-item__dot" aria-hidden="true"></span>
-              <span class="pen-item__leader" aria-hidden="true"></span>
-              <div class="pen-item__body">
-                <p class="pen-item__q">Come tão pouco que o cabelo começou a cair?</p>
-                <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Nutrientes que não podem faltar.</span></p>
+              <div class="pen-item">
+                <span class="pen-item__dot" aria-hidden="true"></span>
+                <span class="pen-item__leader" aria-hidden="true"></span>
+                <div class="pen-item__body">
+                  <p class="pen-item__q">Enjoo o dia todo e só desce bolacha?</p>
+                  <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>O que comer nos dias difíceis.</span></p>
+                </div>
               </div>
-            </div>
 
-            <div class="pen-item" data-pen-at="0.84">
-              <span class="pen-item__dot" aria-hidden="true"></span>
-              <span class="pen-item__leader" aria-hidden="true"></span>
-              <div class="pen-item__body">
-                <p class="pen-item__q">Medo de engordar tudo quando parar a caneta?</p>
-                <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Hábitos que ficam depois do tratamento.</span></p>
+              <div class="pen-item">
+                <span class="pen-item__dot" aria-hidden="true"></span>
+                <span class="pen-item__leader" aria-hidden="true"></span>
+                <div class="pen-item__body">
+                  <p class="pen-item__q">O treino virou sofrimento, sem energia?</p>
+                  <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Combustível certo antes e depois do treino.</span></p>
+                </div>
+              </div>
+
+              <div class="pen-item">
+                <span class="pen-item__dot" aria-hidden="true"></span>
+                <span class="pen-item__leader" aria-hidden="true"></span>
+                <div class="pen-item__body">
+                  <p class="pen-item__q">Come tão pouco que o cabelo começou a cair?</p>
+                  <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Nutrientes que não podem faltar.</span></p>
+                </div>
+              </div>
+
+              <div class="pen-item">
+                <span class="pen-item__dot" aria-hidden="true"></span>
+                <span class="pen-item__leader" aria-hidden="true"></span>
+                <div class="pen-item__body">
+                  <p class="pen-item__q">Medo de engordar tudo quando parar a caneta?</p>
+                  <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Hábitos que ficam depois do tratamento.</span></p>
+                </div>
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="pen-replay-wrap" id="penReplayWrap">
+          <button type="button" class="pen-replay-btn" id="penReplayBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Ver de novo</span>
+          </button>
         </div>
       </div>
 
@@ -9256,56 +9531,63 @@
           }
         });
 
-        // Bloco "Usa caneta para emagrecer?" (Mobile < 768px) — desenho SVG sincronizado ao scroll
-        const penBlock = document.getElementById('penBlock');
-        const penSvg = document.getElementById('penSvg');
-        if (penBlock && penSvg) {
-          const penPaths = [...penSvg.querySelectorAll('[data-pen-path]')].map((el) => {
-            const len = typeof el.getTotalLength === 'function' ? el.getTotalLength() : 200;
-            const [s, e] = (el.dataset.penPath || '0,1').split(',').map(Number);
-            el.style.strokeDasharray = `${len}`;
-            el.style.strokeDashoffset = reduced ? '0' : `${len}`;
-            return { el, len, start: s, end: e };
-          });
-          const penItems = [...penBlock.querySelectorAll('.pen-item')].map((el) => ({
-            el,
-            at: Number(el.dataset.penAt || 0.2),
-            shown: false
-          }));
+        // Bloco "Usa caneta para emagrecer?" (Mobile < 768px) — unboxing automático ao entrar na tela + "Ver de novo"
+        const penUnbox = document.getElementById('penUnbox');
+        const penReplayWrap = document.getElementById('penReplayWrap');
+        const penReplayBtn = document.getElementById('penReplayBtn');
+        if (penUnbox) {
+          const penItems = [...penUnbox.querySelectorAll('.pen-item')];
+          let penTimers = [];
+          let penHasPlayed = false;
 
-          if (reduced) {
-            penItems.forEach((item) => {
-              item.el.classList.add('is-active');
-              item.shown = true;
-            });
-          } else {
-            let penRaf = 0;
-            const updatePenScroll = () => {
-              penRaf = 0;
-              const rect = penBlock.getBoundingClientRect();
-              const vh = window.innerHeight || 700;
-              const raw = (vh * 0.78 - rect.top) / Math.max(rect.height * 0.82, 260);
-              const progress = Math.max(0, Math.min(1, raw));
+          function clearPenTimers() {
+            penTimers.forEach((t) => clearTimeout(t));
+            penTimers = [];
+          }
 
-              penPaths.forEach(({ el, len, start, end }) => {
-                const local = Math.max(0, Math.min(1, (progress - start) / Math.max(end - start, 0.01)));
-                el.style.strokeDashoffset = `${len * (1 - local)}`;
+          function playPenUnboxing() {
+            clearPenTimers();
+            penUnbox.classList.remove('state-opening', 'state-emerging', 'state-docking', 'state-revealed');
+            penItems.forEach((el) => el.classList.remove('is-active'));
+            if (penReplayWrap) penReplayWrap.classList.remove('is-visible');
+
+            // Força reflow para reiniciar transições no "Ver de novo"
+            void penUnbox.offsetWidth;
+
+            penTimers.push(setTimeout(() => penUnbox.classList.add('state-opening'), 140));
+            penTimers.push(setTimeout(() => penUnbox.classList.add('state-emerging'), 620));
+            penTimers.push(setTimeout(() => penUnbox.classList.add('state-docking'), 1140));
+            penTimers.push(setTimeout(() => {
+              penUnbox.classList.add('state-revealed');
+              penItems.forEach((el, idx) => {
+                penTimers.push(setTimeout(() => el.classList.add('is-active'), idx * 165));
               });
+              penTimers.push(setTimeout(() => {
+                if (penReplayWrap) penReplayWrap.classList.add('is-visible');
+              }, penItems.length * 165 + 240));
+            }, 1720));
+          }
 
-              penItems.forEach((item) => {
-                if (!item.shown && progress >= item.at) {
-                  item.shown = true;
-                  item.el.classList.add('is-active');
+          if (reduced || !('IntersectionObserver' in window)) {
+            penUnbox.classList.add('state-docking', 'state-revealed');
+            penItems.forEach((el) => el.classList.add('is-active'));
+          } else {
+            const penIO = new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting && !penHasPlayed) {
+                  penHasPlayed = true;
+                  playPenUnboxing();
+                  penIO.unobserve(entry.target);
                 }
               });
-            };
+            }, { threshold: 0.32 });
+            penIO.observe(penUnbox);
+          }
 
-            const onPenScroll = () => {
-              if (!penRaf) penRaf = requestAnimationFrame(updatePenScroll);
-            };
-            window.addEventListener('scroll', onPenScroll, { passive: true });
-            window.addEventListener('resize', onPenScroll, { passive: true });
-            updatePenScroll();
+          if (penReplayBtn) {
+            penReplayBtn.addEventListener('click', () => {
+              playPenUnboxing();
+            });
           }
         }
 
