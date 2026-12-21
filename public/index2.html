@@ -1821,6 +1821,269 @@
       .pain__footer .btn-primary:active .btn-primary__icon {
         transform: scale(1.08) rotate(-8deg);
       }
+
+      /* =========================================================
+         BLOCO CANETA EMAGRECEDORA — MOBILE (< 768px)
+         SVG linha fina âmbar desenhado ao rolar + 5 revelações
+         ========================================================= */
+      .pen-block {
+        display: block;
+        position: relative;
+        width: 100%;
+        margin: 34px 0 18px;
+        padding: 36px 2px 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: left;
+      }
+
+      .pen-block::before {
+        content: '';
+        position: absolute;
+        top: 64px;
+        left: -24px;
+        width: 190px;
+        height: 460px;
+        pointer-events: none;
+        background: radial-gradient(60% 48% at 30% 50%, rgba(245, 166, 35, 0.085) 0%, transparent 72%);
+      }
+
+      .pen-head {
+        position: relative;
+        z-index: 2;
+        margin-bottom: 30px;
+      }
+
+      .pen-head__eyebrow {
+        display: block;
+        font-family: var(--font-body);
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #F5A623;
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+        transition:
+          opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+          letter-spacing 1s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .pen-head.is-visible .pen-head__eyebrow {
+        opacity: 1;
+        letter-spacing: 0.28em;
+        transform: translate3d(0, 0, 0);
+      }
+
+      .pen-head__title {
+        margin: 10px 0 0;
+        font-family: var(--font-heading);
+        font-size: clamp(28px, 7.6vw, 34px);
+        font-weight: 400;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+      }
+
+      .pen-head__line-mask {
+        display: block;
+        overflow: hidden;
+        padding-bottom: 0.08em;
+        margin-bottom: -0.08em;
+      }
+
+      .pen-head__lead {
+        display: inline-block;
+        opacity: 0;
+        transform: translate3d(0, 108%, 0);
+        transition:
+          opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 100ms,
+          transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 100ms;
+      }
+
+      .pen-head.is-visible .pen-head__lead {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+
+      .pen-head__title em {
+        display: inline-block;
+        font-style: italic;
+        color: #F5A623;
+        opacity: 0;
+        filter: blur(7px);
+        transform: translate3d(0, 18px, 0);
+        transition:
+          opacity 0.88s cubic-bezier(0.16, 1, 0.3, 1) 210ms,
+          filter 0.88s cubic-bezier(0.16, 1, 0.3, 1) 210ms,
+          transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 210ms;
+      }
+
+      .pen-head.is-visible .pen-head__title em {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translate3d(0, 0, 0);
+      }
+
+      .pen-head__rule {
+        display: block;
+        width: 44px;
+        height: 1px;
+        margin-top: 16px;
+        background: linear-gradient(90deg, #F5A623, rgba(245, 166, 35, 0));
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 310ms;
+      }
+
+      .pen-head.is-visible .pen-head__rule {
+        transform: scaleX(1);
+      }
+
+      .pen-stage {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 62px 1fr;
+        column-gap: 10px;
+        align-items: stretch;
+      }
+
+      .pen-rail {
+        position: relative;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+      }
+
+      .pen-svg {
+        width: 62px;
+        height: 100%;
+        min-height: 490px;
+        overflow: visible;
+        filter: drop-shadow(0 0 12px rgba(245, 166, 35, 0.22));
+      }
+
+      .pen-stroke {
+        fill: none;
+        stroke: #F5A623;
+        stroke-width: 1.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .pen-stroke--soft {
+        stroke: rgba(245, 224, 184, 0.56);
+        stroke-width: 0.95;
+      }
+
+      .pen-stroke--fine {
+        stroke: rgba(245, 166, 35, 0.72);
+        stroke-width: 0.85;
+      }
+
+      .pen-items {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 12px 0 14px;
+      }
+
+      .pen-item {
+        position: relative;
+        padding-left: 26px;
+      }
+
+      /* Ponto luminoso + linha fina puxada da caneta até o texto */
+      .pen-item__dot {
+        position: absolute;
+        left: -20px;
+        top: 10px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #F5A623;
+        box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.5);
+        opacity: 0;
+        transform: scale(0.35);
+        transition:
+          opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 0.7s ease;
+      }
+
+      .pen-item.is-active .pen-item__dot {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.14), 0 0 12px rgba(245, 166, 35, 0.8);
+      }
+
+      .pen-item__leader {
+        position: absolute;
+        left: -13px;
+        top: 12.5px;
+        width: 32px;
+        height: 1px;
+        background: linear-gradient(90deg, #F5A623 0%, rgba(245, 166, 35, 0.25) 100%);
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+      }
+
+      .pen-item.is-active .pen-item__leader {
+        transform: scaleX(1);
+      }
+
+      .pen-item__body {
+        opacity: 0;
+        filter: blur(5px);
+        transform: translate3d(12px, 6px, 0);
+        transition:
+          opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 160ms,
+          filter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 160ms,
+          transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 160ms;
+      }
+
+      .pen-item.is-active .pen-item__body {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translate3d(0, 0, 0);
+      }
+
+      .pen-item__q {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: 16.5px;
+        font-weight: 400;
+        line-height: 1.28;
+        letter-spacing: -0.01em;
+        color: #F5EFE4;
+      }
+
+      .pen-item__a {
+        margin: 6px 0 0;
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        font-family: var(--font-body);
+        font-size: 12.8px;
+        font-weight: 400;
+        line-height: 1.45;
+        color: rgba(245, 224, 184, 0.82);
+      }
+
+      .pen-item__arrow {
+        color: #F5A623;
+        font-size: 12px;
+        flex-shrink: 0;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .pen-block {
+        display: none;
+      }
     }
 
     /* =========================================================
@@ -6174,6 +6437,11 @@
 
       .plans__title-main,
       .plans__title em,
+      .pen-head__eyebrow,
+      .pen-head__lead,
+      .pen-head__title em,
+      .pen-item__dot,
+      .pen-item__body,
       .faq__eyebrow,
       .faq__title-lead,
       .faq__title em,
@@ -6194,6 +6462,8 @@
       }
 
       .plans__rule,
+      .pen-head__rule,
+      .pen-item__leader,
       .sobre-masthead__line,
       .sobre-card::after,
       .review-item::before,
@@ -6698,6 +6968,97 @@
             aria-selected="false"></button>
           <button type="button" class="pain-dot" data-pain-dot="4" aria-label="Ir para cartão 5"
             aria-selected="false"></button>
+        </div>
+      </div>
+
+      <!-- Bloco exclusivo mobile (< 768px) — Caneta de aplicação em SVG desenhada ao rolar -->
+      <div class="pen-block" id="penBlock">
+        <div class="pen-head" data-title-reveal>
+          <span class="pen-head__eyebrow">NUTRIÇÃO NO TRATAMENTO</span>
+          <h3 class="pen-head__title">
+            <span class="pen-head__line-mask"><span class="pen-head__lead">Usa caneta</span></span>
+            <span class="pen-head__line-mask"><em>para emagrecer?</em></span>
+          </h3>
+          <span class="pen-head__rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="pen-stage">
+          <div class="pen-rail" aria-hidden="true">
+            <svg class="pen-svg" id="penSvg" viewBox="0 0 62 520" preserveAspectRatio="xMidYMid meet">
+              <!-- Agulha ultrafina -->
+              <path class="pen-stroke" data-pen-path="0.00,0.12" d="M31 8 L31 32" />
+              <!-- Cone protetor + colarinho da ponta -->
+              <path class="pen-stroke" data-pen-path="0.06,0.22" d="M27 32 L35 32 L39 54 L23 54 Z" />
+              <path class="pen-stroke pen-stroke--soft" data-pen-path="0.10,0.24" d="M21 54 L41 54" />
+              <!-- Ombro superior e encaixe -->
+              <path class="pen-stroke" data-pen-path="0.14,0.34" d="M20 54 L20 96 M42 54 L42 96" />
+              <path class="pen-stroke pen-stroke--soft" data-pen-path="0.18,0.34" d="M20 92 L42 92" />
+              <!-- Corpo cilíndrico principal -->
+              <path class="pen-stroke" data-pen-path="0.22,0.78" d="M18 96 L18 424 M44 96 L44 424" />
+              <path class="pen-stroke pen-stroke--soft" data-pen-path="0.24,0.36" d="M18 96 L44 96" />
+              <!-- Visor de dosagem com graduações finas -->
+              <rect class="pen-stroke pen-stroke--soft" data-pen-path="0.28,0.52" x="25" y="114" width="12" height="94" rx="6" />
+              <path class="pen-stroke pen-stroke--fine" data-pen-path="0.34,0.54" d="M28 134 L34 134 M27 150 L35 150 M28 166 L34 166 M27 182 L35 182 M28 196 L34 196" />
+              <!-- Anel divisório do corpo -->
+              <path class="pen-stroke pen-stroke--soft" data-pen-path="0.46,0.58" d="M18 226 L44 226" />
+              <!-- Detalhe de janela numérica inferior -->
+              <rect class="pen-stroke pen-stroke--fine" data-pen-path="0.62,0.76" x="26" y="388" width="10" height="16" rx="2.5" />
+              <path class="pen-stroke pen-stroke--soft" data-pen-path="0.68,0.80" d="M18 424 L44 424" />
+              <!-- Seletor de dose recartilhado -->
+              <path class="pen-stroke" data-pen-path="0.72,0.90" d="M21 424 L21 482 M41 424 L41 482" />
+              <path class="pen-stroke pen-stroke--fine" data-pen-path="0.76,0.92" d="M24 436 L38 436 M24 446 L38 446 M24 456 L38 456 M24 466 L38 466 M24 474 L38 474" />
+              <!-- Botão do êmbolo na base -->
+              <path class="pen-stroke" data-pen-path="0.82,1.00" d="M23 482 L23 502 Q31 512 39 502 L39 482" />
+              <path class="pen-stroke pen-stroke--soft" data-pen-path="0.88,1.00" d="M26 497 Q31 503 36 497" />
+            </svg>
+          </div>
+
+          <div class="pen-items" id="penItems">
+            <div class="pen-item" data-pen-at="0.14">
+              <span class="pen-item__dot" aria-hidden="true"></span>
+              <span class="pen-item__leader" aria-hidden="true"></span>
+              <div class="pen-item__body">
+                <p class="pen-item__q">Emagreceu, mas o corpo ficou flácido?</p>
+                <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Proteína certa para preservar músculo.</span></p>
+              </div>
+            </div>
+
+            <div class="pen-item" data-pen-at="0.32">
+              <span class="pen-item__dot" aria-hidden="true"></span>
+              <span class="pen-item__leader" aria-hidden="true"></span>
+              <div class="pen-item__body">
+                <p class="pen-item__q">Enjoo o dia todo e só desce bolacha?</p>
+                <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>O que comer nos dias difíceis.</span></p>
+              </div>
+            </div>
+
+            <div class="pen-item" data-pen-at="0.50">
+              <span class="pen-item__dot" aria-hidden="true"></span>
+              <span class="pen-item__leader" aria-hidden="true"></span>
+              <div class="pen-item__body">
+                <p class="pen-item__q">O treino virou sofrimento, sem energia?</p>
+                <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Combustível certo antes e depois do treino.</span></p>
+              </div>
+            </div>
+
+            <div class="pen-item" data-pen-at="0.68">
+              <span class="pen-item__dot" aria-hidden="true"></span>
+              <span class="pen-item__leader" aria-hidden="true"></span>
+              <div class="pen-item__body">
+                <p class="pen-item__q">Come tão pouco que o cabelo começou a cair?</p>
+                <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Nutrientes que não podem faltar.</span></p>
+              </div>
+            </div>
+
+            <div class="pen-item" data-pen-at="0.84">
+              <span class="pen-item__dot" aria-hidden="true"></span>
+              <span class="pen-item__leader" aria-hidden="true"></span>
+              <div class="pen-item__body">
+                <p class="pen-item__q">Medo de engordar tudo quando parar a caneta?</p>
+                <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Hábitos que ficam depois do tratamento.</span></p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -8876,6 +9237,59 @@
             });
           }
         });
+
+        // Bloco "Usa caneta para emagrecer?" (Mobile < 768px) — desenho SVG sincronizado ao scroll
+        const penBlock = document.getElementById('penBlock');
+        const penSvg = document.getElementById('penSvg');
+        if (penBlock && penSvg) {
+          const penPaths = [...penSvg.querySelectorAll('[data-pen-path]')].map((el) => {
+            const len = typeof el.getTotalLength === 'function' ? el.getTotalLength() : 200;
+            const [s, e] = (el.dataset.penPath || '0,1').split(',').map(Number);
+            el.style.strokeDasharray = `${len}`;
+            el.style.strokeDashoffset = reduced ? '0' : `${len}`;
+            return { el, len, start: s, end: e };
+          });
+          const penItems = [...penBlock.querySelectorAll('.pen-item')].map((el) => ({
+            el,
+            at: Number(el.dataset.penAt || 0.2),
+            shown: false
+          }));
+
+          if (reduced) {
+            penItems.forEach((item) => {
+              item.el.classList.add('is-active');
+              item.shown = true;
+            });
+          } else {
+            let penRaf = 0;
+            const updatePenScroll = () => {
+              penRaf = 0;
+              const rect = penBlock.getBoundingClientRect();
+              const vh = window.innerHeight || 700;
+              const raw = (vh * 0.78 - rect.top) / Math.max(rect.height * 0.82, 260);
+              const progress = Math.max(0, Math.min(1, raw));
+
+              penPaths.forEach(({ el, len, start, end }) => {
+                const local = Math.max(0, Math.min(1, (progress - start) / Math.max(end - start, 0.01)));
+                el.style.strokeDashoffset = `${len * (1 - local)}`;
+              });
+
+              penItems.forEach((item) => {
+                if (!item.shown && progress >= item.at) {
+                  item.shown = true;
+                  item.el.classList.add('is-active');
+                }
+              });
+            };
+
+            const onPenScroll = () => {
+              if (!penRaf) penRaf = requestAnimationFrame(updatePenScroll);
+            };
+            window.addEventListener('scroll', onPenScroll, { passive: true });
+            window.addEventListener('resize', onPenScroll, { passive: true });
+            updatePenScroll();
+          }
+        }
 
         // Convite Interativo em 3 Passos "Ainda com dúvida?" (Mobile < 768px) — Apps Script + Meta Pixel Lead
         const APPS_SCRIPT_URL = '';
