@@ -1847,187 +1847,50 @@
         text-align: left;
       }
 
-      .pen-block::before {
-        content: '';
-        position: absolute;
-        top: 64px;
-        left: -24px;
-        width: 190px;
-        height: 460px;
-        pointer-events: none;
-        background: radial-gradient(60% 48% at 30% 50%, rgba(245, 166, 35, 0.085) 0%, transparent 72%);
-      }
-
+      /* Título editorial simples — visível por padrão (sem símbolos decorativos nem opacity: 0) */
       .pen-head {
         position: relative;
         z-index: 2;
-        text-align: center;
-        margin-bottom: 34px;
-        padding: 4px 0 6px;
-      }
-
-      /* Halo quente suave atrás da palavra principal "caneta" */
-      .pen-head::before {
-        content: '';
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 240px;
-        height: 110px;
-        transform: translate(-50%, -50%);
-        pointer-events: none;
-        background: radial-gradient(ellipse at center, rgba(245, 166, 35, 0.14) 0%, transparent 70%);
-        opacity: 0;
-        transition: opacity 1.2s ease 200ms;
-      }
-
-      .pen-head.is-visible::before {
-        opacity: 1;
+        text-align: left;
+        margin-bottom: 26px;
+        padding: 0;
       }
 
       .pen-head__title {
-        position: relative;
         margin: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 2px;
-      }
-
-      /* "Usa" — branco puro nítido e harmônico */
-      .pen-head__usa-wrap {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        transform: translate3d(0, 12px, 0);
-        transition:
-          opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .pen-head.is-visible .pen-head__usa-wrap {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
-
-      .pen-head__usa {
         font-family: var(--font-heading);
-        font-size: clamp(23px, 6.4vw, 27px);
+        font-size: clamp(28px, 7.6vw, 34px);
         font-weight: 400;
-        line-height: 1.1;
-        letter-spacing: -0.01em;
-        color: #FFFFFF;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        color: #F7F4EE;
       }
 
-      /* Palavra protagonista escultórica: ✦ caneta ✦ */
-      .pen-head__hero-wrap {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 14px;
-        margin: -2px 0 0;
-      }
-
-      .pen-head__spark {
-        font-size: 11px;
-        line-height: 1;
-        color: #F5A623;
-        text-shadow: 0 0 12px rgba(245, 166, 35, 0.65);
-        opacity: 0;
-        transform: scale(0.4);
-        transition:
-          opacity 0.75s ease 280ms,
-          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 280ms;
-      }
-
-      .pen-head.is-visible .pen-head__spark {
-        opacity: 0.9;
-        transform: scale(1);
-      }
-
-      .pen-head__hero {
-        display: inline-block;
-        font-family: var(--font-heading);
-        font-style: italic;
-        font-weight: 400;
-        font-size: clamp(54px, 15.8vw, 66px);
-        line-height: 0.95;
-        letter-spacing: -0.03em;
-        padding: 0 0.08em;
-        color: #F5A623;
-        background-image: linear-gradient(
-          115deg,
-          #DF9116 0%,
-          #F5A623 42%,
-          #FFF8E6 50%,
-          #F5A623 58%,
-          #DF9116 100%
-        );
-        background-size: 300% 100%;
-        background-repeat: no-repeat;
-        background-position: 100% 0;
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        opacity: 0;
-        filter: blur(10px);
-        transform: translate3d(0, 16px, 0) scale(0.93);
-        transition:
-          opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1) 120ms,
-          filter 0.95s cubic-bezier(0.16, 1, 0.3, 1) 120ms,
-          transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) 120ms;
-      }
-
-      .pen-head.is-visible .pen-head__hero {
-        opacity: 1;
-        filter: blur(0px);
-        transform: translate3d(0, 0, 0) scale(1);
-        animation: sobreShinyText 3.8s linear 0.7s infinite;
-      }
-
-      /* "para emagrecer?" — branco puro nítido na mesma família serifada */
-      .pen-head__sub {
+      .pen-head__title em {
         display: block;
         margin-top: 2px;
-        font-family: var(--font-heading);
-        font-size: clamp(23px, 6.4vw, 27px);
-        font-weight: 400;
-        line-height: 1.15;
-        letter-spacing: -0.01em;
-        color: #FFFFFF;
-        opacity: 0;
-        filter: blur(5px);
-        transform: translate3d(0, 12px, 0);
-        transition:
-          opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 260ms,
-          filter 0.85s cubic-bezier(0.16, 1, 0.3, 1) 260ms,
-          transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 260ms;
-      }
-
-      .pen-head.is-visible .pen-head__sub {
-        opacity: 1;
-        filter: blur(0px);
-        transform: translate3d(0, 0, 0);
+        font-style: italic;
+        color: #C5A875;
       }
 
       /* =========================================================
-         UNBOXING INTERATIVO DA CANETA — MOBILE (< 768px)
-         Caixa neutra "Sua caneta" abre -> caneta perolada sai devagar ->
-         caixa desliza para fora -> caneta grande na vertical + 5 cards
+         UNBOXING DA CANETA — PROGRESSIVE ENHANCEMENT (ETAPA 5)
+         Estado padrão (sem JS / movimento reduzido / economia de energia):
+         caneta vertical na esquerda + 5 cards 100% visíveis, zero espaço vazio.
+         Quando JS arma (.is-armed): executa a animação original de unboxing.
          ========================================================= */
       .pen-unbox {
         position: relative;
         z-index: 2;
-        min-height: 540px;
+        min-height: 480px;
         overflow: hidden;
       }
 
-      /* Caixa horizontal neutra (branco perolado + cinza-pedra fosco, sem marca) */
+      /* Caixa oculta por padrão; exibida somente quando o JS arma o unboxing (.is-armed) */
       .pen-box-wrap {
+        display: none;
         position: absolute;
-        top: 196px;
+        top: 186px;
         left: 50%;
         width: 268px;
         height: 98px;
@@ -2040,8 +1903,12 @@
           opacity 0.65s ease;
       }
 
-      .pen-unbox.state-docking .pen-box-wrap,
-      .pen-unbox.state-revealed .pen-box-wrap {
+      .pen-unbox.is-armed .pen-box-wrap {
+        display: block;
+      }
+
+      .pen-unbox.is-armed.state-docking .pen-box-wrap,
+      .pen-unbox.is-armed.state-revealed .pen-box-wrap {
         transform: translate3d(140%, 10px, 0) rotate(5deg);
         opacity: 0;
       }
@@ -2125,7 +1992,7 @@
         background: #8B867E;
       }
 
-      /* Tampa superior que abre lentamente em 3D */
+      /* Tampa superior que abre em 3D */
       .pen-box__lid {
         position: absolute;
         top: 0;
@@ -2142,25 +2009,25 @@
         z-index: 5;
       }
 
-      .pen-unbox.state-opening .pen-box__lid,
-      .pen-unbox.state-emerging .pen-box__lid,
-      .pen-unbox.state-docking .pen-box__lid,
-      .pen-unbox.state-revealed .pen-box__lid {
+      .pen-unbox.is-armed.state-opening .pen-box__lid,
+      .pen-unbox.is-armed.state-emerging .pen-box__lid,
+      .pen-unbox.is-armed.state-docking .pen-box__lid,
+      .pen-unbox.is-armed.state-revealed .pen-box__lid {
         transform: rotateX(-138deg);
       }
 
-      /* Caneta perolada / cinza-prata maior e com anatomia fiel de aplicador */
+      /* Caneta perolada: por padrão já visível e estacionada na vertical (progressive enhancement) */
       .pen-actor {
         position: absolute;
-        left: 50%;
-        top: 245px;
+        left: 32px;
+        top: 50%;
         width: 58px;
         height: 274px;
         z-index: 4;
         pointer-events: none;
-        opacity: 0;
-        transform: translate3d(-50%, -50%, 0) rotate(-90deg) scale(0.84);
-        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.76));
+        opacity: 1;
+        transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(1.48);
+        filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.72));
         transition:
           left 0.86s cubic-bezier(0.16, 1, 0.3, 1),
           top 0.78s cubic-bezier(0.16, 1, 0.3, 1),
@@ -2168,23 +2035,30 @@
           opacity 0.35s ease;
       }
 
-      .pen-unbox.state-opening .pen-actor {
+      .pen-unbox.is-armed .pen-actor {
+        left: 50%;
+        top: 235px;
+        opacity: 0;
+        transform: translate3d(-50%, -50%, 0) rotate(-90deg) scale(0.84);
+      }
+
+      .pen-unbox.is-armed.state-opening .pen-actor {
         opacity: 1;
         transform: translate3d(-50%, -50%, 0) rotate(-90deg) scale(0.88);
       }
 
-      .pen-unbox.state-emerging .pen-actor {
+      .pen-unbox.is-armed.state-emerging .pen-actor {
         opacity: 1;
-        top: 154px;
+        top: 146px;
         transform: translate3d(-50%, -50%, 0) rotate(-90deg) scale(0.96);
       }
 
-      .pen-unbox.state-docking .pen-actor,
-      .pen-unbox.state-revealed .pen-actor {
+      .pen-unbox.is-armed.state-docking .pen-actor,
+      .pen-unbox.is-armed.state-revealed .pen-actor {
         opacity: 1;
         left: 32px;
         top: 50%;
-        transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(1.56);
+        transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(1.48);
       }
 
       .pen-actor svg {
@@ -2193,7 +2067,7 @@
         overflow: visible;
       }
 
-      /* Linha vertical guia sutil atrás da caneta quando estacionada */
+      /* Linha vertical guia: visível por padrão; animada quando .is-armed */
       .pen-axis {
         position: absolute;
         left: 32px;
@@ -2202,15 +2076,20 @@
         width: 1px;
         background: linear-gradient(180deg, transparent 0%, rgba(226, 222, 215, 0.2) 14%, rgba(226, 222, 215, 0.2) 86%, transparent 100%);
         transform-origin: top center;
-        transform: scaleY(0);
-        opacity: 0;
+        transform: scaleY(1);
+        opacity: 1;
         transition:
           transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 240ms,
           opacity 0.6s ease 240ms;
       }
 
-      .pen-unbox.state-docking .pen-axis,
-      .pen-unbox.state-revealed .pen-axis {
+      .pen-unbox.is-armed .pen-axis {
+        transform: scaleY(0);
+        opacity: 0;
+      }
+
+      .pen-unbox.is-armed.state-docking .pen-axis,
+      .pen-unbox.is-armed.state-revealed .pen-axis {
         transform: scaleY(1);
         opacity: 1;
       }
@@ -2222,7 +2101,7 @@
         grid-template-columns: 68px 1fr;
         column-gap: 12px;
         align-items: stretch;
-        min-height: 540px;
+        min-height: 480px;
       }
 
       .pen-rail {
@@ -2242,7 +2121,7 @@
         padding-left: 14px;
       }
 
-      /* Ponto luminoso perolado + linha fina conectando a caneta ao card */
+      /* Pontos, linhas e cards 100% visíveis por padrão; só ocultam enquanto .is-armed anima */
       .pen-item__dot {
         position: absolute;
         left: -14px;
@@ -2252,19 +2131,19 @@
         margin-top: -3px;
         border-radius: 50%;
         background: #ECE7DF;
-        box-shadow: 0 0 0 0 rgba(236, 231, 223, 0.45);
-        opacity: 0;
-        transform: scale(0.35);
+        box-shadow: 0 0 0 4px rgba(236, 231, 223, 0.14), 0 0 10px rgba(236, 231, 223, 0.55);
+        opacity: 1;
+        transform: scale(1);
         transition:
           opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
           transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
           box-shadow 0.7s ease;
       }
 
-      .pen-item.is-active .pen-item__dot {
-        opacity: 1;
-        transform: scale(1);
-        box-shadow: 0 0 0 4px rgba(236, 231, 223, 0.14), 0 0 10px rgba(236, 231, 223, 0.65);
+      .pen-unbox.is-armed .pen-item:not(.is-active) .pen-item__dot {
+        opacity: 0;
+        transform: scale(0.35);
+        box-shadow: 0 0 0 0 rgba(236, 231, 223, 0.45);
       }
 
       .pen-item__leader {
@@ -2275,34 +2154,31 @@
         height: 1px;
         background: linear-gradient(90deg, rgba(236, 231, 223, 0.72) 0%, rgba(236, 231, 223, 0.16) 100%);
         transform-origin: left center;
-        transform: scaleX(0);
+        transform: scaleX(1);
         transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 70ms;
       }
 
-      .pen-item.is-active .pen-item__leader {
-        transform: scaleX(1);
+      .pen-unbox.is-armed .pen-item:not(.is-active) .pen-item__leader {
+        transform: scaleX(0);
       }
 
-      /* Card editorial escuro em vidro fosco — layout limpo e sofisticado */
+      /* Card editorial escuro — visível por padrão (sem dependência de opacity: 0) */
       .pen-item__body {
         padding: 13px 15px 14px;
         border-radius: 14px;
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.048) 0%, rgba(255, 255, 255, 0.015) 100%);
-        border: 1px solid rgba(255, 255, 255, 0.085);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-        opacity: 0;
-        filter: blur(5px);
-        transform: translate3d(14px, 4px, 0);
+        background: #141414;
+        border: 1px solid #2A2A2A;
+        opacity: 1;
+        filter: none;
+        transform: translate3d(0, 0, 0);
         transition:
-          opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 140ms,
-          filter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 140ms,
-          transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 140ms;
+          opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) 120ms,
+          transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 120ms;
       }
 
-      .pen-item.is-active .pen-item__body {
-        opacity: 1;
-        filter: blur(0px);
-        transform: translate3d(0, 0, 0);
+      .pen-unbox.is-armed .pen-item:not(.is-active) .pen-item__body {
+        opacity: 0;
+        transform: translate3d(12px, 4px, 0);
       }
 
       .pen-item__q {
@@ -2312,7 +2188,7 @@
         font-weight: 400;
         line-height: 1.26;
         letter-spacing: -0.01em;
-        color: #FFFFFF;
+        color: #F7F4EE;
       }
 
       .pen-item__a {
@@ -7505,20 +7381,10 @@
         </div>
       </div>
 
-      <!-- Bloco exclusivo mobile (< 768px) — Caneta de aplicação em SVG desenhada ao rolar -->
+      <!-- Bloco exclusivo mobile (< 768px) — Seção da Caneta com progressive enhancement (Etapa 5) -->
       <div class="pen-block" id="penBlock">
-        <div class="pen-head" data-title-reveal>
-          <h3 class="pen-head__title" aria-label="Usa caneta para emagrecer?">
-            <span class="pen-head__usa-wrap" aria-hidden="true">
-              <span class="pen-head__usa">Usa</span>
-            </span>
-            <span class="pen-head__hero-wrap" aria-hidden="true">
-              <span class="pen-head__spark">✦</span>
-              <span class="pen-head__hero">caneta</span>
-              <span class="pen-head__spark">✦</span>
-            </span>
-            <span class="pen-head__sub" aria-hidden="true">para emagrecer?</span>
-          </h3>
+        <div class="pen-head">
+          <h3 class="pen-head__title">Usa caneta <em>para emagrecer?</em></h3>
         </div>
 
         <div class="pen-unbox" id="penUnbox">
@@ -7623,7 +7489,7 @@
                 <span class="pen-item__leader" aria-hidden="true"></span>
                 <div class="pen-item__body">
                   <p class="pen-item__q">Emagreceu, mas o corpo ficou flácido?</p>
-                  <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Proteína certa para preservar músculo.</span></p>
+                  <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Ajuste proteico voltado à preservação muscular.</span></p>
                 </div>
               </div>
 
@@ -7632,7 +7498,7 @@
                 <span class="pen-item__leader" aria-hidden="true"></span>
                 <div class="pen-item__body">
                   <p class="pen-item__q">Enjoo o dia todo e só desce bolacha?</p>
-                  <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>O que comer nos dias difíceis.</span></p>
+                  <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Opções leves e práticas para os dias difíceis.</span></p>
                 </div>
               </div>
 
@@ -7641,7 +7507,7 @@
                 <span class="pen-item__leader" aria-hidden="true"></span>
                 <div class="pen-item__body">
                   <p class="pen-item__q">O treino virou sofrimento, sem energia?</p>
-                  <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Combustível certo antes e depois do treino.</span></p>
+                  <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Estratégia alimentar antes e depois do treino.</span></p>
                 </div>
               </div>
 
@@ -7650,7 +7516,7 @@
                 <span class="pen-item__leader" aria-hidden="true"></span>
                 <div class="pen-item__body">
                   <p class="pen-item__q">Come tão pouco que o cabelo começou a cair?</p>
-                  <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Nutrientes que não podem faltar.</span></p>
+                  <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Atenção aos micronutrientes essenciais.</span></p>
                 </div>
               </div>
 
@@ -7659,7 +7525,7 @@
                 <span class="pen-item__leader" aria-hidden="true"></span>
                 <div class="pen-item__body">
                   <p class="pen-item__q">Medo de engordar tudo quando parar a caneta?</p>
-                  <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Hábitos que ficam depois do tratamento.</span></p>
+                  <p class="pen-item__a"><span class="pen-item__arrow" aria-hidden="true">→</span><span>Construção de hábitos sustentáveis na rotina.</span></p>
                 </div>
               </div>
             </div>
@@ -9980,12 +9846,13 @@
           });
         }
 
-        // Bloco "Usa caneta para emagrecer?" (Mobile < 768px) — unboxing automático ao entrar na tela + "Ver de novo"
+        // Bloco "Usa caneta para emagrecer?" (Etapa 5 — Progressive Enhancement + unboxing preservado)
         const penUnbox = document.getElementById('penUnbox');
         const penReplayWrap = document.getElementById('penReplayWrap');
         const penReplayBtn = document.getElementById('penReplayBtn');
         if (penUnbox) {
           const penItems = [...penUnbox.querySelectorAll('.pen-item')];
+          const saveData = !!(navigator.connection && navigator.connection.saveData);
           let penTimers = [];
           let penHasPlayed = false;
 
@@ -9994,13 +9861,21 @@
             penTimers = [];
           }
 
+          function showPenImmediate() {
+            clearPenTimers();
+            penUnbox.classList.remove('is-armed', 'state-opening', 'state-emerging');
+            penUnbox.classList.add('state-docking', 'state-revealed');
+            penItems.forEach((el) => el.classList.add('is-active'));
+            if (penReplayWrap && !reduced) penReplayWrap.classList.add('is-visible');
+          }
+
           function playPenUnboxing() {
             clearPenTimers();
+            penUnbox.classList.add('is-armed');
             penUnbox.classList.remove('state-opening', 'state-emerging', 'state-docking', 'state-revealed');
             penItems.forEach((el) => el.classList.remove('is-active'));
             if (penReplayWrap) penReplayWrap.classList.remove('is-visible');
 
-            // Força reflow para reiniciar transições no "Ver de novo"
             void penUnbox.offsetWidth;
 
             penTimers.push(setTimeout(() => penUnbox.classList.add('state-opening'), 180));
@@ -10015,22 +9890,33 @@
                 if (penReplayWrap) penReplayWrap.classList.add('is-visible');
               }, penItems.length * 165 + 220));
             }, 2320));
+
+            // Failsafe: garante que o conteúdo nunca fique oculto se algo interromper a sequência
+            penTimers.push(setTimeout(showPenImmediate, 4200));
           }
 
-          if (reduced || !('IntersectionObserver' in window)) {
-            penUnbox.classList.add('state-docking', 'state-revealed');
-            penItems.forEach((el) => el.classList.add('is-active'));
+          if (reduced || saveData || !('IntersectionObserver' in window)) {
+            showPenImmediate();
           } else {
-            const penIO = new IntersectionObserver((entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting && !penHasPlayed) {
-                  penHasPlayed = true;
-                  playPenUnboxing();
-                  penIO.unobserve(entry.target);
-                }
-              });
-            }, { threshold: 0.32 });
-            penIO.observe(penUnbox);
+            const rect0 = penUnbox.getBoundingClientRect();
+            const alreadyInView = rect0.top < window.innerHeight * 0.85 && rect0.bottom > 0;
+            if (alreadyInView) {
+              // Se já estiver visível ao abrir a página, exibe imediatamente sem tela preta vazia
+              showPenImmediate();
+              penHasPlayed = true;
+            } else {
+              // Só arma a animação quando o bloco ainda está abaixo da dobra; ao entrar, dispara automaticamente
+              const penIO = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting && !penHasPlayed) {
+                    penHasPlayed = true;
+                    playPenUnboxing();
+                    penIO.unobserve(entry.target);
+                  }
+                });
+              }, { threshold: 0.2 });
+              penIO.observe(penUnbox);
+            }
           }
 
           if (penReplayBtn) {
