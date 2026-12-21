@@ -3798,14 +3798,14 @@
       }
 
       /* =========================================================
-         DOBRA 6.5 MOBILE (< 768px) — FORMULÁRIO "AINDA COM DÚVIDA?"
+         DOBRA 6.5 MOBILE (< 768px) — CONVITE INTERATIVO (3 PASSOS)
          ========================================================= */
       .lead-mobile {
         display: block;
         position: relative;
         z-index: 20;
         background: #0A0A09;
-        padding: 52px 24px 58px;
+        padding: 54px 24px 58px;
         border-top: 1px solid rgba(255, 255, 255, 0.08);
         overflow: hidden;
       }
@@ -3815,13 +3815,13 @@
         position: absolute;
         inset: 0;
         pointer-events: none;
-        background: radial-gradient(82% 48% at 50% 18%, rgba(245, 166, 35, 0.075) 0%, transparent 72%);
+        background: radial-gradient(85% 50% at 80% 15%, rgba(245, 166, 35, 0.075) 0%, transparent 72%);
       }
 
       .lead__head {
         position: relative;
         text-align: left;
-        margin-bottom: 26px;
+        margin-bottom: 28px;
       }
 
       .lead__eyebrow {
@@ -3837,7 +3837,7 @@
       .lead__title {
         margin: 10px 0 0;
         font-family: var(--font-heading);
-        font-size: clamp(30px, 8.2vw, 36px);
+        font-size: clamp(31px, 8.4vw, 37px);
         font-weight: 400;
         line-height: 1.1;
         letter-spacing: -0.02em;
@@ -3856,7 +3856,7 @@
         font-size: 13.5px;
         font-weight: 300;
         line-height: 1.5;
-        color: rgba(255, 255, 255, 0.64);
+        color: rgba(255, 255, 255, 0.62);
       }
 
       .lead__rule {
@@ -3874,15 +3874,9 @@
         transform: scaleX(1);
       }
 
-      .lead-card {
+      /* Palco editorial sem caixa genérica */
+      .lead-flow {
         position: relative;
-        border-radius: 22px;
-        padding: 24px 20px 24px;
-        background: linear-gradient(180deg, #161513 0%, #100F0D 100%);
-        border: 1px solid rgba(255, 255, 255, 0.09);
-        box-shadow:
-          0 24px 50px -26px rgba(0, 0, 0, 0.92),
-          inset 0 1px 0 rgba(255, 255, 255, 0.05);
         opacity: 0;
         transform: translateY(18px);
         transition:
@@ -3890,47 +3884,338 @@
           transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
-      .lead-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 18%;
-        right: 18%;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(245, 166, 35, 0.55), transparent);
-        pointer-events: none;
-      }
-
-      .lead-card.is-visible {
+      .lead-flow.is-visible {
         opacity: 1;
         transform: translateY(0);
       }
 
-      .lead-form {
+      /* Barra de progresso minimalista (01 / 03) */
+      .lead-progress {
         display: flex;
-        flex-direction: column;
-        gap: 18px;
-        transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 22px;
       }
 
-      .lead-card.is-sent .lead-form {
+      .lead-progress__bar {
+        flex: 1;
+        height: 1.5px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 99px;
+        overflow: hidden;
+      }
+
+      .lead-progress__fill {
+        height: 100%;
+        width: 33.33%;
+        background: linear-gradient(90deg, rgba(245, 166, 35, 0.6), #F5A623);
+        border-radius: 99px;
+        transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .lead-progress__count {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        letter-spacing: 0.16em;
+        color: rgba(245, 166, 35, 0.88);
+        flex-shrink: 0;
+      }
+
+      .lead-flow.is-sent .lead-progress {
         display: none;
+      }
+
+      /* Passos animados */
+      @keyframes leadStepIn {
+        from {
+          opacity: 0;
+          transform: translateX(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes leadStepBack {
+        from {
+          opacity: 0;
+          transform: translateX(-18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .lead-step {
+        display: none;
+      }
+
+      .lead-step.is-active {
+        display: block;
+        animation: leadStepIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .lead-step.is-active.is-back {
+        animation-name: leadStepBack;
+      }
+
+      .lead-step__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .lead-step__prompt {
+        margin: 0;
+        font-family: var(--font-body);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.52);
+      }
+
+      .lead-back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: none;
+        border: 0;
+        padding: 4px 0;
+        font-family: var(--font-body);
+        font-size: 11.5px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .lead-back-btn:active {
+        color: #F5A623;
+      }
+
+      /* Passo 1: Lista editorial tipográfica dos planos */
+      .lead-plan-list {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid rgba(255, 255, 255, 0.09);
+      }
+
+      .lead-plan-opt {
+        position: relative;
+        width: 100%;
+        padding: 17px 2px;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        text-align: left;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          padding-left 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 0.3s ease;
+      }
+
+      .lead-plan-opt::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 14px;
+        bottom: 14px;
+        width: 2px;
+        border-radius: 99px;
+        background: #F5A623;
+        opacity: 0;
+        transform: scaleY(0.3);
+        transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .lead-plan-opt.is-chosen,
+      .lead-plan-opt:active {
+        padding-left: 14px;
+        border-bottom-color: rgba(245, 166, 35, 0.42);
+      }
+
+      .lead-plan-opt.is-chosen::before,
+      .lead-plan-opt:active::before {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+
+      .lead-plan-opt__info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .lead-plan-opt__name {
+        font-family: var(--font-heading);
+        font-size: 22px;
+        font-weight: 400;
+        line-height: 1.15;
+        color: rgba(255, 255, 255, 0.92);
+        transition: color 0.25s ease;
+      }
+
+      .lead-plan-opt.is-chosen .lead-plan-opt__name {
+        color: #ffffff;
+      }
+
+      .lead-plan-opt__meta {
+        font-family: var(--font-body);
+        font-size: 12px;
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.48);
+      }
+
+      .lead-plan-opt__meta em {
+        font-style: normal;
+        color: #F5A623;
+      }
+
+      .lead-plan-opt__arrow {
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        display: grid;
+        place-items: center;
+        color: rgba(255, 255, 255, 0.6);
+        transition:
+          border-color 0.25s ease,
+          background 0.25s ease,
+          color 0.25s ease,
+          transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .lead-plan-opt__arrow svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .lead-plan-opt.is-chosen .lead-plan-opt__arrow,
+      .lead-plan-opt:active .lead-plan-opt__arrow {
+        border-color: #F5A623;
+        background: rgba(245, 166, 35, 0.14);
+        color: #F5A623;
+        transform: translateX(3px);
+      }
+
+      /* Passo 2: 2 cartões esculturais Presencial / Online */
+      .lead-mode-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .lead-mode-card {
+        position: relative;
+        overflow: hidden;
+        padding: 24px 16px 22px;
+        border-radius: 20px;
+        background: linear-gradient(180deg, #161513 0%, #100F0D 100%);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        text-align: left;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          border-color 0.3s ease,
+          transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+          background 0.3s ease;
+      }
+
+      .lead-mode-card:active,
+      .lead-mode-card.is-chosen {
+        transform: scale(0.97);
+        border-color: rgba(245, 166, 35, 0.65);
+        background: linear-gradient(180deg, rgba(245, 166, 35, 0.11) 0%, #11100E 100%);
+      }
+
+      .lead-mode-card__icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: rgba(245, 166, 35, 0.1);
+        border: 1px solid rgba(245, 166, 35, 0.26);
+        color: #F5A623;
+      }
+
+      .lead-mode-card__icon svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .lead-mode-card__title {
+        display: block;
+        font-family: var(--font-heading);
+        font-size: 21px;
+        font-weight: 400;
+        line-height: 1.15;
+        color: #ffffff;
+      }
+
+      .lead-mode-card__desc {
+        display: block;
+        margin-top: 4px;
+        font-family: var(--font-body);
+        font-size: 12px;
+        font-weight: 300;
+        line-height: 1.45;
+        color: rgba(255, 255, 255, 0.54);
+      }
+
+      /* Passo 3: Inputs editoriais minimalistas (só linha inferior) + botão branco de luxo */
+      .lead-recap {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 22px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(245, 166, 35, 0.09);
+        border: 1px solid rgba(245, 166, 35, 0.28);
+        font-family: var(--font-body);
+        font-size: 11.5px;
+        font-weight: 500;
+        color: #F5A623;
+      }
+
+      .lead-underline-group {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
       }
 
       .lead-field {
         position: relative;
         display: flex;
         flex-direction: column;
-        gap: 7px;
+        gap: 4px;
       }
 
       .lead-field__label {
         font-family: var(--font-body);
         font-size: 10px;
         font-weight: 600;
-        letter-spacing: 0.22em;
+        letter-spacing: 0.24em;
         text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.58);
+        color: rgba(255, 255, 255, 0.48);
         transition: color 0.25s ease;
       }
 
@@ -3944,41 +4229,34 @@
 
       .lead-input {
         width: 100%;
-        padding: 13px 14px;
-        border-radius: 13px;
-        background: rgba(255, 255, 255, 0.035);
-        border: 1px solid rgba(255, 255, 255, 0.11);
+        padding: 10px 0 12px;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 0;
         color: #ffffff;
-        font-family: var(--font-body);
-        font-size: 14.5px;
+        font-family: var(--font-heading);
+        font-size: 20px;
         font-weight: 400;
         outline: none;
-        transition:
-          border-color 0.28s ease,
-          background 0.28s ease;
         -webkit-appearance: none;
       }
 
       .lead-input::placeholder {
-        color: rgba(255, 255, 255, 0.3);
-        font-weight: 300;
-      }
-
-      .lead-input:focus {
-        border-color: rgba(245, 166, 35, 0.6);
-        background: rgba(245, 166, 35, 0.04);
+        color: rgba(255, 255, 255, 0.24);
+        font-style: italic;
       }
 
       .lead-input-beam {
         position: absolute;
-        left: 12px;
-        right: 12px;
+        left: 0;
+        right: 0;
         bottom: 0;
         height: 1.5px;
-        border-radius: 99px;
-        background: linear-gradient(90deg, transparent, #F5A623, transparent);
+        background: #F5A623;
+        transform-origin: left center;
         transform: scaleX(0);
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
         pointer-events: none;
       }
 
@@ -3986,120 +4264,11 @@
         transform: scaleX(1);
       }
 
-      /* Chips táteis 2x2 para Plano de interesse */
-      .lead-chips {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-
-      .lead-chip {
-        position: relative;
-      }
-
-      .lead-chip input {
-        position: absolute;
-        opacity: 0;
-        pointer-events: none;
-      }
-
-      .lead-chip span {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 11px 10px;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        font-family: var(--font-body);
-        font-size: 13px;
-        font-weight: 400;
-        color: rgba(255, 255, 255, 0.74);
-        text-align: center;
-        cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
-        transition:
-          background 0.25s ease,
-          border-color 0.25s ease,
-          color 0.25s ease,
-          transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .lead-chip span:active {
-        transform: scale(0.96);
-      }
-
-      .lead-chip input:checked + span {
-        background: rgba(245, 166, 35, 0.14);
-        border-color: rgba(245, 166, 35, 0.65);
-        color: #ffffff;
-        font-weight: 500;
-        box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.15);
-      }
-
-      /* Seletor deslizante Presencial / Online */
-      .lead-seg {
-        position: relative;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        padding: 4px;
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.035);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-      }
-
-      .lead-seg__thumb {
-        position: absolute;
-        top: 4px;
-        bottom: 4px;
-        left: 4px;
-        width: calc(50% - 4px);
-        border-radius: 10px;
-        background: linear-gradient(180deg, rgba(245, 166, 35, 0.22) 0%, rgba(245, 166, 35, 0.12) 100%);
-        border: 1px solid rgba(245, 166, 35, 0.55);
-        transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
-        pointer-events: none;
-      }
-
-      .lead-seg[data-active="online"] .lead-seg__thumb {
-        transform: translateX(100%);
-      }
-
-      .lead-seg__opt {
-        position: relative;
-        z-index: 1;
-      }
-
-      .lead-seg__opt input {
-        position: absolute;
-        opacity: 0;
-        pointer-events: none;
-      }
-
-      .lead-seg__opt span {
-        display: block;
-        padding: 10px 8px;
-        text-align: center;
-        font-family: var(--font-body);
-        font-size: 13px;
-        font-weight: 400;
-        color: rgba(255, 255, 255, 0.62);
-        cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
-        transition: color 0.25s ease;
-      }
-
-      .lead-seg__opt input:checked + span {
-        color: #ffffff;
-        font-weight: 500;
-      }
-
-      /* Checkbox customizado elegante */
       .lead-consent {
         display: flex;
         align-items: flex-start;
         gap: 11px;
-        margin-top: 2px;
+        margin-top: 22px;
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
       }
@@ -4114,26 +4283,23 @@
       .lead-consent__box {
         flex-shrink: 0;
         margin-top: 1px;
-        width: 20px;
-        height: 20px;
-        border-radius: 6px;
-        border: 1px solid rgba(255, 255, 255, 0.24);
-        background: rgba(255, 255, 255, 0.03);
+        width: 19px;
+        height: 19px;
+        border-radius: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: transparent;
         display: grid;
         place-items: center;
-        transition:
-          background 0.25s ease,
-          border-color 0.25s ease,
-          transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        transition: background 0.25s ease, border-color 0.25s ease;
       }
 
       .lead-consent__box svg {
-        width: 12px;
-        height: 12px;
+        width: 11px;
+        height: 11px;
         color: #0A0A09;
         opacity: 0;
         transform: scale(0.5);
-        transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
       .lead-consent input:checked + .lead-consent__box {
@@ -4156,7 +4322,7 @@
 
       .lead-error {
         display: none;
-        margin: -6px 0 0;
+        margin: 12px 0 0;
         font-family: var(--font-body);
         font-size: 12px;
         color: #F5A623;
@@ -4166,20 +4332,58 @@
         display: block;
       }
 
+      /* Botão branco editorial de alto contraste (sem repetir o botão laranja) */
       .lead-submit {
-        margin-top: 4px;
+        margin-top: 22px;
+        position: relative;
+        overflow: hidden;
         width: 100%;
-        justify-content: center;
+        padding: 0.78rem 1.25rem;
         border: 0;
+        border-radius: 999px;
+        background: #ffffff;
+        color: #0A0A09;
+        font-family: var(--font-body);
+        font-size: 13.5px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
         cursor: pointer;
+        box-shadow: 0 14px 32px -12px rgba(255, 255, 255, 0.24);
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), background 0.24s ease;
+      }
+
+      .lead-submit:active {
+        transform: scale(0.97);
+        background: #f2efe9;
       }
 
       .lead-submit:disabled {
-        opacity: 0.7;
+        opacity: 0.65;
         pointer-events: none;
       }
 
-      /* Estado de confirmação animado */
+      .lead-submit__icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #0A0A09;
+        color: #F5A623;
+        flex-shrink: 0;
+      }
+
+      .lead-submit__icon svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      /* Estado de confirmação cinematográfico */
       @keyframes leadCircleDraw {
         from { stroke-dashoffset: 164; }
         to { stroke-dashoffset: 0; }
@@ -4191,17 +4395,21 @@
       }
 
       @keyframes leadSuccessIn {
-        from { opacity: 0; transform: translateY(12px) scale(0.97); }
+        from { opacity: 0; transform: translateY(14px) scale(0.97); }
         to { opacity: 1; transform: translateY(0) scale(1); }
       }
 
       .lead-success {
         display: none;
-        padding: 26px 8px 22px;
+        padding: 28px 6px 20px;
         text-align: center;
       }
 
-      .lead-card.is-sent .lead-success {
+      .lead-flow.is-sent .lead-step {
+        display: none !important;
+      }
+
+      .lead-flow.is-sent .lead-success {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -4209,23 +4417,23 @@
       }
 
       .lead-success__badge {
-        width: 60px;
-        height: 60px;
+        width: 64px;
+        height: 64px;
         border-radius: 50%;
         display: grid;
         place-items: center;
         background: rgba(245, 166, 35, 0.08);
-        box-shadow: 0 0 32px rgba(245, 166, 35, 0.24);
+        box-shadow: 0 0 36px rgba(245, 166, 35, 0.24);
       }
 
       .lead-success__svg {
-        width: 56px;
-        height: 56px;
+        width: 58px;
+        height: 58px;
       }
 
       .lead-success__circle {
         stroke: #F5A623;
-        stroke-width: 1.8;
+        stroke-width: 1.7;
         stroke-dasharray: 164;
         stroke-dashoffset: 164;
       }
@@ -4239,18 +4447,18 @@
         stroke-dashoffset: 40;
       }
 
-      .lead-card.is-sent .lead-success__circle {
+      .lead-flow.is-sent .lead-success__circle {
         animation: leadCircleDraw 0.7s cubic-bezier(0.16, 1, 0.3, 1) 80ms forwards;
       }
 
-      .lead-card.is-sent .lead-success__check {
+      .lead-flow.is-sent .lead-success__check {
         animation: leadCheckDraw 0.45s cubic-bezier(0.16, 1, 0.3, 1) 420ms forwards;
       }
 
       .lead-success__title {
         margin: 18px 0 0;
         font-family: var(--font-heading);
-        font-size: 26px;
+        font-size: 27px;
         font-weight: 400;
         line-height: 1.18;
         color: #ffffff;
@@ -4264,6 +4472,14 @@
         color: #F5A623;
       }
 
+      .lead-success__detail {
+        margin: 12px 0 0;
+        font-family: var(--font-body);
+        font-size: 12.5px;
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.56);
+      }
+
       .lead-success__reset {
         margin-top: 20px;
         background: none;
@@ -4271,20 +4487,20 @@
         padding: 4px 8px;
         font-family: var(--font-body);
         font-size: 12px;
-        color: rgba(255, 255, 255, 0.5);
+        color: rgba(255, 255, 255, 0.48);
         text-decoration: underline;
         text-underline-offset: 4px;
         cursor: pointer;
       }
 
       .lead__demo {
-        margin: 14px 0 0;
-        text-align: center;
+        margin: 22px 0 0;
+        text-align: left;
         font-family: var(--font-body);
         font-size: 11px;
         font-weight: 300;
         letter-spacing: 0.04em;
-        color: rgba(255, 255, 255, 0.4);
+        color: rgba(255, 255, 255, 0.38);
       }
 
       /* =========================================================
@@ -5510,7 +5726,7 @@
 
       .plan-card__features li,
       .faq-item,
-      .lead-card,
+      .lead-flow,
       .contact-card,
       .contact-map {
         opacity: 1 !important;
@@ -6633,7 +6849,7 @@
   </section>
 
   <!-- ===================================================================
-       DOBRA 6.5 MOBILE (< 768px) — FORMULÁRIO "AINDA COM DÚVIDA?"
+       DOBRA 6.5 MOBILE (< 768px) — CONVITE INTERATIVO (3 PASSOS)
        =================================================================== -->
   <section class="lead-mobile" id="fale-com-a-marina" aria-label="Formulário de contato">
     <div class="lead__head" data-mob-reveal>
@@ -6643,85 +6859,154 @@
       <span class="lead__rule" aria-hidden="true"></span>
     </div>
 
-    <div class="lead-card" id="leadCard" data-mob-reveal>
-      <form class="lead-form" id="leadForm" novalidate>
-        <div class="lead-field">
-          <label class="lead-field__label" for="leadNome">Nome</label>
-          <div class="lead-input-wrap">
-            <input class="lead-input" id="leadNome" name="nome" type="text" placeholder="Seu nome"
-              autocomplete="name" required />
-            <span class="lead-input-beam" aria-hidden="true"></span>
+    <div class="lead-flow" id="leadFlow" data-mob-reveal>
+      <div class="lead-progress" aria-hidden="true">
+        <div class="lead-progress__bar">
+          <div class="lead-progress__fill" id="leadProgressFill"></div>
+        </div>
+        <span class="lead-progress__count" id="leadProgressCount">01 / 03</span>
+      </div>
+
+      <form id="leadForm" novalidate>
+        <input type="hidden" name="plano" id="leadPlanoVal" value="Ritmo" />
+        <input type="hidden" name="atendimento" id="leadAtendVal" value="Presencial" />
+
+        <!-- PASSO 1: Plano de interesse -->
+        <div class="lead-step is-active" data-lead-step="1">
+          <div class="lead-step__top">
+            <p class="lead-step__prompt">Qual plano chama sua atenção?</p>
+          </div>
+          <div class="lead-plan-list">
+            <button type="button" class="lead-plan-opt" data-pick-plan="Largada">
+              <span class="lead-plan-opt__info">
+                <span class="lead-plan-opt__name">Largada</span>
+                <span class="lead-plan-opt__meta">30 dias · para dar o primeiro passo</span>
+              </span>
+              <span class="lead-plan-opt__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+              </span>
+            </button>
+
+            <button type="button" class="lead-plan-opt" data-pick-plan="Ritmo">
+              <span class="lead-plan-opt__info">
+                <span class="lead-plan-opt__name">Ritmo</span>
+                <span class="lead-plan-opt__meta">3 a 4 meses · <em>Mais escolhido</em></span>
+              </span>
+              <span class="lead-plan-opt__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+              </span>
+            </button>
+
+            <button type="button" class="lead-plan-opt" data-pick-plan="Temporada">
+              <span class="lead-plan-opt__info">
+                <span class="lead-plan-opt__name">Temporada</span>
+                <span class="lead-plan-opt__meta">6 meses · planejamento do ano</span>
+              </span>
+              <span class="lead-plan-opt__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+              </span>
+            </button>
+
+            <button type="button" class="lead-plan-opt" data-pick-plan="Ainda não sei">
+              <span class="lead-plan-opt__info">
+                <span class="lead-plan-opt__name">Ainda não sei</span>
+                <span class="lead-plan-opt__meta">Quero orientação da Marina</span>
+              </span>
+              <span class="lead-plan-opt__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+              </span>
+            </button>
           </div>
         </div>
 
-        <div class="lead-field">
-          <label class="lead-field__label" for="leadWpp">WhatsApp</label>
-          <div class="lead-input-wrap">
-            <input class="lead-input" id="leadWpp" name="whatsapp" type="tel" inputmode="numeric"
-              placeholder="(85) 90000-0000" autocomplete="tel" required />
-            <span class="lead-input-beam" aria-hidden="true"></span>
+        <!-- PASSO 2: Presencial ou Online -->
+        <div class="lead-step" data-lead-step="2">
+          <div class="lead-step__top">
+            <p class="lead-step__prompt">Como prefere o atendimento?</p>
+            <button type="button" class="lead-back-btn" data-lead-back="1">← Voltar</button>
+          </div>
+          <div class="lead-mode-grid">
+            <button type="button" class="lead-mode-card" data-pick-mode="Presencial">
+              <span class="lead-mode-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <span>
+                <span class="lead-mode-card__title">Presencial</span>
+                <span class="lead-mode-card__desc">Consultório no Meireles, Fortaleza</span>
+              </span>
+            </button>
+
+            <button type="button" class="lead-mode-card" data-pick-mode="Online">
+              <span class="lead-mode-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+              </span>
+              <span>
+                <span class="lead-mode-card__title">Online</span>
+                <span class="lead-mode-card__desc">Por vídeo, de onde você estiver</span>
+              </span>
+            </button>
           </div>
         </div>
 
-        <div class="lead-field">
-          <span class="lead-field__label">Plano de interesse</span>
-          <div class="lead-chips" role="radiogroup" aria-label="Plano de interesse">
-            <label class="lead-chip">
-              <input type="radio" name="plano" value="Largada" />
-              <span>Largada</span>
-            </label>
-            <label class="lead-chip">
-              <input type="radio" name="plano" value="Ritmo" checked />
-              <span>Ritmo</span>
-            </label>
-            <label class="lead-chip">
-              <input type="radio" name="plano" value="Temporada" />
-              <span>Temporada</span>
-            </label>
-            <label class="lead-chip">
-              <input type="radio" name="plano" value="Ainda não sei" />
-              <span>Ainda não sei</span>
-            </label>
+        <!-- PASSO 3: Nome + WhatsApp + Autorização -->
+        <div class="lead-step" data-lead-step="3">
+          <div class="lead-step__top">
+            <p class="lead-step__prompt">Seus dados para contato</p>
+            <button type="button" class="lead-back-btn" data-lead-back="2">← Voltar</button>
           </div>
-        </div>
 
-        <div class="lead-field">
-          <span class="lead-field__label">Atendimento</span>
-          <div class="lead-seg" id="leadSeg" data-active="presencial" role="radiogroup" aria-label="Tipo de atendimento">
-            <span class="lead-seg__thumb" aria-hidden="true"></span>
-            <label class="lead-seg__opt">
-              <input type="radio" name="atendimento" value="Presencial" checked />
-              <span>Presencial</span>
-            </label>
-            <label class="lead-seg__opt">
-              <input type="radio" name="atendimento" value="Online" />
-              <span>Online</span>
-            </label>
+          <div class="lead-recap" id="leadRecap">Ritmo · Presencial</div>
+
+          <div class="lead-underline-group">
+            <div class="lead-field">
+              <label class="lead-field__label" for="leadNome">Nome</label>
+              <div class="lead-input-wrap">
+                <input class="lead-input" id="leadNome" name="nome" type="text" placeholder="Como podemos te chamar?"
+                  autocomplete="name" required />
+                <span class="lead-input-beam" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="lead-field">
+              <label class="lead-field__label" for="leadWpp">WhatsApp</label>
+              <div class="lead-input-wrap">
+                <input class="lead-input" id="leadWpp" name="whatsapp" type="tel" inputmode="numeric"
+                  placeholder="(85) 90000-0000" autocomplete="tel" required />
+                <span class="lead-input-beam" aria-hidden="true"></span>
+              </div>
+            </div>
           </div>
+
+          <label class="lead-consent">
+            <input type="checkbox" id="leadConsent" name="autorizacao" required />
+            <span class="lead-consent__box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            <span class="lead-consent__text">Autorizo o contato pelo WhatsApp</span>
+          </label>
+
+          <p class="lead-error" id="leadError" role="alert"></p>
+
+          <button class="lead-submit" id="leadSubmitBtn" type="submit">
+            Receber contato da Marina
+            <span class="lead-submit__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </span>
+          </button>
         </div>
-
-        <label class="lead-consent">
-          <input type="checkbox" id="leadConsent" name="autorizacao" required />
-          <span class="lead-consent__box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
-          </span>
-          <span class="lead-consent__text">Autorizo o contato pelo WhatsApp</span>
-        </label>
-
-        <p class="lead-error" id="leadError" role="alert"></p>
-
-        <button class="btn-primary lead-submit" id="leadSubmitBtn" type="submit">
-          Enviar contato
-          <span class="btn-primary__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M5 12h14M13 5l7 7-7 7" />
-            </svg>
-          </span>
-        </button>
       </form>
 
       <div class="lead-success" id="leadSuccess" aria-live="polite">
@@ -6735,6 +7020,7 @@
           Recebido!
           <em>A Marina vai te chamar em breve.</em>
         </p>
+        <p class="lead-success__detail" id="leadSuccessDetail"></p>
         <button type="button" class="lead-success__reset" id="leadResetBtn">Enviar outro contato</button>
       </div>
     </div>
@@ -7994,15 +8280,58 @@
           }
         });
 
-        // Formulário "Ainda com dúvida?" (Mobile < 768px) — Apps Script + Meta Pixel Lead
+        // Convite Interativo em 3 Passos "Ainda com dúvida?" (Mobile < 768px) — Apps Script + Meta Pixel Lead
         const APPS_SCRIPT_URL = '';
+        const leadFlow = document.getElementById('leadFlow');
         const leadForm = document.getElementById('leadForm');
-        const leadCard = document.getElementById('leadCard');
+        const leadSteps = [...document.querySelectorAll('[data-lead-step]')];
+        const leadProgressFill = document.getElementById('leadProgressFill');
+        const leadProgressCount = document.getElementById('leadProgressCount');
+        const leadPlanoVal = document.getElementById('leadPlanoVal');
+        const leadAtendVal = document.getElementById('leadAtendVal');
+        const leadRecap = document.getElementById('leadRecap');
         const leadWpp = document.getElementById('leadWpp');
-        const leadSeg = document.getElementById('leadSeg');
         const leadError = document.getElementById('leadError');
         const leadSubmitBtn = document.getElementById('leadSubmitBtn');
+        const leadSuccessDetail = document.getElementById('leadSuccessDetail');
         const leadResetBtn = document.getElementById('leadResetBtn');
+
+        function goLeadStep(stepNum, isBack) {
+          leadSteps.forEach((el) => {
+            const active = Number(el.dataset.leadStep) === stepNum;
+            el.classList.toggle('is-active', active);
+            el.classList.toggle('is-back', active && !!isBack);
+          });
+          if (leadProgressFill) leadProgressFill.style.width = (stepNum / 3 * 100).toFixed(2) + '%';
+          if (leadProgressCount) leadProgressCount.textContent = '0' + stepNum + ' / 03';
+          if (stepNum === 3 && leadRecap && leadPlanoVal && leadAtendVal) {
+            leadRecap.textContent = leadPlanoVal.value + ' · ' + leadAtendVal.value;
+          }
+        }
+
+        document.querySelectorAll('[data-pick-plan]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-pick-plan]').forEach((b) => b.classList.remove('is-chosen'));
+            btn.classList.add('is-chosen');
+            if (leadPlanoVal) leadPlanoVal.value = btn.dataset.pickPlan;
+            setTimeout(() => goLeadStep(2, false), 190);
+          });
+        });
+
+        document.querySelectorAll('[data-pick-mode]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-pick-mode]').forEach((b) => b.classList.remove('is-chosen'));
+            btn.classList.add('is-chosen');
+            if (leadAtendVal) leadAtendVal.value = btn.dataset.pickMode;
+            setTimeout(() => goLeadStep(3, false), 190);
+          });
+        });
+
+        document.querySelectorAll('[data-lead-back]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            goLeadStep(Number(btn.dataset.leadBack), true);
+          });
+        });
 
         if (leadWpp) {
           leadWpp.addEventListener('input', () => {
@@ -8017,15 +8346,7 @@
           });
         }
 
-        if (leadSeg) {
-          leadSeg.querySelectorAll('input[name="atendimento"]').forEach((radio) => {
-            radio.addEventListener('change', () => {
-              leadSeg.setAttribute('data-active', radio.value.toLowerCase());
-            });
-          });
-        }
-
-        if (leadForm && leadCard && leadSubmitBtn) {
+        if (leadForm && leadFlow && leadSubmitBtn) {
           leadForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (leadError) {
@@ -8036,10 +8357,8 @@
             const nome = (leadForm.nome.value || '').trim();
             const whatsapp = (leadForm.whatsapp.value || '').trim();
             const digits = whatsapp.replace(/\D/g, '');
-            const planoEl = leadForm.querySelector('input[name="plano"]:checked');
-            const atendEl = leadForm.querySelector('input[name="atendimento"]:checked');
-            const plano = planoEl ? planoEl.value : 'Ainda não sei';
-            const atendimento = atendEl ? atendEl.value : 'Presencial';
+            const plano = leadPlanoVal ? leadPlanoVal.value : 'Ainda não sei';
+            const atendimento = leadAtendVal ? leadAtendVal.value : 'Presencial';
             const autorizacao = !!leadForm.autorizacao.checked;
 
             if (!nome) {
@@ -8088,10 +8407,10 @@
                   body: JSON.stringify(payload)
                 });
               } else {
-                await new Promise((r) => setTimeout(r, 380));
+                await new Promise((r) => setTimeout(r, 340));
               }
             } catch (_) {
-              // Mantém confirmação mesmo em ambiente demonstrativo sem endpoint configurado
+              // Mantém confirmação em modo demonstrativo
             }
 
             if (typeof window.fbq === 'function') {
@@ -8109,16 +8428,20 @@
               });
             }
 
-            leadCard.classList.add('is-sent');
+            if (leadSuccessDetail) {
+              leadSuccessDetail.textContent = plano + ' · ' + atendimento;
+            }
+            leadFlow.classList.add('is-sent');
             leadSubmitBtn.disabled = false;
           });
         }
 
-        if (leadResetBtn && leadCard && leadForm) {
+        if (leadResetBtn && leadFlow && leadForm) {
           leadResetBtn.addEventListener('click', () => {
             leadForm.reset();
-            if (leadSeg) leadSeg.setAttribute('data-active', 'presencial');
-            leadCard.classList.remove('is-sent');
+            document.querySelectorAll('[data-pick-plan], [data-pick-mode]').forEach((b) => b.classList.remove('is-chosen'));
+            leadFlow.classList.remove('is-sent');
+            goLeadStep(1, true);
           });
         }
       }
