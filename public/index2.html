@@ -5162,7 +5162,7 @@
     </nav>
 
     <div class="mob-menu__cta">
-      <a class="btn-primary"
+      <a class="btn-primary" data-meta-event="WhatsApp_Menu"
         href="https://wa.me/5585900000000?text=Ol%C3%A1%2C%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta."
         target="_blank" rel="noopener">
         Agendar pelo WhatsApp
@@ -5254,7 +5254,7 @@
 
           <div class="scroll-out" data-exit="3">
             <div class="actions reveal" style="--d:460ms">
-              <a class="btn-primary" id="btnHeroWhatsapp"
+              <a class="btn-primary" id="btnHeroWhatsapp" data-meta-event="WhatsApp_Hero"
                 href="https://wa.me/5585900000000?text=Ol%C3%A1%2C%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta."
                 target="_blank" rel="noopener">
                 Agendar pelo WhatsApp
@@ -5957,7 +5957,7 @@
             <li><span class="plan-card__check" aria-hidden="true">✓</span><span>Suporte pelo WhatsApp por 30 dias</span></li>
           </ul>
           <div class="plan-card__cta">
-            <a class="btn-plan-outline"
+            <a class="btn-plan-outline" data-meta-event="WhatsApp_Plano_Largada"
               href="https://wa.me/5585900000000?text=Oi%2C%20Marina!%20Quero%20saber%20mais%20sobre%20o%20plano%20Largada."
               target="_blank" rel="noopener">
               Quero começar
@@ -5990,7 +5990,7 @@
             <li><span class="plan-card__check" aria-hidden="true">✓</span><span>Suporte pelo WhatsApp durante todo o acompanhamento</span></li>
           </ul>
           <div class="plan-card__cta">
-            <a class="btn-plan-featured" id="btnQueroRitmo"
+            <a class="btn-plan-featured" id="btnQueroRitmo" data-meta-event="WhatsApp_Plano_Ritmo"
               href="https://wa.me/5585900000000?text=Oi%2C%20Marina!%20Quero%20saber%20mais%20sobre%20o%20plano%20Ritmo."
               target="_blank" rel="noopener">
               Quero o Ritmo
@@ -6019,7 +6019,7 @@
             <li><span class="plan-card__check" aria-hidden="true">✓</span><span>Resposta prioritária no WhatsApp</span></li>
           </ul>
           <div class="plan-card__cta">
-            <a class="btn-plan-outline"
+            <a class="btn-plan-outline" data-meta-event="WhatsApp_Plano_Temporada"
               href="https://wa.me/5585900000000?text=Oi%2C%20Marina!%20Quero%20saber%20mais%20sobre%20o%20plano%20Temporada."
               target="_blank" rel="noopener">
               Quero a Temporada
@@ -6160,7 +6160,7 @@
         </div>
       </div>
 
-      <a class="contact-row"
+      <a class="contact-row" data-meta-event="WhatsApp_Contato"
         href="https://wa.me/5585900000000?text=Oi%2C%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta."
         target="_blank" rel="noopener">
         <span class="contact-row__icon" aria-hidden="true">
@@ -6287,7 +6287,7 @@
             <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
           </svg>
         </a>
-        <a class="footer__social-btn"
+        <a class="footer__social-btn" data-meta-event="WhatsApp_Rodape"
           href="https://wa.me/5585900000000?text=Oi%2C%20Marina!%20Gostaria%20de%20saber%20mais%20sobre%20as%20consultas."
           target="_blank" rel="noopener" aria-label="WhatsApp (85) 90000-0000">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -6330,7 +6330,7 @@
         <path d="M12 19V5M5 12l7-7 7 7" />
       </svg>
     </button>
-    <a class="mob-fab-wa"
+    <a class="mob-fab-wa" data-meta-event="WhatsApp_Flutuante"
       href="https://wa.me/5585900000000?text=Oi%2C%20Marina!%20Gostaria%20de%20agendar%20uma%20consulta."
       target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -7371,13 +7371,17 @@
           });
         }
 
-        // Meta Pixel: dispara evento padrão "Contact" ao clicar em qualquer link/botão de WhatsApp
+        // Meta Pixel: dispara evento padrão "Contact" + evento separado para cada botão de WhatsApp
         document.addEventListener('click', (e) => {
           const waLink = e.target && e.target.closest
             ? e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]')
             : null;
           if (waLink && typeof window.fbq === 'function') {
-            window.fbq('track', 'Contact');
+            const customEvent = waLink.dataset.metaEvent || 'WhatsApp_Outro';
+            window.fbq('track', 'Contact', { content_name: customEvent });
+            window.fbq('trackCustom', customEvent, {
+              button_text: (waLink.textContent || '').trim() || customEvent
+            });
           }
         });
       }
