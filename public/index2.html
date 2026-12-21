@@ -4683,26 +4683,119 @@
         height: 15px;
       }
 
-      /* Mapa do Google em estilo dark editorial + botão "Abrir no Maps" */
+      /* Mapa do Google expansível no próprio site (sem sair da página) */
       .contact-map {
         position: relative;
         margin-top: 16px;
         border-radius: 20px;
         overflow: hidden;
-        height: 230px;
-        background: #141311;
+        background: linear-gradient(180deg, #161513 0%, #100F0D 100%);
         border: 1px solid rgba(255, 255, 255, 0.09);
         box-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.9);
         opacity: 0;
         transform: translateY(18px);
         transition:
           opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 120ms,
-          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 120ms,
+          border-color 0.4s ease;
       }
 
       .contact-map.is-visible {
         opacity: 1;
         transform: translateY(0);
+      }
+
+      .contact-map.is-expanded {
+        border-color: rgba(245, 166, 35, 0.42);
+      }
+
+      /* Painel expansível com foto do BS Design + rua e endereço */
+      .contact-map__details {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .contact-map.is-expanded .contact-map__details {
+        grid-template-rows: 1fr;
+      }
+
+      .contact-map__details-inner {
+        overflow: hidden;
+      }
+
+      .contact-map__photo {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: #141311;
+      }
+
+      .contact-map__photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transform: scale(1.06);
+        transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .contact-map.is-expanded .contact-map__photo img {
+        transform: scale(1);
+      }
+
+      .contact-map__photo::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(to top, #151412 0%, rgba(21, 20, 18, 0.32) 24%, transparent 55%);
+      }
+
+      .contact-map__info {
+        padding: 16px 18px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: left;
+      }
+
+      .contact-map__building {
+        display: block;
+        font-family: var(--font-heading);
+        font-size: 21px;
+        font-weight: 400;
+        line-height: 1.18;
+        color: #ffffff;
+      }
+
+      .contact-map__street {
+        display: block;
+        margin-top: 6px;
+        font-family: var(--font-body);
+        font-size: 13.5px;
+        font-weight: 400;
+        line-height: 1.45;
+        color: #F5A623;
+      }
+
+      .contact-map__cep {
+        display: block;
+        margin-top: 2px;
+        font-family: var(--font-body);
+        font-size: 12px;
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.56);
+      }
+
+      .contact-map__frame {
+        position: relative;
+        width: 100%;
+        height: 220px;
+        transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .contact-map.is-expanded .contact-map__frame {
+        height: 280px;
       }
 
       .contact-map iframe {
@@ -4715,39 +4808,63 @@
         filter: grayscale(0.82) invert(0.92) contrast(0.92) hue-rotate(180deg) saturate(0.6);
       }
 
+      .contact-map.is-expanded iframe {
+        pointer-events: auto;
+      }
+
       .contact-map__hit {
         position: absolute;
         inset: 0;
         z-index: 1;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .contact-map.is-expanded .contact-map__hit {
+        display: none;
       }
 
       .contact-map__btn {
         position: absolute;
         top: 12px;
         left: 12px;
-        z-index: 2;
+        z-index: 3;
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 7px;
         padding: 8px 13px;
         border-radius: 999px;
         background: rgba(10, 10, 9, 0.88);
         -webkit-backdrop-filter: blur(10px);
         backdrop-filter: blur(10px);
-        border: 1px solid rgba(245, 166, 35, 0.42);
+        border: 1px solid rgba(245, 166, 35, 0.45);
         color: #ffffff;
         font-family: var(--font-body);
         font-size: 12px;
         font-weight: 500;
         letter-spacing: 0.02em;
-        text-decoration: none;
+        cursor: pointer;
         box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.85);
+        -webkit-tap-highlight-color: transparent;
         transition: transform 0.22s var(--ease-editorial), border-color 0.22s ease;
       }
 
       .contact-map__btn:active {
         transform: scale(0.96);
         border-color: #F5A623;
+      }
+
+      .contact-map__btn svg {
+        width: 13px;
+        height: 13px;
+        color: #F5A623;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .contact-map.is-expanded .contact-map__btn svg {
+        transform: rotate(180deg);
       }
 
       /* Polimento final mobile: âncoras com respiro e toque limpo sem flash cinza */
@@ -6935,7 +7052,7 @@
               </span>
               <span>
                 <span class="lead-mode-card__title">Presencial</span>
-                <span class="lead-mode-card__desc">Consultório no Meireles, Fortaleza</span>
+                <span class="lead-mode-card__desc">BS Design · Aldeota, Fortaleza</span>
               </span>
             </button>
 
@@ -7049,9 +7166,9 @@
           </svg>
         </span>
         <div class="contact-row__body">
-          <span class="contact-row__label">Fortaleza · CE</span>
-          <span class="contact-row__val">Av. Dom Luís, 000 · Sala 000 — Meireles</span>
-          <span class="contact-row__note">Endereço ilustrativo · Consultório particular</span>
+          <span class="contact-row__label">Fortaleza · Aldeota</span>
+          <span class="contact-row__val">BS Design Corporate Towers</span>
+          <span class="contact-row__note">Av. Des. Moreira, 1300 — Aldeota, Fortaleza/CE · 60170-002</span>
         </div>
       </div>
 
@@ -7108,24 +7225,36 @@
       </div>
     </div>
 
-    <div class="contact-map" data-mob-reveal>
-      <a class="contact-map__hit"
-        href="https://www.google.com/maps/search/?api=1&amp;query=Meireles,+Fortaleza+-+CE"
-        target="_blank" rel="noopener" aria-label="Abrir localização no Google Maps"></a>
-      <a class="contact-map__btn"
-        href="https://www.google.com/maps/search/?api=1&amp;query=Meireles,+Fortaleza+-+CE"
-        target="_blank" rel="noopener">
-        Abrir no Maps
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round" aria-hidden="true">
-          <path d="M7 17 17 7M8 7h9v9" />
-        </svg>
-      </a>
-      <iframe
-        title="Mapa de localização — Meireles, Fortaleza/CE"
-        src="https://maps.google.com/maps?q=Meireles,+Fortaleza+-+CE&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="contact-map" id="contactMap" data-mob-reveal>
+      <div class="contact-map__details" id="contactMapDetails">
+        <div class="contact-map__details-inner">
+          <div class="contact-map__photo">
+            <img src="/images/bs-design.webp" alt="BS Design Corporate Towers — Aldeota, Fortaleza" loading="lazy" />
+          </div>
+          <div class="contact-map__info">
+            <span class="contact-map__building">BS Design Corporate Towers</span>
+            <span class="contact-map__street">Av. Des. Moreira, 1300 — Aldeota</span>
+            <span class="contact-map__cep">Fortaleza - CE · CEP 60170-002</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-map__frame">
+        <button type="button" class="contact-map__hit" id="contactMapHit"
+          aria-label="Expandir mapa e ver detalhes do BS Design Corporate Towers" aria-expanded="false"></button>
+        <button type="button" class="contact-map__btn" id="contactMapToggle" aria-expanded="false">
+          <span id="contactMapLabel">Ver BS Design e endereço</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <iframe
+          title="Mapa de localização — BS Design Corporate Towers, Av. Des. Moreira, 1300 - Aldeota, Fortaleza - CE"
+          src="https://maps.google.com/maps?q=BS+Design+Corporate+Towers,+Av.+Des.+Moreira,+1300,+Aldeota,+Fortaleza+-+CE&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
     </div>
   </section>
 
@@ -8443,6 +8572,24 @@
             leadFlow.classList.remove('is-sent');
             goLeadStep(1, true);
           });
+        }
+
+        // Mapa expansível no próprio site (BS Design Corporate Towers — sem abrir nova aba)
+        const contactMap = document.getElementById('contactMap');
+        const contactMapToggle = document.getElementById('contactMapToggle');
+        const contactMapHit = document.getElementById('contactMapHit');
+        const contactMapLabel = document.getElementById('contactMapLabel');
+        if (contactMap && contactMapToggle) {
+          function toggleContactMap() {
+            const expanded = contactMap.classList.toggle('is-expanded');
+            contactMapToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            if (contactMapHit) contactMapHit.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            if (contactMapLabel) {
+              contactMapLabel.textContent = expanded ? 'Recolher detalhes' : 'Ver BS Design e endereço';
+            }
+          }
+          contactMapToggle.addEventListener('click', toggleContactMap);
+          if (contactMapHit) contactMapHit.addEventListener('click', toggleContactMap);
         }
       }
     })();
