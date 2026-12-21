@@ -2380,7 +2380,8 @@
     }
 
     @media (min-width: 768px) {
-      .pen-block {
+      .pen-block,
+      .dev-mobile {
         display: none;
       }
     }
@@ -5723,9 +5724,11 @@
         pointer-events: auto;
       }
 
-      body.mob-menu-locked .mob-fab-stack {
-        opacity: 0;
-        pointer-events: none;
+      body.mob-menu-locked .mob-fab-stack,
+      .mob-fab-stack.is-hidden-dev {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transform: translateY(14px);
       }
 
       .mob-fab-top {
@@ -5845,9 +5848,11 @@
         pointer-events: auto;
       }
 
-      body.mob-menu-locked .mob-fab-stack {
-        opacity: 0;
-        pointer-events: none;
+      body.mob-menu-locked .mob-fab-stack,
+      .mob-fab-stack.is-hidden-dev {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transform: translateY(14px);
       }
 
       .mob-fab-top {
@@ -6063,6 +6068,164 @@
         letter-spacing: 0.02em;
         line-height: 1.5;
         color: rgba(245, 166, 35, 0.68);
+      }
+
+      .footer__dev-link {
+        display: inline-block;
+        margin-top: 10px;
+        font-family: var(--font-body);
+        font-size: 11.5px;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        color: #C5A875;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-color: rgba(197, 168, 117, 0.36);
+      }
+
+      .mob-menu__link--dev {
+        margin-top: 8px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(197, 168, 117, 0.22);
+        font-size: 15px !important;
+        font-family: var(--font-body) !important;
+        color: #C5A875 !important;
+      }
+
+      /* =========================================================
+         ETAPA 14 — SEÇÃO COMERCIAL DO DESENVOLVEDOR (JV BESSA)
+         Preto uniforme #0B0B0B, editorial, sem cartões/fotos extras
+         ========================================================= */
+      .dev-mobile {
+        display: block;
+        position: relative;
+        z-index: 20;
+        background: #0B0B0B;
+        padding: 72px 24px 68px;
+        border-top: 1px solid #2A2A2A;
+        text-align: left;
+        scroll-margin-top: 60px;
+      }
+
+      .dev__inner {
+        max-width: 390px;
+        margin: 0 auto;
+      }
+
+      .dev__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-body);
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #C5A875;
+      }
+
+      .dev__eyebrow::before {
+        content: '';
+        width: 18px;
+        height: 1px;
+        background: #C5A875;
+      }
+
+      .dev__title {
+        margin: 18px 0 0;
+        font-family: var(--font-heading);
+        font-size: clamp(30px, 8.2vw, 36px);
+        font-weight: 400;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        color: #F7F4EE;
+      }
+
+      .dev__title em {
+        display: block;
+        font-style: italic;
+        color: #C5A875;
+      }
+
+      .dev__sub {
+        margin: 18px 0 0;
+        font-family: var(--font-body);
+        font-size: 15px;
+        font-weight: 300;
+        line-height: 1.62;
+        color: #B5B3AF;
+      }
+
+      .dev__services {
+        list-style: none;
+        margin: 30px 0 0;
+        padding: 0;
+        border-top: 1px solid #2A2A2A;
+      }
+
+      .dev__services li {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        padding: 15px 0;
+        border-bottom: 1px solid #2A2A2A;
+        font-family: var(--font-body);
+        font-size: 14.5px;
+        font-weight: 400;
+        line-height: 1.45;
+        color: #F7F4EE;
+      }
+
+      .dev__num {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: #C5A875;
+        flex-shrink: 0;
+      }
+
+      .dev__cta {
+        margin-top: 30px;
+        width: 100%;
+        min-height: 52px;
+        padding: 15px 22px;
+        border-radius: 12px;
+        background: #F7F4EE;
+        color: #111111;
+        font-family: var(--font-body);
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.005em;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease;
+      }
+
+      .dev__cta:active {
+        transform: scale(0.98);
+        background: #EDE7DC;
+      }
+
+      .dev__cta-arrow {
+        font-size: 17px;
+        line-height: 1;
+        transition: transform 0.22s ease;
+      }
+
+      .dev__cta:active .dev__cta-arrow {
+        transform: translate(2px, -2px);
+      }
+
+      .dev__sig {
+        margin: 22px 0 0;
+        font-family: var(--font-body);
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        color: rgba(181, 179, 175, 0.68);
       }
 
       /* Modal discreto de Política de Privacidade (Mobile) */
@@ -7033,6 +7196,7 @@
       <a href="#planos" class="mob-menu__link" style="--i:5">Planos</a>
       <a href="#faq" class="mob-menu__link" style="--i:6">Dúvidas</a>
       <a href="#contato" class="mob-menu__link" style="--i:7">Contato</a>
+      <a href="#desenvolvedor" class="mob-menu__link mob-menu__link--dev" style="--i:8">Conheça o desenvolvedor</a>
     </nav>
 
     <div class="mob-menu__cta">
@@ -8501,8 +8665,41 @@
     <div class="footer__bottom">
       <p class="footer__meta">© 2026 Marina Albuquerque · Projeto demonstrativo</p>
       <p class="footer__demo">Projeto demonstrativo. Marina Albuquerque é uma personagem fictícia.</p>
+      <a class="footer__dev-link" href="#desenvolvedor">Projeto demonstrativo por JV Bessa</a>
     </div>
   </footer>
+
+  <!-- ===================================================================
+       ETAPA 14 MOBILE (< 768px) — SEÇÃO COMERCIAL DO DESENVOLVEDOR (JV BESSA)
+       Última seção da página, separada do rodapé demonstrativo da Marina
+       =================================================================== -->
+  <section class="dev-mobile" id="desenvolvedor" aria-label="Sobre o desenvolvedor do projeto">
+    <div class="dev__inner">
+      <span class="dev__eyebrow">PROJETO DEMONSTRATIVO</span>
+      <h2 class="dev__title">
+        Seu consultório também
+        <em>pode estar aqui.</em>
+      </h2>
+      <p class="dev__sub">
+        Crio sites para nutricionistas que querem transformar sua presença no Google em conversas no WhatsApp do consultório.
+      </p>
+
+      <ul class="dev__services">
+        <li><span class="dev__num" aria-hidden="true">01</span><span>Site profissional de página única.</span></li>
+        <li><span class="dev__num" aria-hidden="true">02</span><span>Configuração do Perfil da Empresa no Google.</span></li>
+        <li><span class="dev__num" aria-hidden="true">03</span><span>Configuração do WhatsApp Business.</span></li>
+      </ul>
+
+      <a class="dev__cta" id="devWhatsappCta"
+        href="https://wa.me/5585992049779?text=Ol%C3%A1%2C%20Jo%C3%A3o!%20Vi%20o%20site%20demonstrativo%20da%20Marina%20e%20gostaria%20de%20saber%20mais%20sobre%20um%20site%20para%20o%20meu%20consult%C3%B3rio."
+        target="_blank" rel="noopener">
+        <span>Quero um site assim</span>
+        <span class="dev__cta-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <p class="dev__sig">Desenvolvido por JV Bessa.</p>
+    </div>
+  </section>
 
   <div class="privacy-modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle"
     aria-hidden="true">
@@ -9609,6 +9806,17 @@
           });
           window.addEventListener('scroll', syncFab, { passive: true });
           syncFab();
+
+          // Oculta os botões flutuantes quando a seção #desenvolvedor estiver visível na tela
+          const devSecEl = document.getElementById('desenvolvedor');
+          if (devSecEl && 'IntersectionObserver' in window) {
+            const devFabIO = new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                mobFabStack.classList.toggle('is-hidden-dev', entry.isIntersecting);
+              });
+            }, { threshold: 0.08 });
+            devFabIO.observe(devSecEl);
+          }
         }
 
         // Medição GA4 + GTM no clique do botão "Agendar pelo WhatsApp" da 1ª dobra (Hero)
